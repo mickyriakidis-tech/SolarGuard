@@ -2,147 +2,168 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SolarGuard 2.0 — Mission Control</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://unpkg.com"></script>
   <style>
-    body { background: #050912; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
-    .panel { background: #0a101d; border: 1px solid #182338; border-radius: 8px; }
-    .badge-green { background: #052e16; color: #4ade80; border: 1px solid #166534; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-    .badge-amber { background: #451a03; color: #fbbf24; border: 1px solid #92400e; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-    .badge-red { background: #450a0a; color: #f87171; border: 1px solid #991b1b; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-    .kv-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #111a2e; font-size: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #050912; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 48px; background: #080d18; border-bottom: 1px solid #182338; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+    .badge { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .b-green { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+    .b-amber { background: #451a03; color: #fbbf24; border: 1px solid #92400e; }
+    .b-red { background: #450a0a; color: #f87171; border: 1px solid #991b1b; }
+    .layout { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 220px; background: #080d18; border-right: 1px solid #182338; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; }
+    .nav-item { padding: 8px 12px; border-radius: 6px; color: #94a3b8; margin-bottom: 4px; }
+    .nav-active { background: #083344; color: #22d3ee; border: 1px solid #155e75; font-weight: 600; }
+    .main { flex: 1; padding: 14px; display: grid; grid-template-columns: 1.8fr 1fr; gap: 14px; overflow-y: auto; }
+    .col { display: flex; flex-direction: column; gap: 14px; }
+    .panel { background: #0a101d; border: 1px solid #182338; border-radius: 8px; padding: 14px; }
+    .p-title { color: #22d3ee; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #182338; padding-bottom: 6px; margin-bottom: 10px; }
+    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #111a2e; font-size: 12px; }
+    .kv span:first-child { color: #94a3b8; }
+    .mono { font-family: monospace; font-weight: 600; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+    .m-card { background: #080d18; border: 1px solid #182338; border-radius: 6px; padding: 10px; }
+    input[type=range] { width: 100%; accent-color: #22d3ee; margin: 6px 0 12px 0; }
   </style>
 </head>
-<body class="h-screen flex flex-col">
-  <!-- TOP HEADER BAR (ΟΠΩΣ ΤΟ SCREENSHOT) -->
-  <header class="h-12 bg-[#080d18] border-b border-[#182338] px-4 flex items-center justify-between text-xs">
-    <div class="flex items-center gap-6">
-      <span class="text-cyan-400 font-bold text-base tracking-wide">🛰️ SolarGuard 2.0</span>
-      <span class="text-slate-400">Mission Control</span>
-      <span class="badge-green">● ONLINE</span>
-      <span id="utc-clock" class="font-mono text-slate-400">UTC 2026-11-30 15:33:00</span>
+<body>
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span style="color:#22d3ee; font-weight:800; font-size:16px;">🛰️ SolarGuard 2.0</span>
+      <span style="color:#94a3b8;">Mission Control</span>
+      <span class="badge b-green">● ONLINE</span>
+      <span class="mono" style="color:#64748b;">UTC 2026-11-30 • LEO 542.6 km</span>
     </div>
-    <div class="flex items-center gap-4">
-      <span class="text-slate-400">Global View • LEO 542.6 km</span>
-      <span class="bg-[#111a2e] px-3 py-1 rounded text-cyan-300 font-semibold">Operator: M. Kyriakidis</span>
-    </div>
+    <div style="background:#111a2e; padding:5px 12px; border-radius:6px; color:#67e8f9; font-weight:600;">Operator: M. Kyriakidis</div>
   </header>
 
-  <div class="flex flex-1 overflow-hidden">
-    <!-- LEFT SIDEBAR NAVIGATION (ΟΠΩΣ ΤΟ SCREENSHOT) -->
-    <aside class="w-48 bg-[#080d18] border-r border-[#182338] p-3 flex flex-col justify-between text-xs">
-      <div class="space-y-1">
-        <div class="bg-cyan-950/60 text-cyan-300 border border-cyan-800/50 px-3 py-2 rounded font-semibold">📊 Dashboard</div>
-        <div class="text-slate-400 px-3 py-2">🛰️ Satellites (SG-02)</div>
-        <div class="text-slate-400 px-3 py-2">📡 Telemetry Stream</div>
-        <div class="text-slate-400 px-3 py-2">🛡️ Safety Contract</div>
-        <div class="text-slate-400 px-3 py-2">🧪 Digital Twin Lab</div>
-        <div class="pt-4 border-t border-[#182338]">
-          <p class="text-[10px] text-slate-500 uppercase font-bold mb-2">Interactive Simulator</p>
-          <label class="text-slate-400 block mb-1">Solar Risk: <span id="lbl-risk" class="text-cyan-400 font-mono">0.25</span></label>
-          <input id="in-risk" type="range" min="0" max="1" step="0.05" value="0.25" class="w-full accent-cyan-400 mb-2">
-          <label class="text-slate-400 block mb-1">Data Quality: <span id="lbl-qual" class="text-cyan-400 font-mono">95%</span></label>
-          <input id="in-qual" type="range" min="0" max="100" step="5" value="95" class="w-full accent-cyan-400 mb-2">
-          <label class="text-slate-400 block mb-1">Battery: <span id="lbl-eng" class="text-cyan-400 font-mono">86%</span></label>
-          <input id="in-eng" type="range" min="0" max="100" step="2" value="86" class="w-full accent-cyan-400">
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="nav-item nav-active">📊 Mission Dashboard</div>
+        <div class="nav-item">🛰️ Satellite SG-02</div>
+        <div class="nav-item">📡 Space Weather Feed</div>
+        <div class="nav-item">🛡️ Safety Contract</div>
+        <div class="nav-item">🧪 Digital Twin Lab</div>
+        <div style="border-top:1px solid #182338; margin-top:14px; padding-top:14px;">
+          <div style="font-size:10px; color:#64748b; font-weight:700; margin-bottom:10px;">INTERACTIVE SIMULATOR</div>
+          <label>Solar Risk: <span id="lbl-risk" class="mono" style="color:#22d3ee;">0.25</span></label>
+          <input id="in-risk" type="range" min="0" max="1" step="0.05" value="0.25">
+          <label>Data Quality: <span id="lbl-qual" class="mono" style="color:#22d3ee;">95%</span></label>
+          <input id="in-qual" type="range" min="0" max="100" step="5" value="95">
+          <label>Battery Reserve: <span id="lbl-eng" class="mono" style="color:#22d3ee;">86%</span></label>
+          <input id="in-eng" type="range" min="0" max="100" step="2" value="86">
         </div>
       </div>
-      <div class="text-[11px] border-t border-[#182338] pt-3">
-        <div class="text-emerald-400 font-semibold">● Network Connected</div>
-        <div class="text-slate-500 mt-1">Ground Station: Thessaloniki<br>Lat 40.64° N Lon 22.94° E</div>
+      <div style="border-top:1px solid #182338; padding-top:10px; font-size:11px;">
+        <div style="color:#4ade80; font-weight:700;">● Network Connected</div>
+        <div style="color:#64748b; margin-top:4px;">Ground Station: Thessaloniki<br>Lat 40.64° N • Lon 22.94° E</div>
       </div>
     </aside>
-<!-- MAIN WORKSPACE -->
-    <main class="flex-1 p-3 grid grid-cols-12 gap-3 overflow-y-auto">
-      <!-- CENTER GLOBE & ORBIT VIEW (7 COLUMNS) -->
-      <div class="col-span-8 flex flex-col gap-3">
-        <div class="panel p-3 relative flex-1 min-h-[380px] flex flex-col">
-          <div class="flex justify-between items-start z-10">
+     <main class="main">
+      <div class="col">
+        <div class="panel" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="text-lg font-bold text-white">SOLARGUARD-02</span>
-                <span id="mode-badge" class="badge-green">NORMAL</span>
-              </div>
-              <p class="text-xs text-slate-400">Sun-Synchronous Orbit • 98.7° Inclination • Decision Engine Active</p>
+              <span style="font-size:18px; font-weight:800; color:#fff;">SOLARGUARD-02</span>
+              <span id="mode-badge" class="badge b-green" style="margin-left:8px;">NORMAL</span>
+              <div style="font-size:12px; color:#94a3b8; margin-top:4px;">Sun-Synchronous Orbit • 98.7° Inclination • Decision Engine Active</div>
             </div>
-            <div class="text-right font-mono text-[11px] text-slate-400">
-              NORAD ID: 59402<br>ALT: 542.6 km | VEL: 7.61 km/s
-            </div>
+            <div class="mono" style="text-align:right; font-size:11px; color:#64748b;">NORAD ID: 59402<br>ALT: 542.6 km | VEL: 7.61 km/s</div>
           </div>
-          <!-- 3D GLOBE CONTAINER -->
-          <div id="globeViz" class="w-full h-[310px] flex items-center justify-center"></div>
-          <div id="decision-banner" class="bg-[#080d18] border border-cyan-900/50 rounded px-3 py-2 text-xs text-cyan-300 font-mono">
-            ▶ DECISION ENGINE: All orbital, telemetry, and energy parameters within nominal limits.
+
+          <div style="text-align:center; margin:6px 0;">
+            <canvas id="orbitCanvas" width="540" height="270" style="max-width:100%;"></canvas>
+          </div>
+
+          <div id="decision-banner" class="mono" style="background:#080d18; border:1px solid #155e75; border-radius:6px; padding:10px; font-size:12px; color:#67e8f9;">
+            ▶ DECISION ENGINE [NORMAL]: All orbital, telemetry, and energy parameters within nominal limits.
           </div>
         </div>
 
-        <!-- BOTTOM BENCHMARKS & PASSES TABLE -->
-        <div class="panel p-3">
-          <div class="text-xs font-bold text-slate-400 uppercase mb-2">Experimental Validation & Orbital Audit Log</div>
-          <div class="grid grid-cols-4 gap-3 text-center">
-            <div class="bg-[#080d18] p-2 rounded border border-[#182338]">
-              <div class="text-[11px] text-slate-400">Benchmark Cost</div>
-              <div class="text-base font-bold text-cyan-400">56.25 <span class="text-[10px] text-emerald-400">(-41.3%)</span></div>
-            </div>
-            <div class="bg-[#080d18] p-2 rounded border border-[#182338]">
-              <div class="text-[11px] text-slate-400">Robustness (330 Runs)</div>
-              <div class="text-base font-bold text-cyan-400">39.77 <span class="text-[10px] text-emerald-400">(-45.6%)</span></div>
-            </div>
-            <div class="bg-[#080d18] p-2 rounded border border-[#182338]">
-              <div class="text-[11px] text-slate-400">Safety Violations</div>
-              <div class="text-base font-bold text-emerald-400">0 <span class="text-[10px]">(100% Safe)</span></div>
-            </div>
-            <div class="bg-[#080d18] p-2 rounded border border-[#182338]">
-              <div class="text-[11px] text-slate-400">Digital Twin Tests</div>
-              <div class="text-base font-bold text-cyan-400">9 / 10 <span class="text-[10px] text-emerald-400">Passed</span></div>
-            </div>
+        <div class="panel">
+          <div class="p-title">Experimental Validation & Benchmark Summary</div>
+          <div class="metrics-grid">
+            <div class="m-card"><div style="font-size:11px; color:#94a3b8;">Benchmark Cost</div><div style="font-size:16px; font-weight:800; color:#22d3ee;">56.25 <span style="font-size:11px; color:#4ade80;">(-41.3%)</span></div></div>
+            <div class="m-card"><div style="font-size:11px; color:#94a3b8;">Robustness (330 Runs)</div><div style="font-size:16px; font-weight:800; color:#22d3ee;">39.77 <span style="font-size:11px; color:#4ade80;">(-45.6%)</span></div></div>
+            <div class="m-card"><div style="font-size:11px; color:#94a3b8;">Safety Violations</div><div style="font-size:16px; font-weight:800; color:#4ade80;">0 <span style="font-size:11px;">(100% Safe)</span></div></div>
+            <div class="m-card"><div style="font-size:11px; color:#94a3b8;">Digital Twin Tests</div><div style="font-size:16px; font-weight:800; color:#22d3ee;">9 / 10 <span style="font-size:11px; color:#4ade80;">Passed</span></div></div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT TELEMETRY, POWER & COMM PANELS (4 COLUMNS) -->
-      <div class="col-span-4 flex flex-col gap-3">
-        <div class="panel p-3">
-          <div class="text-xs font-bold text-cyan-400 border-b border-[#182338] pb-1 mb-2">TELEMETRY & SPACE WEATHER</div>
-          <div class="kv-row"><span class="text-slate-400">Solar Risk Index</span><span id="val-risk" class="font-mono font-bold text-emerald-400">0.25</span></div>
-          <div class="kv-row"><span class="text-slate-400">Data Quality Score</span><span id="val-qual" class="font-mono">95 / 100</span></div>
-          <div class="kv-row"><span class="text-slate-400">Confidence Gate</span><span id="val-gate" class="font-mono text-emerald-400">AUTO_PASS</span></div>
-          <div class="kv-row"><span class="text-slate-400">Inclination / Velocity</span><span class="font-mono">98.7° / 7.61 km/s</span></div>
+      <div class="col">
+        <div class="panel">
+          <div class="p-title">Telemetry & Space Weather</div>
+          <div class="kv"><span>Solar Risk Index</span><span id="val-risk" class="mono" style="color:#4ade80;">0.25</span></div>
+          <div class="kv"><span>Data Quality Score</span><span id="val-qual" class="mono">95 / 100</span></div>
+          <div class="kv"><span>Confidence Gate</span><span id="val-gate" class="mono" style="color:#4ade80;">AUTO_PASS</span></div>
+          <div class="kv"><span>Inclination / Velocity</span><span class="mono">98.7° / 7.61 km/s</span></div>
+          <div class="kv"><span>Eccentricity / Period</span><span class="mono">0.0012 / 94.7 min</span></div>
         </div>
 
-        <div class="panel p-3">
-          <div class="text-xs font-bold text-cyan-400 border-b border-[#182338] pb-1 mb-2">POWER SYSTEM</div>
-          <div class="kv-row"><span class="text-slate-400">Solar Array Output</span><span id="val-solar" class="font-mono">98%</span></div>
-          <div class="kv-row"><span class="text-slate-400">Battery Reserve</span><span id="val-eng" class="font-mono text-emerald-400">86%</span></div>
-          <div class="kv-row"><span class="text-slate-400">Bus Voltage / Current</span><span class="font-mono">28.4 V / 4.2 A</span></div>
+        <div class="panel">
+          <div class="p-title">Power System</div>
+          <div class="kv"><span>Solar Array Output</span><span id="val-solar" class="mono">98%</span></div>
+          <div class="kv"><span>Battery Reserve</span><span id="val-eng" class="mono" style="color:#4ade80;">86%</span></div>
+          <div class="kv"><span>Bus Voltage / Current</span><span class="mono">28.4 V / 4.2 A</span></div>
         </div>
 
-        <div class="panel p-3">
-          <div class="text-xs font-bold text-cyan-400 border-b border-[#182338] pb-1 mb-2">COMMUNICATION & PAYLOADS</div>
-          <div class="kv-row"><span class="text-slate-400">Uplink (S-band)</span><span>8.402 GHz <span class="badge-green ml-1">LOCKED</span></span></div>
-          <div class="kv-row"><span class="text-slate-400">Downlink (S-band)</span><span>8.255 GHz <span class="badge-green ml-1">LOCKED</span></span></div>
-          <div class="kv-row"><span class="text-slate-400">Radiation Shielding</span><span id="val-shield" class="badge-green">STANDBY</span></div>
+        <div class="panel">
+          <div class="p-title">Communication & Payloads</div>
+          <div class="kv"><span>Uplink (S-band)</span><span class="mono">8.402 GHz <span class="badge b-green">LOCKED</span></span></div>
+          <div class="kv"><span>Downlink (S-band)</span><span class="mono">8.255 GHz <span class="badge b-green">LOCKED</span></span></div>
+          <div class="kv"><span>Signal Strength (CNR)</span><span class="mono">45.2 dBHz</span></div>
+          <div class="kv"><span>Radiation Shielding</span><span id="val-shield" class="badge b-green">STANDBY</span></div>
         </div>
       </div>
     </main>
   </div>
 
   <script>
-    // 3D Photorealistic Earth Globe with Satellite Orbit
-    const world = Globe()(document.getElementById('globeViz'))
-      .width(560).height(300)
-      .backgroundColor('#0a101d')
-      .globeImageUrl('//://unpkg.com')
-      .bumpImageUrl('//://unpkg.com')
-      .atmosphereColor('#38bdf8').atmosphereAltitude(0.18);
+    const canvas = document.getElementById('orbitCanvas');
+    const ctx = canvas.getContext('2d');
+    let angle = 0, orbitColor = '#22d3ee';
 
-    const orbitData = [{ startLat: 40.6, startLng: 22.9, endLat: -25.0, endLng: 135.0, color: '#00e5ff' }];
-    world.arcsData(orbitData).arcColor('color').arcDashLength(0.6).arcDashGap(0.2).arcDashAnimateTime(2000).arcStroke(1.5);
-    world.controls().autoRotate = true;
-    world.controls().autoRotateSpeed = 0.8;
+    function drawGlobe() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = 270, cy = 135, r = 92;
 
-    // Interactive SolarGuard Logic
+      ctx.fillStyle = '#ffffff44';
+      for (let i = 0; i < 50; i++) ctx.fillRect((i * 113) % 540, (i * 67) % 270, 1.5, 1.5);
+
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.3);
+      glow.addColorStop(0, '#0284c766'); glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, r * 1.3, 0, Math.PI * 2); ctx.fill();
+
+      const earth = ctx.createRadialGradient(cx - 28, cy - 28, 12, cx, cy, r);
+      earth.addColorStop(0, '#2563eb'); earth.addColorStop(0.55, '#0f172a'); earth.addColorStop(1, '#020617');
+      ctx.fillStyle = earth; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#38bdf877'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf822'; ctx.lineWidth = 1;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath(); ctx.ellipse(cx, cy, r, r * Math.abs(Math.cos(i * 0.5)), 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.ellipse(cx, cy, r * Math.abs(Math.sin(angle * 0.3)), r, 0, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.35);
+      ctx.strokeStyle = orbitColor; ctx.lineWidth = 2; ctx.setLineDash();
+      ctx.beginPath(); ctx.ellipse(0, 0, 195, 55, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+      const sx = 195 * Math.cos(angle), sy = 55 * Math.sin(angle);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = orbitColor; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, 11, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px monospace'; ctx.fillText('SG-02', sx + 14, sy - 5);
+      ctx.restore();
+
+      angle += 0.015;
+      requestAnimationFrame(drawGlobe);
+    }
+    drawGlobe();
+
     function updateSim() {
       const risk = parseFloat(document.getElementById('in-risk').value);
       const qual = parseInt(document.getElementById('in-qual').value);
@@ -155,17 +176,19 @@
       document.getElementById('val-qual').innerText = qual + ' / 100';
       document.getElementById('val-eng').innerText = eng + '%';
 
-      let mode = 'NORMAL', gate = 'AUTO_PASS', badge = 'badge-green', msg = 'Nominal orbital and telemetry parameters.';
-      if (eng < 15) { mode = 'PROTECTIVE'; gate = 'BLOCKED'; badge = 'badge-red'; msg = 'Hard Safety Constraint: Battery < 15%. High-drain action blocked.'; }
-      else if (qual < 60) { mode = 'LIMITED'; gate = 'HUMAN_REVIEW'; badge = 'badge-amber'; msg = 'Confidence Gate: Degraded telemetry quality detected.'; }
-      else if (risk >= 0.70 || eng < 30) { mode = 'PROTECTIVE'; gate = 'HUMAN_REVIEW'; badge = 'badge-red'; msg = 'Severe solar risk or low battery — protective shielding active.'; }
-      else if (risk >= 0.40) { mode = 'LIMITED'; gate = 'HUMAN_REVIEW'; badge = 'badge-amber'; msg = 'Moderate solar flux — conservative operation advised.'; }
+      let mode = 'NORMAL', gate = 'AUTO_PASS', badge = 'badge b-green', msg = 'All orbital, telemetry, and energy parameters within nominal limits.';
+      orbitColor = '#22d3ee';
+      if (eng < 15) { mode = 'PROTECTIVE'; gate = 'BLOCKED'; badge = 'badge b-red'; orbitColor = '#f87171'; msg = 'Hard Safety Constraint: Battery < 15%. High-drain action blocked.'; }
+      else if (qual < 60) { mode = 'LIMITED'; gate = 'HUMAN_REVIEW'; badge = 'badge b-amber'; orbitColor = '#fbbf24'; msg = 'Confidence Gate: Degraded telemetry quality detected.'; }
+      else if (risk >= 0.70 || eng < 30) { mode = 'PROTECTIVE'; gate = 'HUMAN_REVIEW'; badge = 'badge b-red'; orbitColor = '#f87171'; msg = 'Severe solar risk or low battery — protective shielding active.'; }
+      else if (risk >= 0.40) { mode = 'LIMITED'; gate = 'HUMAN_REVIEW'; badge = 'badge b-amber'; orbitColor = '#fbbf24'; msg = 'Moderate solar flux — conservative operation advised.'; }
 
       const b = document.getElementById('mode-badge');
       b.className = badge; b.innerText = mode;
       document.getElementById('val-gate').innerText = gate;
       document.getElementById('val-solar').innerText = mode === 'PROTECTIVE' ? '0% (SHIELDED)' : '98%';
       document.getElementById('val-shield').innerText = mode === 'PROTECTIVE' ? 'ENGAGED' : 'STANDBY';
+      document.getElementById('val-shield').className = mode === 'PROTECTIVE' ? 'badge b-red' : 'badge b-green';
       document.getElementById('decision-banner').innerText = '▶ DECISION ENGINE [' + mode + ']: ' + msg;
     }
     ['in-risk', 'in-qual', 'in-eng'].forEach(id => document.getElementById(id).addEventListener('input', updateSim));
