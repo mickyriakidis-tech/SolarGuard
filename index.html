@@ -2,213 +2,269 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolarGuard 2.0 — Digital Twin Simulation</title>
+  <title>SolarGuard 2.0 — 3D Aerospace Mission Control</title>
+  <script src="https://cloudflare.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #050912; color: #e2e8f0; font-family: system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar { height: 50px; background: #080d18; border-bottom: 1px solid #182338; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
-    .badge { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; }
-    .b-green { background: #052e16; color: #4ade80; border: 1px solid #166534; }
-    .b-amber { background: #451a03; color: #fbbf24; border: 1px solid #92400e; }
-    .b-red { background: #450a0a; color: #f87171; border: 1px solid #991b1b; }
-    .layout { display: flex; flex: 1; }
-    .sidebar { width: 245px; background: #080d18; border-right: 1px solid #182338; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; }
-    .btn { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #1e293b; background: #0f172a; color: #e2e8f0; font-weight: 600; font-size: 12px; cursor: pointer; margin-bottom: 8px; text-align: left; }
-    .btn:hover { border-color: #22d3ee; color: #22d3ee; }
-    .btn-primary { background: #083344; border-color: #06b6d4; color: #22d3ee; text-align: center; }
-    .btn-danger { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
-    .btn-warn { background: #451a03; border-color: #f59e0b; color: #fcd34d; }
-    .main { flex: 1; padding: 14px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
-    .col { display: flex; flex-direction: column; gap: 14px; }
-    .panel { background: #0a101d; border: 1px solid #182338; border-radius: 8px; padding: 14px; }
-    .p-title { color: #22d3ee; font-size: 11px; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #182338; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #111a2e; font-size: 12px; }
-    .kv span:first-child { color: #94a3b8; }
-    .mono { font-family: monospace; font-weight: 600; }
-    .log-box { max-height: 150px; overflow-y: auto; font-family: monospace; font-size: 11px; background: #060a12; padding: 8px; border-radius: 6px; border: 1px solid #182338; }
-    .log-row { padding: 4px 0; border-bottom: 1px solid #0f172a; }
-    input[type=range] { width: 100%; accent-color: #22d3ee; margin: 4px 0 10px 0; }
+    body { background: #030712; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .hud-top { height: 52px; background: linear-gradient(90deg, #060d1f, #0f172a, #060d1f); border-bottom: 1px solid #1e293b; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .pill { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+    .p-cyan { background: #083344; color: #22d3ee; border: 1px solid #06b6d4; }
+    .p-green { background: #052e16; color: #4ade80; border: 1px solid #16a34a; }
+    .p-amber { background: #451a03; color: #fbbf24; border: 1px solid #d97706; }
+    .p-red { background: #450a0a; color: #f87171; border: 1px solid #dc2626; }
+    .grid-wrap { flex: 1; display: grid; grid-template-columns: 270px 1.6fr 1.1fr; gap: 12px; padding: 12px; overflow: hidden; }
+    .card { background: #090f1d; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; }
+    .c-hdr { font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .btn { width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f1f5f9; font-weight: 600; font-size: 12px; cursor: pointer; margin-bottom: 7px; transition: 0.2s; }
+    .btn:hover { border-color: #38bdf8; background: #1e293b; }
+    .btn-go { background: linear-gradient(90deg, #0284c7, #0369a1); border-color: #38bdf8; color: #fff; }
+    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #131c31; font-size: 12px; }
+    .mono { font-family: 'Consolas', monospace; font-weight: 700; }
+    input[type=range] { width: 100%; accent-color: #38bdf8; margin: 4px 0 10px 0; }
+    .log-area { flex: 1; overflow-y: auto; font-family: 'Consolas', monospace; font-size: 11px; background: #040812; padding: 8px; border-radius: 6px; border: 1px solid #1e293b; }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="hud-top">
     <div style="display:flex; align-items:center; gap:14px;">
-      <span style="color:#22d3ee; font-weight:800; font-size:16px;">🛰️ SolarGuard 2.0</span>
-      <span style="color:#94a3b8;">Closed-Loop Digital Twin</span>
-      <span id="sim-status-badge" class="badge b-amber">⏸ PAUSED</span>
+      <span style="color:#38bdf8; font-weight:800; font-size:18px; letter-spacing:0.5px;">🛰️ SOLARGUARD 2.0</span>
+      <span style="color:#64748b; font-size:12px;">3D DIGITAL TWIN & AUTONOMOUS PROTECTION ENGINE</span>
+      <span id="top-status" class="pill p-amber">⏸ STANDBY</span>
     </div>
-    <div class="mono" style="color:#64748b;">ORBITAL STEP: <strong id="hdr-step" style="color:#fff;">0</strong></div>
+    <div style="display:flex; align-items:center; gap:14px; font-size:12px;">
+      <span class="mono" style="color:#94a3b8;">ORBITAL CYCLE: <strong id="step-num" style="color:#fff;">0</strong></span>
+      <span class="pill p-cyan">THESSALONIKI GROUND LINK</span>
+    </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
+  <div class="grid-wrap">
+    <!-- LEFT CONTROL DECK -->
+    <div class="card" style="justify-content:space-between;">
       <div>
-        <div style="font-size:10px; color:#64748b; font-weight:700; margin-bottom:8px;">MISSION CONTROLS</div>
-        <button id="btn-toggle" class="btn btn-primary" onclick="toggleSim()">▶ Start Real-Time Mission</button>
-        <button class="btn" onclick="stepSimulation()">⏭ Advance +1 Step</button>
-        <button class="btn" onclick="resetSim()">🔄 Reset Twin (90%)</button>
+        <div class="c-hdr"><span>Mission Execution</span><span>v2.4</span></div>
+        <button id="btn-run" class="btn btn-go" onclick="toggleRun()">▶ Launch Real-Time Simulation</button>
+        <button class="btn" onclick="simStep()">⏭ Execute Single Orbital Step</button>
+        <button class="btn" onclick="resetAll()">🔄 Reset Spacecraft State</button>
 
-        <div style="font-size:10px; color:#64748b; font-weight:700; margin:12px 0 8px 0;">INJECT EVENTS</div>
-        <button class="btn btn-danger" onclick="injectStorm()">☀️ Trigger Solar Storm</button>
-        <button class="btn btn-warn" onclick="injectNoise()">📡 Inject Sensor Noise</button>
-        <button class="btn" onclick="restoreNominal()">🟢 Restore Nominal Orbit</button>
+        <div class="c-hdr" style="margin-top:12px;"><span>Space Weather Scenarios</span></div>
+        <button class="btn" style="border-color:#ef4444; color:#fca5a5;" onclick="setScenario(0.92, 91, 0.12)">☀️ X-Class Solar Storm (0.92)</button>
+        <button class="btn" style="border-color:#f59e0b; color:#fde68a;" onclick="setScenario(0.68, 42, 0.45)">📡 Telemetry Spoofing / Noise</button>
+        <button class="btn" style="border-color:#10b981; color:#a7f3d0;" onclick="setScenario(0.18, 97, 0.06)">🟢 Nominal Quiet Sun (0.18)</button>
 
-        <div style="border-top:1px solid #182338; margin-top:10px; padding-top:10px;">
-          <label>Solar Risk: <span id="lbl-risk" class="mono" style="color:#22d3ee;">0.20</span></label>
-          <input id="in-risk" type="range" min="0" max="1" step="0.05" value="0.20" oninput="manualSlider()">
-          <label>Data Quality: <span id="lbl-qual" class="mono" style="color:#22d3ee;">96%</span></label>
-          <input id="in-qual" type="range" min="0" max="100" step="5" value="96" oninput="manualSlider()">
-          <label>Uncertainty: <span id="lbl-unc" class="mono" style="color:#22d3ee;">0.08</span></label>
-          <input id="in-unc" type="range" min="0" max="0.6" step="0.02" value="0.08" oninput="manualSlider()">
-        </div>
+        <div class="c-hdr" style="margin-top:12px;"><span>Manual Telemetry Override</span></div>
+        <div style="font-size:11px; color:#94a3b8;">Solar Risk: <span id="t-risk" class="mono" style="color:#38bdf8;">0.18</span></div>
+        <input id="s-risk" type="range" min="0" max="1" step="0.02" value="0.18" oninput="syncSliders()">
+        <div style="font-size:11px; color:#94a3b8;">Data Quality: <span id="t-qual" class="mono" style="color:#38bdf8;">97%</span></div>
+        <input id="s-qual" type="range" min="0" max="100" step="1" value="97" oninput="syncSliders()">
+        <div style="font-size:11px; color:#94a3b8;">Uncertainty: <span id="t-unc" class="mono" style="color:#38bdf8;">0.06</span></div>
+        <input id="s-unc" type="range" min="0" max="0.6" step="0.02" value="0.06" oninput="syncSliders()">
       </div>
-      <div style="font-size:11px; color:#4ade80;">● Closed-Loop Engine Active</div>
-    </aside>
+      <div style="font-size:11px; color:#64748b; border-top:1px solid #1e293b; padding-top:8px;">
+        Engine: <span style="color:#4ade80;">Contract Verified</span> • Human-in-the-Loop
+      </div>
+    </div>
 
-    <main class="main">
-      <div class="col">
-        <div class="panel">
-          <div class="p-title"><span>Live Battery Evolution (SolarGuard vs. Baseline)</span><span id="energy-saved-lbl" style="color:#4ade80;">Advantage: +0.0%</span></div>
-          <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:12px; align-items:center;">
-            <canvas id="orbitCanvas" width="250" height="200"></canvas>
-            <canvas id="chartCanvas" width="360" height="200" style="background:#060a12; border:1px solid #182338; border-radius:6px;"></canvas>
-          </div>
-          <div id="decision-banner" class="mono" style="margin-top:10px; background:#080d18; border:1px solid #155e75; border-radius:6px; padding:10px; font-size:12px; color:#67e8f9;">
-            ▶ Press "Start Real-Time Mission" to run the Digital Twin simulation.
-          </div>
+    <!-- CENTER 3D WEBGL VIEWPORT + LIVE TELEMETRY CHART -->
+    <div style="display:flex; flex-direction:column; gap:12px; overflow:hidden;">
+      <div class="card" style="flex:1.2; position:relative; padding:0; overflow:hidden;">
+        <div style="position:absolute; top:12px; left:14px; z-index:10; pointer-events:none;">
+          <div style="font-size:14px; font-weight:800; color:#fff;">3D ORBITAL DIGITAL TWIN (WEBGL)</div>
+          <div id="hud-3d-sub" style="font-size:11px; color:#38bdf8; font-family:monospace;">● SOLAR ARRAYS DEPLOYED • SHIELD STANDBY</div>
         </div>
-        <div class="panel">
-          <div class="p-title"><span>Real-Time Decision Audit Trail</span><span>Auto-Log</span></div>
-          <div id="audit-log" class="log-box"><div class="log-row" style="color:#64748b;">[STEP 00] Digital Twin initialized at 90.0% battery.</div></div>
+        <div id="three-box" style="width:100%; height:100%;"></div>
+        <div id="banner-msg" style="position:absolute; bottom:10px; left:12px; right:12px; background:rgba(6,13,31,0.9); border:1px solid #0284c7; border-radius:6px; padding:8px 12px; font-family:monospace; font-size:12px; color:#7dd3fc;">
+          ▶ READY: Click "Launch Real-Time Simulation" to observe closed-loop protection.
         </div>
       </div>
 
-      <div class="col">
-        <div class="panel">
-          <div class="p-title"><span>Digital Twin State</span><span id="mode-badge" class="badge b-green">NORMAL</span></div>
-          <div class="kv"><span>SolarGuard Battery</span><span id="val-eng" class="mono" style="color:#4ade80;">90.0%</span></div>
-          <div class="kv"><span>Baseline Battery</span><span id="val-base-eng" class="mono" style="color:#f87171;">90.0%</span></div>
-          <div class="kv"><span>Memory Used</span><span id="val-mem" class="mono">10.0%</span></div>
-          <div class="kv"><span>Decision Gate</span><span id="val-gate" class="mono" style="color:#4ade80;">AUTO_PASS</span></div>
-        </div>
-        <div class="panel">
-          <div class="p-title"><span>Telemetry & Space Weather</span></div>
-          <div class="kv"><span>Solar Risk</span><span id="val-risk" class="mono">0.20</span></div>
-          <div class="kv"><span>Data Quality</span><span id="val-qual" class="mono">96 / 100</span></div>
-          <div class="kv"><span>Uncertainty</span><span id="val-unc" class="mono">±0.08</span></div>
-          <div class="kv"><span>Shielding</span><span id="val-shield" class="badge b-green">STANDBY</span></div>
+      <div class="card" style="flex:0.9;">
+        <div class="c-hdr"><span>Live Energy Comparison: SolarGuard 2.0 vs. Single-Threshold Baseline</span><span id="lbl-advantage" style="color:#4ade80;">+0.0% Saved</span></div>
+        <div style="position:relative; height:165px; width:100%;"><canvas id="liveChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- RIGHT SUBSYSTEMS & AUDIT LOG -->
+    <div style="display:flex; flex-direction:column; gap:12px; overflow:hidden;">
+      <div class="card">
+        <div class="c-hdr"><span>Spacecraft Subsystems</span><span id="badge-mode" class="pill p-green">NORMAL</span></div>
+        <div class="kv"><span>SolarGuard Battery</span><span id="v-sg-batt" class="mono" style="color:#4ade80;">92.0%</span></div>
+        <div class="kv"><span>Baseline Battery</span><span id="v-ba-batt" class="mono" style="color:#f87171;">92.0%</span></div>
+        <div class="kv"><span>Telemetry Memory</span><span id="v-mem" class="mono">12.0%</span></div>
+        <div class="kv"><span>Confidence Gate</span><span id="v-gate" class="mono" style="color:#4ade80;">AUTO_PASS</span></div>
+        <div class="kv"><span>Solar Array Angle</span><span id="v-array" class="mono">0° (SUN-TRACKING)</span></div>
+      </div>
+
+      <div class="card" style="flex:1; overflow:hidden;">
+        <div class="c-hdr"><span>Immutable Decision Audit Trail</span><span>LIVE</span></div>
+        <div id="log-feed" class="log-area">
+          <div style="color:#64748b; padding:3px 0;">[INIT] 3D Digital Twin & Decision Contract online.</div>
         </div>
       </div>
-    </main>
+    </div>
   </div>
-   <script>
-    let step = 0, sgEnergy = 90.0, baseEnergy = 90.0, memoryUsed = 10.0;
-    let sgHistory = [90.0], baseHistory = [90.0], running = false, timer = null, orbitAngle = 0, orbitColor = '#22d3ee';
-    const RATES = { NORMAL: { drain: 4.0, charge: 1.5, mem: 3.0 }, LIMITED: { drain: 2.0, charge: 1.5, mem: 1.5 }, PROTECTIVE: { drain: 6.5, charge: 0.0, mem: 0.5 } };
+<script>
+    // --- 1. THREE.JS 3D EARTH, SATELLITE & ENERGY SHIELD ---
+    const box = document.getElementById('three-box');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 1000);
+    camera.position.set(0, 2.2, 6.2);
+    camera.lookAt(0, 0, 0);
 
-    function evaluateSolarGuard(risk, qual, unc, eng) {
-      if (eng < 15.0) return { action: 'PROTECTIVE', gate: 'BLOCKED', badge: 'badge b-red', color: '#f87171', reason: 'Hard Safety Constraint: Battery < 15%. Action blocked.' };
-      if (qual < 60 || unc > 0.35) return { action: 'LIMITED', gate: 'HUMAN_REVIEW', badge: 'badge b-amber', color: '#fbbf24', reason: 'Confidence Gate: Sensor noise/low quality — avoiding false Safe Mode.' };
-      if (risk >= 0.70 || eng < 30.0) return { action: 'PROTECTIVE', gate: 'HUMAN_REVIEW', badge: 'badge b-red', color: '#f87171', reason: 'High solar storm risk — shielding engaged.' };
-      if (risk >= 0.40) return { action: 'LIMITED', gate: 'HUMAN_REVIEW', badge: 'badge b-amber', color: '#fbbf24', reason: 'Moderate risk — conserving energy in LIMITED mode.' };
-      return { action: 'NORMAL', gate: 'AUTO_PASS', badge: 'badge b-green', color: '#22d3ee', reason: 'Nominal orbital & telemetry parameters.' };
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    box.appendChild(renderer.domElement);
+
+    // Stars
+    const starGeo = new THREE.BufferGeometry();
+    const starCoords = [];
+    for (let i = 0; i < 600; i++) starCoords.push((Math.random()-0.5)*40, (Math.random()-0.5)*40, (Math.random()-0.5)*40);
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starCoords, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06 })));
+
+    // Earth Wireframe + Core
+    const earthGroup = new THREE.Group();
+    const core = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0x0a192f }));
+    const wire = new THREE.Mesh(new THREE.SphereGeometry(1.52, 24, 24), new THREE.MeshBasicMaterial({ color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.35 }));
+    earthGroup.add(core, wire);
+    scene.add(earthGroup);
+
+    // 3D Satellite Model (Bus + Solar Panels + Shield)
+    const satGroup = new THREE.Group();
+    const bus = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.36), new THREE.MeshBasicMaterial({ color: 0xe2e8f0 }));
+    const panelMat = new THREE.MeshBasicMaterial({ color: 0x2563eb, side: THREE.DoubleSide });
+    const panelL = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.22), panelMat); panelL.position.x = -0.55;
+    const panelR = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.22), panelMat); panelR.position.x = 0.55;
+    const shield = new THREE.Mesh(new THREE.SphereGeometry(0.65, 20, 20), new THREE.MeshBasicMaterial({ color: 0xf87171, wireframe: true, transparent: true, opacity: 0.0 }));
+    satGroup.add(bus, panelL, panelR, shield);
+    scene.add(satGroup);
+
+    // Orbit Path Ring
+    const ringGeo = new THREE.RingGeometry(2.78, 2.81, 64);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.5 });
+    const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+    orbitRing.rotation.x = Math.PI / 2.3;
+    scene.add(orbitRing);
+
+    let angle = 0, isRunning = false, loopTimer = null;
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      earthGroup.rotation.y += 0.003;
+      angle += isRunning ? 0.018 : 0.005;
+      satGroup.position.x = Math.cos(angle) * 2.8;
+      satGroup.position.z = Math.sin(angle) * 2.8;
+      satGroup.position.y = Math.sin(angle) * 0.55;
+      satGroup.rotation.y = -angle;
+      renderer.render(scene, camera);
+    }
+    animate3D();
+
+    // --- 2. CHART.JS LIVE GRAPH ---
+    const ctxChart = document.getElementById('liveChart').getContext('2d');
+    const chart = new Chart(ctxChart, {
+      type: 'line',
+      data: {
+        labels: ['0'],
+        datasets: [
+          { label: 'SolarGuard 2.0 Battery (%)', data:, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', fill: true, tension: 0.3 },
+          { label: 'Naive Baseline Battery (%)', data:, borderColor: '#f87171', borderDash:, tension: 0.3 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        scales: { y: { min: 0, max: 100, grid: { color: '#1e293b' } }, x: { grid: { display: false } } },
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }
+      }
+    });
+
+    // --- 3. CLOSED-LOOP SIMULATION LOGIC ---
+    let step = 0, sgBatt = 92.0, baBatt = 92.0, mem = 12.0;
+    const RATES = { NORMAL: [3.8, 1.6, 2.5], LIMITED: [1.9, 1.5, 1.2], PROTECTIVE: [6.5, 0.0, 0.4] };
+
+    function decide(r, q, u, e) {
+      if (e < 15) return ['PROTECTIVE', 'BLOCKED', 'p-red', 0xf87171, 'Hard Safety Constraint: Battery < 15%. Action blocked.'];
+      if (q < 60 || u > 0.35) return ['LIMITED', 'HUMAN_REVIEW', 'p-amber', 0xfbbf24, 'Confidence Gate: Sensor noise/spoofing detected — avoiding false Safe Mode.'];
+      if (r >= 0.70 || e < 30) return ['PROTECTIVE', 'HUMAN_REVIEW', 'p-red', 0xf87171, 'Severe solar storm detected — magnetic shield & safe orientation active.'];
+      if (r >= 0.40) return ['LIMITED', 'HUMAN_REVIEW', 'p-amber', 0xfbbf24, 'Moderate solar flux — conserving energy in LIMITED mode.'];
+      return ['NORMAL', 'AUTO_PASS', 'p-green', 0x38bdf8, 'Nominal space weather & telemetry quality.'];
     }
 
-    function stepSimulation() {
+    function simStep() {
       step++;
-      const risk = parseFloat(document.getElementById('in-risk').value);
-      const qual = parseInt(document.getElementById('in-qual').value);
-      const unc = parseFloat(document.getElementById('in-unc').value);
+      const r = parseFloat(document.getElementById('s-risk').value);
+      const q = parseInt(document.getElementById('s-qual').value);
+      const u = parseFloat(document.getElementById('s-unc').value);
 
-      const dec = evaluateSolarGuard(risk, qual, unc, sgEnergy);
-      const appSG = dec.gate === 'BLOCKED' ? 'LIMITED' : dec.action;
-      sgEnergy = Math.max(0, Math.min(100, sgEnergy - RATES[appSG].drain + RATES[appSG].charge));
-      memoryUsed = Math.max(0, Math.min(100, memoryUsed + RATES[appSG].mem));
+      const [act, gate, pill, hex, msg] = decide(r, q, u, sgBatt);
+      const appSG = gate === 'BLOCKED' ? 'LIMITED' : act;
+      sgBatt = Math.max(0, Math.min(100, sgBatt - RATES[appSG][0] + RATES[appSG][1]));
+      mem = Math.max(0, Math.min(100, mem + RATES[appSG][2]));
 
-      const appBase = risk > 0.40 ? 'PROTECTIVE' : 'NORMAL';
-      baseEnergy = Math.max(0, Math.min(100, baseEnergy - RATES[appBase].drain + RATES[appBase].charge));
+      const appBA = r > 0.40 ? 'PROTECTIVE' : 'NORMAL';
+      baBatt = Math.max(0, Math.min(100, baBatt - RATES[appBA][0] + RATES[appBA][1]));
 
-      sgHistory.push(sgEnergy); baseHistory.push(baseEnergy);
-      if (sgHistory.length > 25) { sgHistory.shift(); baseHistory.shift(); }
+      // 3D Visual Feedback
+      ringMat.color.setHex(hex);
+      shield.material.opacity = appSG === 'PROTECTIVE' ? 0.55 : 0.0;
+      panelL.rotation.x = appSG === 'PROTECTIVE' ? Math.PI / 2 : 0;
+      panelR.rotation.x = appSG === 'PROTECTIVE' ? Math.PI / 2 : 0;
 
-      orbitColor = dec.color;
-      document.getElementById('hdr-step').innerText = step;
-      document.getElementById('val-eng').innerText = sgEnergy.toFixed(1) + '%';
-      document.getElementById('val-base-eng').innerText = baseEnergy.toFixed(1) + '%';
-      document.getElementById('val-mem').innerText = memoryUsed.toFixed(1) + '%';
-      document.getElementById('val-gate').innerText = dec.gate;
+      // UI Updates
+      document.getElementById('step-num').innerText = step;
+      document.getElementById('v-sg-batt').innerText = sgBatt.toFixed(1) + '%';
+      document.getElementById('v-ba-batt').innerText = baBatt.toFixed(1) + '%';
+      document.getElementById('v-mem').innerText = mem.toFixed(1) + '%';
+      document.getElementById('v-gate').innerText = gate;
+      document.getElementById('v-array').innerText = appSG === 'PROTECTIVE' ? '90° (FEATHERED)' : '0° (SUN-TRACKING)';
+      document.getElementById('hud-3d-sub').innerText = appSG === 'PROTECTIVE' ? '⚠️ RADIATION SHIELD ENGAGED • PANELS FEATHERED' : '● SOLAR ARRAYS DEPLOYED • NOMINAL ORBIT';
 
-      const b = document.getElementById('mode-badge'); b.className = dec.badge; b.innerText = dec.action;
-      document.getElementById('val-shield').innerText = appSG === 'PROTECTIVE' ? 'ENGAGED' : 'STANDBY';
-      document.getElementById('val-shield').className = appSG === 'PROTECTIVE' ? 'badge b-red' : 'badge b-green';
-      document.getElementById('decision-banner').innerText = `▶ [STEP ${step}] ${dec.action} (${dec.gate}) — ${dec.reason}`;
+      const b = document.getElementById('badge-mode'); b.className = 'pill ' + pill; b.innerText = act;
+      document.getElementById('banner-msg').innerText = `▶ [CYCLE ${step}] ${act} [${gate}]: ${msg}`;
+      const diff = (sgBatt - baBatt).toFixed(1);
+      document.getElementById('lbl-advantage').innerText = `${diff >= 0 ? '+' : ''}${diff}% Battery Saved`;
 
-      const diff = (sgEnergy - baseEnergy).toFixed(1);
-      document.getElementById('energy-saved-lbl').innerText = `Advantage: ${diff >= 0 ? '+' : ''}${diff}%`;
+      // Update Chart
+      chart.data.labels.push(String(step));
+      chart.data.datasets[0].data.push(sgBatt.toFixed(1));
+      chart.data.datasets[1].data.push(baBatt.toFixed(1));
+      if (chart.data.labels.length > 25) { chart.data.labels.shift(); chart.data.datasets[0].data.shift(); chart.data.datasets[1].data.shift(); }
+      chart.update();
 
-      const row = document.createElement('div'); row.className = 'log-row';
-      row.innerHTML = `<span style="color:#22d3ee;">[STEP ${String(step).padStart(2,'0')}]</span> Risk:${risk.toFixed(2)} Qual:${qual}% → <strong>${dec.action}</strong> | SG:${sgEnergy.toFixed(1)}% vs Base:${baseEnergy.toFixed(1)}%`;
-      document.getElementById('audit-log').prepend(row);
-      drawChart();
+      // Log Entry
+      const row = document.createElement('div');
+      row.style.padding = '3px 0'; row.style.borderBottom = '1px solid #0f172a';
+      row.innerHTML = `<span style="color:#38bdf8;">[C${String(step).padStart(2,'0')}]</span> R:${r.toFixed(2)} Q:${q}% → <strong>${act}</strong> | SG:${sgBatt.toFixed(1)}% vs Base:${baBatt.toFixed(1)}%`;
+      document.getElementById('log-feed').prepend(row);
     }
 
-    function toggleSim() {
-      running = !running;
-      document.getElementById('btn-toggle').innerText = running ? '⏸ Pause Simulation' : '▶ Resume Simulation';
-      const st = document.getElementById('sim-status-badge');
-      st.className = running ? 'badge b-green' : 'badge b-amber';
-      st.innerText = running ? '● RUNNING' : '⏸ PAUSED';
-      if (running) timer = setInterval(stepSimulation, 1200); else clearInterval(timer);
+    function toggleRun() {
+      isRunning = !isRunning;
+      document.getElementById('btn-run').innerText = isRunning ? '⏸ Pause Simulation' : '▶ Resume Simulation';
+      const st = document.getElementById('top-status');
+      st.className = isRunning ? 'pill p-green' : 'pill p-amber';
+      st.innerText = isRunning ? '● LIVE SIMULATION' : '⏸ PAUSED';
+      if (isRunning) loopTimer = setInterval(simStep, 1100); else clearInterval(loopTimer);
     }
 
-    function resetSim() {
-      if (running) toggleSim();
-      step = 0; sgEnergy = 90.0; baseEnergy = 90.0; memoryUsed = 10.0; sgHistory = [90.0]; baseHistory = [90.0];
-      document.getElementById('hdr-step').innerText = '0'; document.getElementById('val-eng').innerText = '90.0%'; document.getElementById('val-base-eng').innerText = '90.0%';
-      document.getElementById('audit-log').innerHTML = '<div class="log-row" style="color:#64748b;">[STEP 00] Reset to 90.0%.</div>';
-      drawChart();
+    function resetAll() {
+      if (isRunning) toggleRun();
+      step = 0; sgBatt = 92.0; baBatt = 92.0; mem = 12.0;
+      chart.data.labels = ['0']; chart.data.datasets[0].data =; chart.data.datasets[1].data =; chart.update();
+      document.getElementById('step-num').innerText = '0'; document.getElementById('v-sg-batt').innerText = '92.0%'; document.getElementById('v-ba-batt').innerText = '92.0%';
+      document.getElementById('log-feed').innerHTML = '<div style="color:#64748b;">[RESET] Spacecraft restored to 92.0% battery.</div>';
     }
 
-    function injectStorm() { document.getElementById('in-risk').value = 0.88; document.getElementById('in-qual').value = 92; document.getElementById('in-unc').value = 0.12; manualSlider(); }
-    function injectNoise() { document.getElementById('in-risk').value = 0.65; document.getElementById('in-qual').value = 45; document.getElementById('in-unc').value = 0.44; manualSlider(); }
-    function restoreNominal() { document.getElementById('in-risk').value = 0.20; document.getElementById('in-qual').value = 96; document.getElementById('in-unc').value = 0.08; manualSlider(); }
-
-    function manualSlider() {
-      const r = parseFloat(document.getElementById('in-risk').value), q = parseInt(document.getElementById('in-qual').value), u = parseFloat(document.getElementById('in-unc').value);
-      document.getElementById('lbl-risk').innerText = r.toFixed(2); document.getElementById('lbl-qual').innerText = q + '%'; document.getElementById('lbl-unc').innerText = u.toFixed(2);
-      document.getElementById('val-risk').innerText = r.toFixed(2); document.getElementById('val-qual').innerText = q + ' / 100'; document.getElementById('val-unc').innerText = '±' + u.toFixed(2);
+    function setScenario(r, q, u) {
+      document.getElementById('s-risk').value = r; document.getElementById('s-qual').value = q; document.getElementById('s-unc').value = u;
+      syncSliders();
     }
 
-    function drawChart() {
-      const c = document.getElementById('chartCanvas'), ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.strokeStyle = '#182338';
-      for (let y = 20; y <= 180; y += 40) { ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(345, y); ctx.stroke(); }
-      const plot = (arr, col) => {
-        if (arr.length < 2) return;
-        ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
-        arr.forEach((v, i) => { const x = 30 + (i / (arr.length - 1)) * 315, y = 180 - (v / 100) * 160; i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
-        ctx.stroke();
-      };
-      plot(baseHistory, '#f87171'); plot(sgHistory, '#22d3ee');
-      ctx.font = '10px monospace'; ctx.fillStyle = '#22d3ee'; ctx.fillText('━ SolarGuard 2.0', 35, 14); ctx.fillStyle = '#f87171'; ctx.fillText('━ Naive Baseline', 155, 14);
+    function syncSliders() {
+      document.getElementById('t-risk').innerText = parseFloat(document.getElementById('s-risk').value).toFixed(2);
+      document.getElementById('t-qual').innerText = document.getElementById('s-qual').value + '%';
+      document.getElementById('t-unc').innerText = parseFloat(document.getElementById('s-unc').value).toFixed(2);
     }
-
-    function drawOrbit() {
-      const c = document.getElementById('orbitCanvas'), ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, c.width, c.height);
-      const cx = 125, cy = 100, r = 48;
-      const g = ctx.createRadialGradient(cx - 15, cy - 15, 8, cx, cy, r); g.addColorStop(0, '#2563eb'); g.addColorStop(1, '#020617');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.35);
-      ctx.strokeStyle = orbitColor; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(0, 0, 100, 32, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(100 * Math.cos(orbitAngle), 32 * Math.sin(orbitAngle), 4, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      orbitAngle += running ? 0.04 : 0.01; requestAnimationFrame(drawOrbit);
-    }
-    drawChart(); drawOrbit();
   </script>
 </body>
 </html>
-
