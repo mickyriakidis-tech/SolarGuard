@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" width="560" height="250" style="background:#08111F;color:#E5EDF7;font-family:sans-serif">
+<text x="20" y="30" fill="#22D3EE" font-size="15" font-weight="bold">Noise Sensitivity: Risk Score Variation</text>
+<text x="20" y="83" fill="#E5EDF7" font-size="12">Clean</text>
+<rect x="200" y="65" width="260" height="22" fill="#22D3EE" rx="3"/>
+<text x="470" y="83" fill="#22C55E" font-size="12">39.50</text>
+<text x="20" y="125" fill="#E5EDF7" font-size="12">Low_Noise</text>
+<rect x="200" y="107" width="248" height="22" fill="#22D3EE" rx="3"/>
+<text x="458" y="125" fill="#22C55E" font-size="12">37.79</text>
+<text x="20" y="167" fill="#E5EDF7" font-size="12">Medium_Noise</text>
+<rect x="200" y="149" width="243" height="22" fill="#22D3EE" rx="3"/>
+<text x="453" y="167" fill="#22C55E" font-size="12">37.03</text>
+<text x="20" y="209" fill="#E5EDF7" font-size="12">High_Noise</text>
+<rect x="200" y="191" width="216" height="22" fill="#22D3EE" rx="3"/>
+<text x="426" y="209" fill="#22C55E" font-size="12">32.86</text>
+</svg>

@@ -1,0 +1,5 @@
+noise_level,initial_risk,noisy_risk,risk_diff,confidence,decision,decision_changed
+Clean,39.5,39.5,0.0,HIGH,LIMITED,False
+Low_Noise,39.5,37.79,1.71,HIGH,LIMITED,False
+Medium_Noise,39.5,37.03,2.47,MEDIUM,LIMITED,False
+High_Noise,39.5,32.86,6.64,LOW,LIMITED,False

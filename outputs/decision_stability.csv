@@ -1,0 +1,6 @@
+solar_wind_kms,risk_score,confidence,decision,human_review
+500,35.0,HIGH,LIMITED,False
+510,36.0,HIGH,LIMITED,False
+520,37.0,HIGH,LIMITED,False
+530,38.0,HIGH,LIMITED,False
+540,39.0,HIGH,LIMITED,False
