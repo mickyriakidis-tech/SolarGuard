@@ -28,8 +28,17 @@
 
 ---
 
-## 🚀 How to Run Locally
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run Decision Engine: `python decision_engine.py`
-3. Launch Live Dashboard: `python -m streamlit run mission_dashboard.py`
-4. Run Full Test Suite: `python -m unittest discover`
+## 🚀 Quick Start Guide
+1. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Run System Integration & Robustness Validation (Days 41–42):**
+   ```bash
+   python advanced_robustness.py
+   python -m unittest discover -s tests -v
+   ```
+3. **Launch the Scientific Intelligence Dashboard (Day 43):**
+   ```bash
+   python -m streamlit run dashboard/app.py
+   ```
