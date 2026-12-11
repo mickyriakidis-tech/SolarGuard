@@ -33,12 +33,12 @@
    ```bash
    pip install -r requirements.txt
    ```
-2. **Run System Integration & Robustness Validation (Days 41–42):**
+2. **Run End-to-End Integration, Robustness & Dashboard Tests:**
    ```bash
    python advanced_robustness.py
    python -m unittest discover -s tests -v
    ```
-3. **Launch the Scientific Intelligence Dashboard (Day 43):**
+3. **Launch the Scientific Intelligence Dashboard:**
    ```bash
    python -m streamlit run dashboard/app.py
    ```
