@@ -1,0 +1,12 @@
+<svg xmlns="http://w3.org" width="600" height="250" style="background:#08111F;color:#E5EDF7;font-family:sans-serif">
+<text x="20" y="30" fill="#22D3EE" font-size="15" font-weight="bold">Adaptive Decision Testing: False Recommendation Rate (%)</text>
+<text x="20" y="83" fill="#E5EDF7" font-size="12">Strategy_A_Fixed</text>
+<rect x="280" y="65" width="79" height="22" fill="#EF4444" rx="3"/>
+<text x="369" y="83" fill="#EF4444" font-size="12">33.3%</text>
+<text x="20" y="128" fill="#E5EDF7" font-size="12">Strategy_B_Adaptive</text>
+<rect x="280" y="110" width="39" height="22" fill="#F59E0B" rx="3"/>
+<text x="329" y="128" fill="#F59E0B" font-size="12">16.7%</text>
+<text x="20" y="173" fill="#E5EDF7" font-size="12">Strategy_C_Adaptive_ConfidenceGate</text>
+<rect x="280" y="155" width="8" height="22" fill="#22C55E" rx="3"/>
+<text x="298" y="173" fill="#22C55E" font-size="12">0.0%</text>
+</svg>
