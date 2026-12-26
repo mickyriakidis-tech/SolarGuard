@@ -1,0 +1,5 @@
+test_case,quality,uncertainty,risk_score,expected_confidence,actual_confidence,decision,human_review,status
+CASE_HIGH,0.96,0.08,75.0,HIGH,HIGH,PROTECTIVE,True,FAIL
+CASE_MEDIUM,0.9,0.28,50.0,MEDIUM,MEDIUM,LIMITED_WITH_CAVEATS,True,PASS
+CASE_LOW,0.85,0.44,75.0,LOW,LOW,DEFER_TO_HUMAN,True,PASS
+CASE_INVALID,0.3,0.1,75.0,INVALID,INVALID,DEFER_TO_HUMAN,True,PASS

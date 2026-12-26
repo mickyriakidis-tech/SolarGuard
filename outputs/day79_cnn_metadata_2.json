@@ -1,0 +1,36 @@
+{
+    "model_name": "SolarGuard 1D-CNN",
+    "model_file": "day79_cnn_model_2.keras",
+    "input_file": "day29_noaa_unified_data_2.csv",
+    "features": [
+        "speed",
+        "bz_gsm"
+    ],
+    "class_names": [
+        "QUIET",
+        "MODERATE",
+        "ELEVATED"
+    ],
+    "window_size": 60,
+    "stride": 10,
+    "training_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15000000000000005,
+    "feature_mean": [
+        429.7566223144531,
+        -3.0232431888580322
+    ],
+    "feature_std": [
+        113.65198516845703,
+        6.12324857711792
+    ],
+    "validation_accuracy": 0.8125,
+    "created_utc": "2026-12-26T17:06:22.729910+00:00",
+    "label_definition": "Heuristic pattern categories derived from window mean solar wind speed and mean absolute IMF Bz. These are not independently verified storm labels.",
+    "scientific_limitations": [
+        "The model classifies heuristic categories, not future events.",
+        "The labels are derived from the same input features.",
+        "Independent event labels are required for forecasting claims.",
+        "The test set must remain unused until Day 80."
+    ]
+}

@@ -1,0 +1,4 @@
+category,status,count
+1_Functional,PASS,9
+2_Robustness_DataQuality,PASS,5
+3_Dashboard_Integrity,PASS,1

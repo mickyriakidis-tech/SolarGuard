@@ -1,0 +1,16 @@
+SOLARGUARD CONFIDENCE GATE EVALUATION
+==================================================
+
+confidence  sample_count  human_review_count  normal_actions  protective_actions  limited_actions
+      HIGH             2                   0               1                   1                0
+    MEDIUM             0                   0               0                   0                0
+       LOW             1                   0               0                   0                1
+   INVALID             1                   0               0                   0                1
+
+ACTION DISTRIBUTION
+    action  count
+   LIMITED      2
+    NORMAL      1
+PROTECTIVE      1
+
+This is a descriptive evaluation of existing gate outputs, not a calibration study.

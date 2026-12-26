@@ -1,0 +1,10 @@
+{
+  "parameters": {
+    "initial_cme_speed_km_s": 900.0,
+    "solar_wind_speed_km_s": 420.0,
+    "drag_parameter_per_km": 2e-08,
+    "initial_distance_solar_radii": 20.0,
+    "time_step_seconds": 600.0,
+    "dt_sec": 600.0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "spacecraft_name": "SOLARGUARD-02",
+  "battery_capacity_wh": 100.0,
+  "initial_energy_wh": 85.0,
+  "initial_memory_pct": 15.0,
+  "is_simulated": true
+}

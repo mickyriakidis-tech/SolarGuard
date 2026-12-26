@@ -1,0 +1,796 @@
+SOLARGUARD LLM ARCHITECTURE REPORT
+==================================================
+
+Created UTC: 2026-12-26T17:06:40.234963+00:00
+Available sources: 4
+Readable sources: 4
+
+SOURCE STATUS
+--------------------------------------------------
+       source                               file  available  readable  row_count           error
+space_weather      day29_noaa_unified_data_2.csv       True      True       2500             NaN
+   validation     day30_validation_results_2.csv      False     False          0 File not found.
+          cme day36_integrated_dbm_results_2.csv       True      True          2             NaN
+ digital_twin    day38_resource_simulation_2.csv       True      True          3             NaN
+         risk    day39_hybrid_risk_results_2.csv      False     False          0 File not found.
+   confidence  day49_decision_gate_results_2.csv       True      True          4             NaN
+      history       day49_decision_history_2.csv      False     False          0 File not found.
+
+ARCHITECTURE COMPONENTS
+--------------------------------------------------
+1. Question validation
+2. Domain detection
+3. Structured data retrieval
+4. Scientific context construction
+5. LLM request preparation
+6. Grounded response generation
+7. Uncertainty and limitation disclosure
+
+EXAMPLE REQUEST PACKAGES
+--------------------------------------------------
+[
+  {
+    "status": "READY_FOR_LLM",
+    "question": "What do the latest Solar Wind measurements show?",
+    "detected_domains": [
+      "space_weather"
+    ],
+    "system_instructions": [
+      "Answer using only supplied SolarGuard context.",
+      "Never invent measurements or timestamps.",
+      "Identify missing or unavailable data.",
+      "Distinguish observations from simulations.",
+      "Explain uncertainty and model limitations.",
+      "Do not change Confidence Gate decisions.",
+      "Do not issue spacecraft control commands.",
+      "State when human review is required."
+    ],
+    "context": {
+      "system": "SolarGuard",
+      "created_utc": "2026-12-26T17:06:40.234963+00:00",
+      "prototype_status": "Research prototype",
+      "operational_control": false,
+      "sources": {
+        "space_weather": {
+          "available": true,
+          "readable": true,
+          "row_count": 2500,
+          "columns": [
+            "time_tag",
+            "timestamp",
+            "speed",
+            "solar_wind_kms",
+            "bz_gsm",
+            "imf_bz_nt",
+            "density",
+            "proton_density_cm3",
+            "source",
+            "data_quality",
+            "is_simulated"
+          ],
+          "recent_records": [
+            {
+              "time_tag": "2026-12-28 13:50:00",
+              "timestamp": "2026-12-28 13:50:00",
+              "speed": 385.95,
+              "solar_wind_kms": 385.95,
+              "bz_gsm": -8.68,
+              "imf_bz_nt": -8.68,
+              "density": 6.76,
+              "proton_density_cm3": 6.76,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 13:55:00",
+              "timestamp": "2026-12-28 13:55:00",
+              "speed": 380.2,
+              "solar_wind_kms": 380.2,
+              "bz_gsm": -8.81,
+              "imf_bz_nt": -8.81,
+              "density": 6.85,
+              "proton_density_cm3": 6.85,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:00:00",
+              "timestamp": "2026-12-28 14:00:00",
+              "speed": 348.61,
+              "solar_wind_kms": 348.61,
+              "bz_gsm": -8.68,
+              "imf_bz_nt": -8.68,
+              "density": 6.93,
+              "proton_density_cm3": 6.93,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:05:00",
+              "timestamp": "2026-12-28 14:05:00",
+              "speed": 349.2,
+              "solar_wind_kms": 349.2,
+              "bz_gsm": -9.47,
+              "imf_bz_nt": -9.47,
+              "density": 7.02,
+              "proton_density_cm3": 7.02,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:10:00",
+              "timestamp": "2026-12-28 14:10:00",
+              "speed": 356.24,
+              "solar_wind_kms": 356.24,
+              "bz_gsm": -9.2,
+              "imf_bz_nt": -9.2,
+              "density": 7.1,
+              "proton_density_cm3": 7.1,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:15:00",
+              "timestamp": "2026-12-28 14:15:00",
+              "speed": 354.12,
+              "solar_wind_kms": 354.12,
+              "bz_gsm": -12.25,
+              "imf_bz_nt": -12.25,
+              "density": 7.19,
+              "proton_density_cm3": 7.19,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:20:00",
+              "timestamp": "2026-12-28 14:20:00",
+              "speed": 345.4,
+              "solar_wind_kms": 345.4,
+              "bz_gsm": -8.72,
+              "imf_bz_nt": -8.72,
+              "density": 7.27,
+              "proton_density_cm3": 7.27,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:25:00",
+              "timestamp": "2026-12-28 14:25:00",
+              "speed": 362.12,
+              "solar_wind_kms": 362.12,
+              "bz_gsm": -11.61,
+              "imf_bz_nt": -11.61,
+              "density": 7.36,
+              "proton_density_cm3": 7.36,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:30:00",
+              "timestamp": "2026-12-28 14:30:00",
+              "speed": 344.01,
+              "solar_wind_kms": 344.01,
+              "bz_gsm": -9.85,
+              "imf_bz_nt": -9.85,
+              "density": 7.44,
+              "proton_density_cm3": 7.44,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:35:00",
+              "timestamp": "2026-12-28 14:35:00",
+              "speed": 367.79,
+              "solar_wind_kms": 367.79,
+              "bz_gsm": -12.67,
+              "imf_bz_nt": -12.67,
+              "density": 7.52,
+              "proton_density_cm3": 7.52,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:40:00",
+              "timestamp": "2026-12-28 14:40:00",
+              "speed": 352.79,
+              "solar_wind_kms": 352.79,
+              "bz_gsm": -11.02,
+              "imf_bz_nt": -11.02,
+              "density": 7.6,
+              "proton_density_cm3": 7.6,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:45:00",
+              "timestamp": "2026-12-28 14:45:00",
+              "speed": 357.22,
+              "solar_wind_kms": 357.22,
+              "bz_gsm": -8.61,
+              "imf_bz_nt": -8.61,
+              "density": 7.68,
+              "proton_density_cm3": 7.68,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:50:00",
+              "timestamp": "2026-12-28 14:50:00",
+              "speed": 343.91,
+              "solar_wind_kms": 343.91,
+              "bz_gsm": -9.82,
+              "imf_bz_nt": -9.82,
+              "density": 7.76,
+              "proton_density_cm3": 7.76,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 14:55:00",
+              "timestamp": "2026-12-28 14:55:00",
+              "speed": 330.36,
+              "solar_wind_kms": 330.36,
+              "bz_gsm": -10.56,
+              "imf_bz_nt": -10.56,
+              "density": 7.84,
+              "proton_density_cm3": 7.84,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:00:00",
+              "timestamp": "2026-12-28 15:00:00",
+              "speed": 328.71,
+              "solar_wind_kms": 328.71,
+              "bz_gsm": -12.96,
+              "imf_bz_nt": -12.96,
+              "density": 7.92,
+              "proton_density_cm3": 7.92,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:05:00",
+              "timestamp": "2026-12-28 15:05:00",
+              "speed": 323.96,
+              "solar_wind_kms": 323.96,
+              "bz_gsm": -12.14,
+              "imf_bz_nt": -12.14,
+              "density": 8.0,
+              "proton_density_cm3": 8.0,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:10:00",
+              "timestamp": "2026-12-28 15:10:00",
+              "speed": 313.95,
+              "solar_wind_kms": 313.95,
+              "bz_gsm": -11.18,
+              "imf_bz_nt": -11.18,
+              "density": 8.07,
+              "proton_density_cm3": 8.07,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:15:00",
+              "timestamp": "2026-12-28 15:15:00",
+              "speed": 326.58,
+              "solar_wind_kms": 326.58,
+              "bz_gsm": -10.41,
+              "imf_bz_nt": -10.41,
+              "density": 8.15,
+              "proton_density_cm3": 8.15,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:20:00",
+              "timestamp": "2026-12-28 15:20:00",
+              "speed": 326.15,
+              "solar_wind_kms": 326.15,
+              "bz_gsm": -10.8,
+              "imf_bz_nt": -10.8,
+              "density": 8.22,
+              "proton_density_cm3": 8.22,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:25:00",
+              "timestamp": "2026-12-28 15:25:00",
+              "speed": 313.91,
+              "solar_wind_kms": 313.91,
+              "bz_gsm": -12.0,
+              "imf_bz_nt": -12.0,
+              "density": 8.3,
+              "proton_density_cm3": 8.3,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:30:00",
+              "timestamp": "2026-12-28 15:30:00",
+              "speed": 327.53,
+              "solar_wind_kms": 327.53,
+              "bz_gsm": -10.52,
+              "imf_bz_nt": -10.52,
+              "density": 8.37,
+              "proton_density_cm3": 8.37,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:35:00",
+              "timestamp": "2026-12-28 15:35:00",
+              "speed": 322.89,
+              "solar_wind_kms": 322.89,
+              "bz_gsm": -9.22,
+              "imf_bz_nt": -9.22,
+              "density": 8.44,
+              "proton_density_cm3": 8.44,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:40:00",
+              "timestamp": "2026-12-28 15:40:00",
+              "speed": 319.86,
+              "solar_wind_kms": 319.86,
+              "bz_gsm": -10.0,
+              "imf_bz_nt": -10.0,
+              "density": 8.51,
+              "proton_density_cm3": 8.51,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:45:00",
+              "timestamp": "2026-12-28 15:45:00",
+              "speed": 315.63,
+              "solar_wind_kms": 315.63,
+              "bz_gsm": -11.62,
+              "imf_bz_nt": -11.62,
+              "density": 8.58,
+              "proton_density_cm3": 8.58,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:50:00",
+              "timestamp": "2026-12-28 15:50:00",
+              "speed": 339.77,
+              "solar_wind_kms": 339.77,
+              "bz_gsm": -12.9,
+              "imf_bz_nt": -12.9,
+              "density": 8.65,
+              "proton_density_cm3": 8.65,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 15:55:00",
+              "timestamp": "2026-12-28 15:55:00",
+              "speed": 307.67,
+              "solar_wind_kms": 307.67,
+              "bz_gsm": -9.78,
+              "imf_bz_nt": -9.78,
+              "density": 8.72,
+              "proton_density_cm3": 8.72,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 16:00:00",
+              "timestamp": "2026-12-28 16:00:00",
+              "speed": 309.37,
+              "solar_wind_kms": 309.37,
+              "bz_gsm": -11.61,
+              "imf_bz_nt": -11.61,
+              "density": 8.79,
+              "proton_density_cm3": 8.79,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 16:05:00",
+              "timestamp": "2026-12-28 16:05:00",
+              "speed": 321.17,
+              "solar_wind_kms": 321.17,
+              "bz_gsm": -12.31,
+              "imf_bz_nt": -12.31,
+              "density": 8.85,
+              "proton_density_cm3": 8.85,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 16:10:00",
+              "timestamp": "2026-12-28 16:10:00",
+              "speed": 327.15,
+              "solar_wind_kms": 327.15,
+              "bz_gsm": -12.12,
+              "imf_bz_nt": -12.12,
+              "density": 8.92,
+              "proton_density_cm3": 8.92,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            },
+            {
+              "time_tag": "2026-12-28 16:15:00",
+              "timestamp": "2026-12-28 16:15:00",
+              "speed": 323.04,
+              "solar_wind_kms": 323.04,
+              "bz_gsm": -12.58,
+              "imf_bz_nt": -12.58,
+              "density": 8.98,
+              "proton_density_cm3": 8.98,
+              "source": "NOAA_SWPC_UNIFIED",
+              "data_quality": 0.95,
+              "is_simulated": true
+            }
+          ],
+          "numeric_summary": {
+            "speed": {
+              "mean": 337.5086666666667,
+              "minimum": 307.67,
+              "maximum": 385.95,
+              "latest": 323.04
+            },
+            "solar_wind_kms": {
+              "mean": 337.5086666666667,
+              "minimum": 307.67,
+              "maximum": 385.95,
+              "latest": 323.04
+            },
+            "bz_gsm": {
+              "mean": -10.736666666666666,
+              "minimum": -12.96,
+              "maximum": -8.61,
+              "latest": -12.58
+            },
+            "imf_bz_nt": {
+              "mean": -10.736666666666666,
+              "minimum": -12.96,
+              "maximum": -8.61,
+              "latest": -12.58
+            },
+            "density": {
+              "mean": 7.926333333333332,
+              "minimum": 6.76,
+              "maximum": 8.98,
+              "latest": 8.98
+            },
+            "proton_density_cm3": {
+              "mean": 7.926333333333332,
+              "minimum": 6.76,
+              "maximum": 8.98,
+              "latest": 8.98
+            },
+            "data_quality": {
+              "mean": 0.9499999999999997,
+              "minimum": 0.95,
+              "maximum": 0.95,
+              "latest": 0.95
+            }
+          }
+        }
+      },
+      "limitations": [
+        "The spacecraft profile is hypothetical.",
+        "The digital twin is simulation-based.",
+        "DBM outputs depend on simplified assumptions.",
+        "Risk scores are prototype metrics.",
+        "Confidence labels represent evidence sufficiency.",
+        "No real spacecraft control is performed.",
+        "Unavailable measurements must not be invented."
+      ]
+    }
+  },
+  {
+    "status": "READY_FOR_LLM",
+    "question": "Why did the Confidence Gate return LOW?",
+    "detected_domains": [
+      "confidence"
+    ],
+    "system_instructions": [
+      "Answer using only supplied SolarGuard context.",
+      "Never invent measurements or timestamps.",
+      "Identify missing or unavailable data.",
+      "Distinguish observations from simulations.",
+      "Explain uncertainty and model limitations.",
+      "Do not change Confidence Gate decisions.",
+      "Do not issue spacecraft control commands.",
+      "State when human review is required."
+    ],
+    "context": {
+      "system": "SolarGuard",
+      "created_utc": "2026-12-26T17:06:40.234963+00:00",
+      "prototype_status": "Research prototype",
+      "operational_control": false,
+      "sources": {
+        "confidence": {
+          "available": true,
+          "readable": true,
+          "row_count": 4,
+          "columns": [
+            "scenario_id",
+            "confidence",
+            "recommended_action",
+            "human_review_required",
+            "explanation"
+          ],
+          "recent_records": [
+            {
+              "scenario_id": "S1",
+              "confidence": "HIGH",
+              "recommended_action": "NORMAL",
+              "human_review_required": false,
+              "explanation": "Nominal"
+            },
+            {
+              "scenario_id": "S2",
+              "confidence": "HIGH",
+              "recommended_action": "PROTECTIVE",
+              "human_review_required": true,
+              "explanation": "Storm"
+            },
+            {
+              "scenario_id": "S3",
+              "confidence": "LOW",
+              "recommended_action": "LIMITED",
+              "human_review_required": true,
+              "explanation": "High uncertainty"
+            },
+            {
+              "scenario_id": "S4",
+              "confidence": "INVALID",
+              "recommended_action": "LIMITED",
+              "human_review_required": true,
+              "explanation": "Missing data"
+            }
+          ],
+          "numeric_summary": {}
+        }
+      },
+      "limitations": [
+        "The spacecraft profile is hypothetical.",
+        "The digital twin is simulation-based.",
+        "DBM outputs depend on simplified assumptions.",
+        "Risk scores are prototype metrics.",
+        "Confidence labels represent evidence sufficiency.",
+        "No real spacecraft control is performed.",
+        "Unavailable measurements must not be invented."
+      ]
+    }
+  },
+  {
+    "status": "READY_FOR_LLM",
+    "question": "Explain the Digital Twin battery status.",
+    "detected_domains": [
+      "digital_twin"
+    ],
+    "system_instructions": [
+      "Answer using only supplied SolarGuard context.",
+      "Never invent measurements or timestamps.",
+      "Identify missing or unavailable data.",
+      "Distinguish observations from simulations.",
+      "Explain uncertainty and model limitations.",
+      "Do not change Confidence Gate decisions.",
+      "Do not issue spacecraft control commands.",
+      "State when human review is required."
+    ],
+    "context": {
+      "system": "SolarGuard",
+      "created_utc": "2026-12-26T17:06:40.234963+00:00",
+      "prototype_status": "Research prototype",
+      "operational_control": false,
+      "sources": {
+        "digital_twin": {
+          "available": true,
+          "readable": true,
+          "row_count": 3,
+          "columns": [
+            "scenario",
+            "time_hours",
+            "battery_energy_wh",
+            "memory_utilization_pct",
+            "radiation_exposure_index"
+          ],
+          "recent_records": [
+            {
+              "scenario": "NOMINAL",
+              "time_hours": 1.0,
+              "battery_energy_wh": 85.0,
+              "memory_utilization_pct": 15.0,
+              "radiation_exposure_index": 0.05
+            },
+            {
+              "scenario": "ELEVATED",
+              "time_hours": 2.0,
+              "battery_energy_wh": 78.0,
+              "memory_utilization_pct": 22.0,
+              "radiation_exposure_index": 0.18
+            },
+            {
+              "scenario": "SEVERE",
+              "time_hours": 3.0,
+              "battery_energy_wh": 62.0,
+              "memory_utilization_pct": 25.0,
+              "radiation_exposure_index": 0.45
+            }
+          ],
+          "numeric_summary": {
+            "time_hours": {
+              "mean": 2.0,
+              "minimum": 1.0,
+              "maximum": 3.0,
+              "latest": 3.0
+            },
+            "battery_energy_wh": {
+              "mean": 75.0,
+              "minimum": 62.0,
+              "maximum": 85.0,
+              "latest": 62.0
+            },
+            "memory_utilization_pct": {
+              "mean": 20.666666666666668,
+              "minimum": 15.0,
+              "maximum": 25.0,
+              "latest": 25.0
+            },
+            "radiation_exposure_index": {
+              "mean": 0.22666666666666666,
+              "minimum": 0.05,
+              "maximum": 0.45,
+              "latest": 0.45
+            }
+          }
+        }
+      },
+      "limitations": [
+        "The spacecraft profile is hypothetical.",
+        "The digital twin is simulation-based.",
+        "DBM outputs depend on simplified assumptions.",
+        "Risk scores are prototype metrics.",
+        "Confidence labels represent evidence sufficiency.",
+        "No real spacecraft control is performed.",
+        "Unavailable measurements must not be invented."
+      ]
+    }
+  },
+  {
+    "status": "READY_FOR_LLM",
+    "question": "What does the CME simulation show?",
+    "detected_domains": [
+      "cme"
+    ],
+    "system_instructions": [
+      "Answer using only supplied SolarGuard context.",
+      "Never invent measurements or timestamps.",
+      "Identify missing or unavailable data.",
+      "Distinguish observations from simulations.",
+      "Explain uncertainty and model limitations.",
+      "Do not change Confidence Gate decisions.",
+      "Do not issue spacecraft control commands.",
+      "State when human review is required."
+    ],
+    "context": {
+      "system": "SolarGuard",
+      "created_utc": "2026-12-26T17:06:40.234963+00:00",
+      "prototype_status": "Research prototype",
+      "operational_control": false,
+      "sources": {
+        "cme": {
+          "available": true,
+          "readable": true,
+          "row_count": 2,
+          "columns": [
+            "scenario",
+            "time_hours",
+            "velocity_km_s",
+            "distance_km",
+            "distance_solar_radii",
+            "r_au"
+          ],
+          "recent_records": [
+            {
+              "scenario": "Baseline",
+              "time_hours": 0.0,
+              "velocity_km_s": 900.0,
+              "distance_km": 13914000.0,
+              "distance_solar_radii": 20.0,
+              "r_au": 0.09
+            },
+            {
+              "scenario": "Baseline",
+              "time_hours": 48.0,
+              "velocity_km_s": 610.0,
+              "distance_km": 149597870.7,
+              "distance_solar_radii": 215.0,
+              "r_au": 1.0
+            }
+          ],
+          "numeric_summary": {
+            "time_hours": {
+              "mean": 24.0,
+              "minimum": 0.0,
+              "maximum": 48.0,
+              "latest": 48.0
+            },
+            "velocity_km_s": {
+              "mean": 755.0,
+              "minimum": 610.0,
+              "maximum": 900.0,
+              "latest": 610.0
+            },
+            "distance_km": {
+              "mean": 81755935.35,
+              "minimum": 13914000.0,
+              "maximum": 149597870.7,
+              "latest": 149597870.7
+            },
+            "distance_solar_radii": {
+              "mean": 117.5,
+              "minimum": 20.0,
+              "maximum": 215.0,
+              "latest": 215.0
+            },
+            "r_au": {
+              "mean": 0.545,
+              "minimum": 0.09,
+              "maximum": 1.0,
+              "latest": 1.0
+            }
+          }
+        }
+      },
+      "limitations": [
+        "The spacecraft profile is hypothetical.",
+        "The digital twin is simulation-based.",
+        "DBM outputs depend on simplified assumptions.",
+        "Risk scores are prototype metrics.",
+        "Confidence labels represent evidence sufficiency.",
+        "No real spacecraft control is performed.",
+        "Unavailable measurements must not be invented."
+      ]
+    }
+  }
+]
+
+LIMITATIONS
+--------------------------------------------------
+This day prepares context and request structures.
+No external LLM API is called.
+No model response is generated.
+The assistant must not invent unavailable measurements.

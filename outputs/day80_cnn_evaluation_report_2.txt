@@ -1,0 +1,49 @@
+SOLARGUARD CNN EVALUATION REPORT
+==================================================
+
+Model: SolarGuard 1D-CNN
+Test windows: 32
+Window size: 60
+Features: ['speed', 'bz_gsm']
+
+CNN TEST METRICS
+--------------------------------------------------
+Accuracy: 0.8750
+Macro precision: 0.6190
+Macro recall: 0.6667
+Macro F1-score: 0.6410
+
+MAJORITY-CLASS BASELINE
+--------------------------------------------------
+Training majority class: MODERATE
+Training class counts: {'MODERATE': 90, 'QUIET': 51, 'ELEVATED': 29}
+Baseline accuracy: 0.7500
+CNN accuracy minus baseline: 0.1250
+
+CONFUSION MATRIX
+--------------------------------------------------
+[[ 4  0  0]
+ [ 0 24  0]
+ [ 0  4  0]]
+
+CLASSIFICATION DETAILS
+--------------------------------------------------
+QUIET: precision=1.0000, recall=1.0000, F1=1.0000, support=4
+MODERATE: precision=0.8571, recall=1.0000, F1=0.9231, support=24
+ELEVATED: precision=0.0000, recall=0.0000, F1=0.0000, support=4
+
+SCIENTIFIC LIMITATIONS
+--------------------------------------------------
+1. The target categories are heuristic pattern labels.
+2. The labels are derived from the same features used as input.
+3. This experiment evaluates pattern classification, not future storm prediction.
+4. A majority-class baseline does not replace comparison with independent scientific labels.
+5. The test results apply only to this dataset and chronological split.
+6. Independent event catalogues and additional validation are required.
+
+INTERPRETATION
+--------------------------------------------------
+The CNN performed better than the majority-class baseline on this test split. This does not establish forecasting skill.
+
+This report describes an experimental prototype evaluation.
+It does not demonstrate operational space-weather forecasting.

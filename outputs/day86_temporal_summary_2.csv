@@ -1,0 +1,2 @@
+period,window_count,accuracy,macro_f1,correct_count
+2026-12,32,0.875,0.6410256410256411,28

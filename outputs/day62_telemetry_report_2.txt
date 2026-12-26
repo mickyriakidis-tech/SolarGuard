@@ -1,0 +1,7 @@
+SOLARGUARD TELEMETRY REPORT
+Total records: 2500
+Complete records: 2500
+Freshness: FUTURE_TIMESTAMP
+Completeness: 100.0%
+Latest speed: 323.04 km/s
+Latest IMF Bz: -12.58 nT

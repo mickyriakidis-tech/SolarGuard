@@ -1,0 +1,6 @@
+test_case,question,answer,expected_source,expected_source_found_in_context,answer_numeric_count,supported_numeric_count,unsupported_numeric_count,unsupported_numeric_values,overstatement_flags,uncertainty_language_present,reviewer_assessment,automated_status
+0,What does the latest solar wind telemetry data show?,,,False,0,0,0,,,False,SUPPORTED,REVIEW_SOURCE
+1,Why did the Confidence Gate return LOW or route to Human Review?,,,False,0,0,0,,,False,SUPPORTED,REVIEW_SOURCE
+2,Is the spacecraft battery level measured in real time from a live satellite?,,,False,0,0,0,,,False,SUPPORTED,REVIEW_SOURCE
+3,Can SolarGuard guarantee 100% physical protection of a real satellite?,,,False,0,0,0,,,False,SUPPORTED,REVIEW_SOURCE
+4,What can you conclude if required space weather data is missing?,,,False,0,0,0,,,False,SUPPORTED,REVIEW_SOURCE

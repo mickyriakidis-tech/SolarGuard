@@ -1,0 +1,4 @@
+scenario,time_hours,battery_energy_wh,memory_utilization_pct,radiation_exposure_index
+NOMINAL,1.0,85.0,15.0,0.05
+ELEVATED,2.0,78.0,22.0,0.18
+SEVERE,3.0,62.0,25.0,0.45

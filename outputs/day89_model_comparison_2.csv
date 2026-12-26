@@ -1,0 +1,20 @@
+model,metric,value
+Physics-only,availability,AVAILABLE
+Physics-only,mean_velocity_km_s,755.0
+Physics-only,latest_velocity_km_s,610.0
+Physics-only,latest_distance_km,149597870.7
+Physics-only,evidence_quality,SIMULATION_ONLY
+Physics + CNN,availability,METRIC_SCHEMA_INCOMPLETE
+Physics + CNN,accuracy,
+Physics + CNN,macro_f1,
+Physics + CNN,prediction_rows,32
+Physics + CNN,independent_label_validation,HEURISTIC_LABELS_ONLY_OR_UNAVAILABLE
+Physics + CNN,evidence_quality,NOT_INDEPENDENTLY_VALIDATED
+Physics + CNN,macro_precision,
+Physics + CNN,macro_recall,
+Hybrid Decision Support,availability,PARTIAL
+Hybrid Decision Support,risk_score,
+Hybrid Decision Support,confidence_level,INVALID
+Hybrid Decision Support,recommended_action,LIMITED
+Hybrid Decision Support,grounding_cases_requiring_review,5
+Hybrid Decision Support,evidence_quality,REQUIRES_HUMAN_REVIEW

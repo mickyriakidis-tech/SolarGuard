@@ -1,0 +1,2 @@
+timestamp_utc,solar_wind_speed_km_s,imf_bz_nt,imf_orientation,earth_visualization_enabled,real_satellite_tracking,cme_tracking_enabled
+2026-12-28 16:15:00+00:00,323.04,-12.58,SOUTHWARD,True,False,False
