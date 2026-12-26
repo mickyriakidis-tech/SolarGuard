@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" width="600" height="270" style="background:#08111F;color:#E5EDF7;font-family:sans-serif">
+<text x="20" y="30" fill="#22D3EE" font-size="15" font-weight="bold">Confidence Experiment: SolarGuard vs Baseline (80 Runs)</text>
+<text x="20" y="83" fill="#E5EDF7" font-size="12">SolarGuard Correct Rate</text>
+<rect x="270" y="65" width="260" height="22" fill="#22C55E" rx="3"/>
+<text x="540" y="83" fill="#22C55E" font-size="12">100.0%</text>
+<text x="20" y="128" fill="#E5EDF7" font-size="12">Baseline Correct Rate</text>
+<rect x="270" y="110" width="65" height="22" fill="#EF4444" rx="3"/>
+<text x="345" y="128" fill="#EF4444" font-size="12">25.0%</text>
+<text x="20" y="173" fill="#E5EDF7" font-size="12">SolarGuard False Confidence</text>
+<rect x="270" y="155" width="0" height="22" fill="#22C55E" rx="3"/>
+<text x="280" y="173" fill="#22C55E" font-size="12">0.0%</text>
+<text x="20" y="218" fill="#E5EDF7" font-size="12">Baseline False Confidence</text>
+<rect x="270" y="200" width="195" height="22" fill="#EF4444" rx="3"/>
+<text x="475" y="218" fill="#EF4444" font-size="12">75.0%</text>
+</svg>

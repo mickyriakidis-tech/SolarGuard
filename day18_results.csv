@@ -1,0 +1,5 @@
+sample_id,status,solar_wind,imf_bz,risk_score
+S1,VALID,410.0,-2.5,17.25
+S2,VALID,740.0,-14.0,79.0
+S3,REJECTED,,-5.0,0.0
+S4,REJECTED,580.0,,0.0
