@@ -175,7 +175,11 @@ with b1:
     st.markdown("<div class='hud-hdr'><span>📈 Historical Timeline (Day 63)</span><span style='color:#64748B;'>km/s</span></div>", unsafe_allow_html=True)
     hist_df = load_csv("day63_historical_timeline_2.csv", "outputs")
     if not hist_df.empty:
-        fig_h = px.line(hist_df, x="timestamp", y="solar_wind_kms", markers=True)
+        x_col = "timestamp" if "timestamp" in hist_df.columns else (
+            "time_tag" if "time_tag" in hist_df.columns else hist_df.columns[0])
+        y_col = "solar_wind_kms" if "solar_wind_kms" in hist_df.columns else (
+            "speed" if "speed" in hist_df.columns else hist_df.columns[1])
+        fig_h = px.line(hist_df, x=x_col, y=y_col, markers=True)
         fig_h.update_traces(line_color="#22D3EE")
         fig_h.update_layout(template="plotly_dark", paper_bgcolor="#08101E", plot_bgcolor="#040914", height=205, margin=dict(l=5, r=5, t=5, b=5), xaxis_title="", yaxis_title="")
         st.plotly_chart(fig_h, use_container_width=True)
@@ -210,12 +214,15 @@ with b2:
 
 
 with b3:
-    st.markdown("<div class='hud-hdr'><span>📊 Risk Breakdown: Wind vs Bz (Day 64)</span><span style='color:#64748B;'>0-100</span></div>", unsafe_allow_html=True)
-    risk64_df = load_csv("day64_risk_analysis_2.csv", "outputs")
+    st.markdown('<div class="hud-hdr"><span>RISK BREAKDOWN (DAY 64)</span></div>', unsafe_allow_html=True)
+    risk64_df = load_csv("day64_risk_analysis_2.csv")
     if not risk64_df.empty:
-        fig_r = go.Figure(data=list((
-            go.Bar(name="Wind", x=risk64_df["timestamp"], y=risk64_df["wind_contribution"], marker_color="#22D3EE"),
-            go.Bar(name="IMF Bz", x=risk64_df["timestamp"], y=risk64_df["bz_contribution"], marker_color="#F59E0B")
-        )))
-        fig_r.update_layout(barmode="stack", template="plotly_dark", paper_bgcolor="#08101E", plot_bgcolor="#040914", height=205, margin=dict(l=5, r=5, t=5, b=5), xaxis_title="", yaxis_title="", legend=dict(font=dict(size=9)))
+        t_col = "timestamp" if "timestamp" in risk64_df.columns else ("time_tag" if "time_tag" in risk64_df.columns else risk64_df.columns[0])
+        w_vals = risk64_df["wind_contribution"] if "wind_contribution" in risk64_df.columns else risk64_df.iloc[:, 1]
+        bz_vals = risk64_df["bz_contribution"] if "bz_contribution" in risk64_df.columns else risk64_df.iloc[:, -1]
+        fig_r = go.Figure(data=[
+            go.Bar(name="Wind", x=risk64_df[t_col].tail(12), y=w_vals.tail(12), marker_color="#38BDF8"),
+            go.Bar(name="IMF Bz", x=risk64_df[t_col].tail(12), y=bz_vals.tail(12), marker_color="#F59E0B")
+        ])
+        fig_r.update_layout(barmode="stack", template="plotly_dark", paper_bgcolor="#08101E", plot_bgcolor="#040914", height=175, margin=dict(l=5, r=5, t=5, b=5))
         st.plotly_chart(fig_r, use_container_width=True)
