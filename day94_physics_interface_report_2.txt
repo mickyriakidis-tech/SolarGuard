@@ -1,0 +1,51 @@
+SOLARGUARD UNIFIED PHYSICS INTERFACE REPORT
+=======================================================
+Created UTC: 2026-12-26T18:12:06.160662+00:00
+
+PHYSICS DATA
+-------------------------------------------------------
+DBM records: 50
+Valid DBM records: 50
+
+SOURCE AVAILABILITY
+-------------------------------------------------------
+dbm: LOADED
+noaa: LOADED
+validation: MISSING
+risk: MISSING
+scenarios: MISSING
+
+GLOBAL CONTEXT
+-------------------------------------------------------
+NOAA records: 2500
+Mean solar wind speed: 426.50745200000006
+Mean IMF Bz: -3.207824
+Validation valid fraction: None
+Mean risk score: None
+CME scenario records: 0
+
+OUTPUT
+-------------------------------------------------------
+Output records: 50
+Output columns: 13
+
+SCIENTIFIC LIMITATIONS
+-------------------------------------------------------
+The DBM is a simplified CME propagation simulation.
+NOAA historical measurements are not automatically aligned with the simulated CME timeline.
+Global NOAA means are contextual summaries only.
+Risk values are inherited from the existing prototype.
+Risk values are not calibrated probabilities.
+CME scenario records are not independent observations.
+This interface does not generate operational forecasts.
+This interface does not control spacecraft.
+
+INTERPRETATION
+-------------------------------------------------------
+This interface standardizes selected DBM fields.
+It adds global context summaries without claiming
+that historical observations are time-aligned with
+the simulated CME timeline.
+
+The output is an integration data product, not a
+validated space-weather prediction.
