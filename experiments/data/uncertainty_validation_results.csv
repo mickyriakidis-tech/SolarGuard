@@ -1,0 +1,13 @@
+source_category,degradation_level,data_quality_score,variability_indicator,combined_uncertainty_indicator,confidence_classification,human_review_required
+Missing_Data,Level_1,0.95,0.05,0.122,HIGH,False
+Missing_Data,Level_2,0.8,0.05,0.25,MEDIUM,False
+Missing_Data,Level_3,0.55,0.05,0.463,INVALID,True
+Measurement_Noise,Level_1,0.9,0.05,0.11,HIGH,False
+Measurement_Noise,Level_2,0.76,0.167,0.227,MEDIUM,False
+Measurement_Noise,Level_3,0.48,0.4,0.46,INVALID,True
+Data_Variability,Level_1,0.92,0.043,0.115,HIGH,False
+Data_Variability,Level_2,0.92,0.272,0.195,HIGH,False
+Data_Variability,Level_3,0.92,0.907,0.417,LOW,True
+Conflicting_Inputs,Level_1,0.83,0.18,0.23,MEDIUM,False
+Conflicting_Inputs,Level_2,0.75,0.18,0.38,LOW,True
+Conflicting_Inputs,Level_3,0.66,0.18,0.56,LOW,True

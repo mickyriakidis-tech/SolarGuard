@@ -1,0 +1,19 @@
+SOLARGUARD INTEGRATION AUDIT
+==================================================
+
+Modules inspected: 9
+Readable files: 0
+Missing files: 9
+
+MODULE DETAILS
+NOAA: MISSING
+VALIDATION: MISSING
+DBM: MISSING
+CME_SCENARIOS: MISSING
+SPACECRAFT_PROFILE: MISSING
+RESOURCES: MISSING
+RISK: MISSING
+CONFIDENCE: MISSING
+DECISION_HISTORY: MISSING
+
+This report checks file availability and basic schemas. It does not establish scientific validity.

@@ -1,0 +1,7 @@
+module,available,records,result
+Integration Audit,False,0,MISSING_OR_UNREADABLE
+Physics Validation,False,0,MISSING_OR_UNREADABLE
+Digital Twin Validation,False,0,MISSING_OR_UNREADABLE
+Confidence Gate,False,0,MISSING_OR_UNREADABLE
+Scientific Comparison,False,0,MISSING_OR_UNREADABLE
+Sensitivity Analysis,False,0,MISSING_OR_UNREADABLE

@@ -1,0 +1,37 @@
+SOLARGUARD - LLM GROUNDING EVALUATION
+=================================================================
+Generated UTC: 2026-12-26T15:27:06.032201+00:00
+
+1. SOURCE AVAILABILITY
+-----------------------------------------------------------------
+Scientific context available: False
+Chat history available: False
+Chat messages detected: 0
+
+2. TEST CASE VALIDATION
+-----------------------------------------------------------------
+Test cases loaded: 0
+Valid test cases: 0
+
+3. AUTOMATED EVALUATION
+-----------------------------------------------------------------
+No completed question-answer test cases were supplied.
+Complete the Day88 test-case CSV before evaluation.
+
+4. SUMMARY
+-----------------------------------------------------------------
+test_cases_evaluated: 0
+test_cases_requiring_review: 0
+
+5. SCIENTIFIC LIMITATIONS
+-----------------------------------------------------------------
+- Numeric matching is a heuristic consistency check.
+- A number found in context may still be used incorrectly.
+- A number absent from context may be valid general knowledge.
+- Source-name matching does not prove that a claim is supported.
+- Automated phrase detection cannot understand every context.
+- Manual scientific review remains necessary.
+- The current Day82 assistant is rule-based, not a live LLM.
+- This evaluation does not establish general LLM reliability.
+
+END OF REPORT
