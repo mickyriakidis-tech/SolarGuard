@@ -1,0 +1,7 @@
+check,status,details
+NOAA data,NOT_AVAILABLE,NOAA unified data file is missing.
+DBM integration,NOT_AVAILABLE,Integrated DBM results file is missing.
+Digital Twin profile,NOT_AVAILABLE,Spacecraft profile JSON is missing.
+Resource simulation,NOT_AVAILABLE,Resource simulation file is missing.
+Hybrid risk assessment,NOT_AVAILABLE,Hybrid risk results file is missing.
+Decision Confidence Gate,NOT_AVAILABLE,Risk assessment results are unavailable.
