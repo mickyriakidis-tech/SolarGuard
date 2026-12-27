@@ -1,5 +1,0 @@
-scenario_id,confidence,recommended_action,human_review_required,explanation
-S1,HIGH,NORMAL,False,Nominal
-S2,HIGH,PROTECTIVE,True,Storm
-S3,LOW,LIMITED,True,High uncertainty
-S4,INVALID,LIMITED,True,Missing data

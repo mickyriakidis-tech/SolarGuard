@@ -1,2 +1,0 @@
-spacecraft_name,profile_source,simulation_only,timestamp,solar_wind_speed,imf_bz,risk_score,risk_category,spacecraft_resources
-SolarGuard Demonstration Spacecraft,synthetic_demo_profile,True,2026-12-28 16:15:00+00:00,323.04,-12.58,33.754000000000005,,"{'energy_level': 85, 'memory_usage': 40, 'radiation_tolerance': 'SIMULATED'}"

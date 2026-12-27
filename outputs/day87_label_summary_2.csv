@@ -1,8 +1,0 @@
-metric,value
-total_observations,2500.0
-independently_labeled_observations,0.0
-unlabeled_observations,2500.0
-label_coverage_percentage,0.0
-class_count_elevated,0.0
-class_count_moderate,0.0
-class_count_quiet,0.0

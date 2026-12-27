@@ -1,7 +1,0 @@
-stage,file,verified,status
-Day 71: Integration Audit,day71_integration_audit_2.csv,True,READY
-Day 72: Physics Validation,day72_physics_validation_2.csv,True,READY
-Day 73: Digital Twin Validation,day73_twin_validation_2.csv,True,READY
-Day 74: Confidence Gate Evaluation,day74_gate_evaluation_2.csv,True,READY
-Day 75: Scientific Comparison,day75_scientific_comparison_2.csv,True,READY
-Day 76: DBM Sensitivity Summary,day76_sensitivity_summary_2.csv,True,READY
