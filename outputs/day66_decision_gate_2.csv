@@ -1,2 +1,0 @@
-status,recommended_action,evidence_confidence,risk_score,data_quality,spacecraft,simulation_only,human_authority_required,explanation
-HUMAN_REVIEW,LIMITED,LOW,33.754000000000005,0.95,SolarGuard Demonstration Spacecraft,True,True,['Data quality is insufficient or unrecognized.']

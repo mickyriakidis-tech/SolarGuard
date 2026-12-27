@@ -1,5 +1,0 @@
-=== DAY 80: 1D-CNN EVALUATION & BENCHMARKING REPORT ===
-1. 1D-CNN Test Accuracy: 68.48% | Macro F1-Score: 67.97%
-2. Majority-Class Baseline Accuracy: 0.0% | Macro F1-Score: 0.0%
-3. Net Accuracy Gain over Baseline: +68.48%
-4. Scientific Limitations: Trained on heuristic window labels (QUIET/MODERATE/ELEVATED) rather than official NOAA G-scale storm events; requires real historical storm catalogs for operational deployment.

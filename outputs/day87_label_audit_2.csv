@@ -1,2 +1,0 @@
-label_row,valid_interval,valid_class,source_documented,reference_documented,reviewer_documented,audit_status
-0,True,False,True,True,True,REQUIRES_REVIEW

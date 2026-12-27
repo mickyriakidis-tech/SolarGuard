@@ -1,3 +1,0 @@
-Solar Wind API: FAILED - 404 Client Error: Not Found for url: https://services.swpc.noaa.gov/products/solar-wind/plasma-1-hour.json
-IMF API: FAILED - 404 Client Error: Not Found for url: https://services.swpc.noaa.gov/products/solar-wind/mag-1-hour.json
-Combined dataset not created: one or both sources are unavailable.
