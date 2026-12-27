@@ -1,0 +1,37 @@
+SOLARGUARD HYBRID AI INTEGRATION AUDIT
+=======================================================
+Created UTC: 2026-12-26T15:32:28.175925+00:00
+
+FILE AUDIT
+-------------------------------------------------------
+       module                              filename  exists  readable  records   status                       details
+      physics    day36_integrated_dbm_results_2.csv   False     False        0  MISSING          File does not exist.
+    cnn_model               day79_cnn_model_2.keras   False     False        0  MISSING          File does not exist.
+ cnn_metadata             day79_cnn_metadata_2.json   False     False        0  MISSING          File does not exist.
+  cnn_metrics    day80_cnn_evaluation_metrics_2.csv   False     False        0  MISSING          File does not exist.
+  llm_context              day81_llm_context_2.json   False     False        0  MISSING          File does not exist.
+ chat_history             day82_chat_history_2.json   False     False        0  MISSING          File does not exist.
+ explanations              day83_explanations_2.csv   False     False        0  MISSING          File does not exist.
+hybrid_report day84_hybrid_integration_report_2.txt    True      True        0 READABLE Text length: 3622 characters.
+
+MODULE DEPENDENCIES
+-------------------------------------------------------
+            module          status                 missing_dependencies unreadable_dependencies
+           Physics      INCOMPLETE                              physics                        
+               CNN      INCOMPLETE cnn_model, cnn_metadata, cnn_metrics                        
+               LLM      INCOMPLETE            llm_context, chat_history                        
+    Explainable AI      INCOMPLETE                         explanations                        
+Hybrid Integration FILES_AVAILABLE                                                             
+
+ADDITIONAL VALIDATION
+-------------------------------------------------------
+CNN metadata: MISSING_METADATA
+LLM context: MISSING_CONTEXT
+
+IMPORTANT LIMITATIONS
+-------------------------------------------------------
+File availability does not establish scientific validity.
+A readable model file does not establish model performance.
+A chat history file does not establish LLM integration.
+A hybrid report does not establish a working hybrid pipeline.
+Each module requires separate functional and scientific testing.

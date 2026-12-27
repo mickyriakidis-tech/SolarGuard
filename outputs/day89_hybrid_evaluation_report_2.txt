@@ -1,0 +1,88 @@
+SOLARGUARD - HYBRID DECISION ENGINE EVALUATION
+======================================================================
+Generated UTC: 2026-12-26T17:07:04.010558+00:00
+
+1. SOURCE AVAILABILITY
+----------------------------------------------------------------------
+physics: AVAILABLE
+resources: AVAILABLE
+risk: UNAVAILABLE
+confidence: AVAILABLE
+cnn_metrics: AVAILABLE
+cnn_predictions: AVAILABLE
+independent_labels: AVAILABLE
+grounding_results: AVAILABLE
+
+2. MODEL COMPARISON
+----------------------------------------------------------------------
+
+Physics-only
+ availability: AVAILABLE
+ mean_velocity_km_s: 755.0
+ latest_velocity_km_s: 610.0
+ latest_distance_km: 149597870.7
+ evidence_quality: SIMULATION_ONLY
+
+Physics + CNN
+ availability: METRIC_SCHEMA_INCOMPLETE
+ accuracy: None
+ macro_f1: None
+ prediction_rows: 32
+ independent_label_validation: HEURISTIC_LABELS_ONLY_OR_UNAVAILABLE
+ evidence_quality: NOT_INDEPENDENTLY_VALIDATED
+ macro_precision: None
+ macro_recall: None
+
+Hybrid Decision Support
+ availability: PARTIAL
+ risk_score: None
+ confidence_level: INVALID
+ recommended_action: LIMITED
+ grounding_cases_requiring_review: 5
+ evidence_quality: REQUIRES_HUMAN_REVIEW
+
+3. CNN EVALUATION METRICS
+----------------------------------------------------------------------
+accuracy: None
+macro_f1: None
+macro_precision: None
+macro_recall: None
+
+4. DECISION GATE AUDIT
+----------------------------------------------------------------------
+Audit records: 4
+Consistency status: NO_BASIC_INCONSISTENCY_DETECTED
+LOW without human review: 0
+INVALID without human review: 0
+BLOCKED status records: 0
+
+5. DECISION DISTRIBUTION
+----------------------------------------------------------------------
+confidence_level recommended_action  requires_human_review  record_count
+            HIGH             NORMAL                  False             1
+            HIGH         PROTECTIVE                  False             1
+         INVALID            LIMITED                   True             1
+             LOW            LIMITED                   True             1
+
+6. INDEPENDENT VALIDATION
+----------------------------------------------------------------------
+No independent labels have been assigned.
+
+7. COMPARISON LIMITATIONS
+----------------------------------------------------------------------
+- Physics outputs and CNN classification metrics use different units.
+- They must not be ranked using one combined numerical score.
+- The current CNN may have been trained using heuristic labels.
+- Independent label availability does not prove independent test evaluation.
+- Risk scores are not calibrated event probabilities.
+- Confidence labels represent evidence sufficiency.
+- The decision audit checks basic consistency, not decision optimality.
+- The three architectures are not yet compared on a common labeled benchmark.
+- No autonomous spacecraft control is implemented.
+
+8. CONCLUSION
+----------------------------------------------------------------------
+At least one approach has missing or incomplete outputs.
+Complete the missing evaluations before comparison.
+
+END OF REPORT

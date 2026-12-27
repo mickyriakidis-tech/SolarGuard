@@ -1,0 +1,10 @@
+module,filename,exists,readable,row_count,missing_columns,status
+NOAA,day29_noaa_unified_data_2.csv,False,False,0,,MISSING
+VALIDATION,day30_validation_results_2.csv,False,False,0,,MISSING
+DBM,day36_integrated_dbm_results_2.csv,False,False,0,,MISSING
+CME_SCENARIOS,day33_cme_scenarios_2.csv,False,False,0,,MISSING
+SPACECRAFT_PROFILE,day37_spacecraft_profile_2.json,False,False,0,,MISSING
+RESOURCES,day38_resource_simulation_2.csv,False,False,0,,MISSING
+RISK,day39_hybrid_risk_results_2.csv,False,False,0,,MISSING
+CONFIDENCE,day49_decision_gate_results_2.csv,False,False,0,,MISSING
+DECISION_HISTORY,day49_decision_history_2.csv,False,False,0,,MISSING

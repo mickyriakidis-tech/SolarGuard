@@ -1,0 +1,14 @@
+SOLARGUARD DIGITAL TWIN VALIDATION
+==================================================
+
+battery_capacity_positive: False
+initial_energy_nonnegative: False
+memory_capacity_positive: False
+initial_memory_nonnegative: False
+radiation_warning_below_critical: False
+battery_values_valid: False
+radiation_values_valid: True
+scenario_labels_present: True
+time_values_valid: True
+
+This validation concerns a hypothetical spacecraft simulation profile, not a real spacecraft.

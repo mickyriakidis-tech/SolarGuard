@@ -1,0 +1,7 @@
+module,available,records,result
+Integration Audit,True,9,LOADED
+Physics Validation,True,10,LOADED
+Digital Twin Validation,True,9,LOADED
+Confidence Gate,True,4,LOADED
+Scientific Comparison,True,2,LOADED
+Sensitivity Analysis,True,9,LOADED

@@ -1,0 +1,44 @@
+SOLARGUARD - INDEPENDENT SPACE WEATHER LABELS
+=================================================================
+Generated UTC: 2026-12-26T17:07:00.595171+00:00
+
+1. NOAA OBSERVATION DATA
+-----------------------------------------------------------------
+Valid observations: 2500
+First observation: 2026-12-20 00:00:00+00:00
+Last observation: 2026-12-28 16:15:00+00:00
+
+2. INDEPENDENT LABEL INPUT
+-----------------------------------------------------------------
+Label records loaded: 0
+Records passing basic audit: 0
+Overlapping intervals detected: 0
+
+3. LABEL COVERAGE
+-----------------------------------------------------------------
+Labeled observations: 0
+Unlabeled observations: 2500
+Independent label coverage: 0.00%
+
+4. CLASS DISTRIBUTION
+-----------------------------------------------------------------
+No independently labeled observations are available.
+
+5. SCIENTIFIC INTERPRETATION
+-----------------------------------------------------------------
+Independent evaluation is NOT AVAILABLE.
+The label input template must be completed using documented independent sources.
+
+6. IMPORTANT LIMITATIONS
+-----------------------------------------------------------------
+- Labels must come from documented independent sources.
+- The label source and reference must be recorded.
+- QUIET, MODERATE and ELEVATED are project classes.
+- These class names are not automatically official NOAA categories.
+- Overlapping intervals are not assigned to observations.
+- Unlabeled observations must not be treated as QUIET.
+- Independent labels do not automatically prove CNN accuracy.
+- Training and test separation must remain chronological.
+- Label quality requires scientific review.
+
+END OF REPORT

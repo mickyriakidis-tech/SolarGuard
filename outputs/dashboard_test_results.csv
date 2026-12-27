@@ -1,0 +1,5 @@
+category,test_name,status,details
+A. Data Tests,Load robustness_results.csv & verify columns,PASS,Rows: 8
+A. Data Tests,Missing file returns empty DataFrame without crash,PASS,Handled safely
+C. Decision Tests,"Risk Score, Confidence & Explanation populated",PASS,Decision: PROTECTIVE
+D. Scientific Reliability,Missing data triggers INVALID & Human Review,PASS,Prevented unjustified action

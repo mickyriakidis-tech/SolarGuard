@@ -1,0 +1,9 @@
+{
+  "split_method": "Chronological (70% Train / 15% Val / 15% Test)",
+  "data_leakage_prevented": true,
+  "train_windows": 990,
+  "val_windows": 165,
+  "test_windows": 165,
+  "train_accuracy_pct": 99.39,
+  "val_accuracy_pct": 90.91
+}

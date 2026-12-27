@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" width="600" height="270" style="background:#08111F;color:#E5EDF7;font-family:sans-serif">
+<text x="20" y="30" fill="#22D3EE" font-size="15" font-weight="bold">Multi-Spacecraft Fleet Simulation: Final Remaining Energy (%)</text>
+<text x="20" y="88" fill="#E5EDF7" font-size="12">SC1_CubeSat_3U</text>
+<rect x="210" y="70" width="31" height="22" fill="#F59E0B" rx="3"/>
+<text x="251" y="88" fill="#F59E0B" font-size="12">11.4%</text>
+<text x="20" y="133" fill="#E5EDF7" font-size="12">SC2_LEO_EarthObs</text>
+<rect x="210" y="115" width="137" height="22" fill="#22C55E" rx="3"/>
+<text x="357" y="133" fill="#22C55E" font-size="12">49.0%</text>
+<text x="20" y="178" fill="#E5EDF7" font-size="12">SC3_GEO_Comms</text>
+<rect x="210" y="160" width="147" height="22" fill="#22C55E" rx="3"/>
+<text x="367" y="178" fill="#22C55E" font-size="12">52.5%</text>
+<text x="20" y="223" fill="#E5EDF7" font-size="12">SC4_DeepSpace_Probe</text>
+<rect x="210" y="205" width="36" height="22" fill="#F59E0B" rx="3"/>
+<text x="256" y="223" fill="#F59E0B" font-size="12">12.9%</text>
+</svg>

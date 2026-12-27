@@ -1,0 +1,20 @@
+model,metric,value
+Physics-only,availability,UNAVAILABLE
+Physics-only,mean_velocity_km_s,
+Physics-only,latest_velocity_km_s,
+Physics-only,latest_distance_km,
+Physics-only,evidence_quality,UNKNOWN
+Physics + CNN,availability,METRICS_UNAVAILABLE
+Physics + CNN,accuracy,
+Physics + CNN,macro_f1,
+Physics + CNN,prediction_rows,0
+Physics + CNN,independent_label_validation,HEURISTIC_LABELS_ONLY_OR_UNAVAILABLE
+Physics + CNN,evidence_quality,NOT_INDEPENDENTLY_VALIDATED
+Physics + CNN,macro_precision,
+Physics + CNN,macro_recall,
+Hybrid Decision Support,availability,UNAVAILABLE
+Hybrid Decision Support,risk_score,
+Hybrid Decision Support,confidence_level,UNKNOWN
+Hybrid Decision Support,recommended_action,UNKNOWN
+Hybrid Decision Support,grounding_cases_requiring_review,0
+Hybrid Decision Support,evidence_quality,REQUIRES_HUMAN_REVIEW

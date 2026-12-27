@@ -1,0 +1,8 @@
+source,file,available,readable,row_count,error
+space_weather,day29_noaa_unified_data_2.csv,True,True,2500,
+validation,day30_validation_results_2.csv,False,False,0,File not found.
+cme,day36_integrated_dbm_results_2.csv,True,True,2,
+digital_twin,day38_resource_simulation_2.csv,True,True,3,
+risk,day39_hybrid_risk_results_2.csv,False,False,0,File not found.
+confidence,day49_decision_gate_results_2.csv,True,True,4,
+history,day49_decision_history_2.csv,False,False,0,File not found.

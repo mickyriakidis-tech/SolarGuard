@@ -1,0 +1,4 @@
+profile,initial_energy_sim,decision,human_review,final_energy_sim,final_memory_sim
+Profile_A_High_Energy,90.0,PROTECTIVE,True,83.5,15.5
+Profile_B_Limited_Energy,35.0,PROTECTIVE,True,28.5,15.5
+Profile_C_Critical_Energy,12.0,LIMITED,True,11.5,16.5

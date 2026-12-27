@@ -1,0 +1,2 @@
+cnn_accuracy,cnn_macro_precision,cnn_macro_recall,cnn_macro_f1,baseline_accuracy,accuracy_difference,test_window_count
+0.875,0.6190476190476191,0.6666666666666666,0.6410256410256411,0.75,0.125,32

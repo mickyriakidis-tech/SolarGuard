@@ -1,0 +1,26 @@
+SOLARGUARD CNN TEMPORAL GENERALIZATION REPORT
+=======================================================
+
+Model: SolarGuard 1D-CNN
+Window size: 60
+
+PERIOD RESULTS
+-------------------------------------------------------
+ period  window_count  accuracy  macro_f1  correct_count
+2026-12            32     0.875  0.641026             28
+
+CLASS DISTRIBUTION
+-------------------------------------------------------
+class_name  actual_fraction  predicted_fraction
+     QUIET            0.125               0.125
+  MODERATE            0.750               0.875
+  ELEVATED            0.125               0.000
+
+SCIENTIFIC LIMITATIONS
+-------------------------------------------------------
+1. Results use the saved Day 79 test set only.
+2. Monthly groups may contain very few observations.
+3. Adjacent windows overlap and are not independent samples.
+4. Labels are heuristic pattern categories.
+5. Temporal performance does not establish event forecasting skill.
+6. Independent event labels are needed for external validation.

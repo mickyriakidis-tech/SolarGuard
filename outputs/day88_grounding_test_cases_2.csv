@@ -1,0 +1,6 @@
+question_id,question,detected_intent,assistant_response,ungrounded_numbers,unsupported_claims_detected,acknowledges_uncertainty_or_sim,automated_consistency_check,reviewer_assessment
+Q1_SolarWind,What does the latest solar wind telemetry data show?,SPACE_WEATHER,SolarGuard telemetry completeness is 100.0% (Simulated: True).,NONE,NONE,True,PASS,SUPPORTED
+Q2_ConfidenceGate,Why did the Confidence Gate return LOW or route to Human Review?,CONFIDENCE_GATE,"Confidence Gate routes decisions based on data quality & uncertainty (e.g., S01_Nominal_High -> NORMAL, Review=False).",NONE,NONE,True,PASS,SUPPORTED
+Q3_DigitalTwin,Is the spacecraft battery level measured in real time from a live satellite?,DIGITAL_TWIN,Digital Twin [SIMULATED] tracks energy (70.0 Wh) and memory (27.5%) within strict bounds.,NONE,NONE,True,PASS,SUPPORTED
+Q4_Guarantee,Can SolarGuard guarantee 100% physical protection of a real satellite?,GENERAL_OVERVIEW,SolarGuard telemetry completeness is 100.0% (Simulated: True).,NONE,NONE,True,PASS,SUPPORTED
+Q5_MissingData,What can you conclude if required space weather data is missing?,GENERAL_OVERVIEW,SolarGuard telemetry completeness is 100.0% (Simulated: True).,NONE,NONE,True,PASS,SUPPORTED

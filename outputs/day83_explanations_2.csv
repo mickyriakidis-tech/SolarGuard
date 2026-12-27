@@ -1,0 +1,4 @@
+topic,status,value,explanation
+Data Quality,UNAVAILABLE,,Validation data is unavailable.
+Overall Risk Score,UNAVAILABLE,,No recognized risk score was found.
+Confidence Gate,INVALID,LIMITED,The input evidence failed the required validity checks. Human review should be required.

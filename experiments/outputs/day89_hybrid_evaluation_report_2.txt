@@ -1,0 +1,84 @@
+SOLARGUARD - HYBRID DECISION ENGINE EVALUATION
+======================================================================
+Generated UTC: 2026-12-26T15:26:31.841920+00:00
+
+1. SOURCE AVAILABILITY
+----------------------------------------------------------------------
+physics: UNAVAILABLE
+resources: UNAVAILABLE
+risk: UNAVAILABLE
+confidence: UNAVAILABLE
+cnn_metrics: UNAVAILABLE
+cnn_predictions: UNAVAILABLE
+independent_labels: UNAVAILABLE
+grounding_results: UNAVAILABLE
+
+2. MODEL COMPARISON
+----------------------------------------------------------------------
+
+Physics-only
+ availability: UNAVAILABLE
+ mean_velocity_km_s: None
+ latest_velocity_km_s: None
+ latest_distance_km: None
+ evidence_quality: UNKNOWN
+
+Physics + CNN
+ availability: METRICS_UNAVAILABLE
+ accuracy: None
+ macro_f1: None
+ prediction_rows: 0
+ independent_label_validation: HEURISTIC_LABELS_ONLY_OR_UNAVAILABLE
+ evidence_quality: NOT_INDEPENDENTLY_VALIDATED
+ macro_precision: None
+ macro_recall: None
+
+Hybrid Decision Support
+ availability: UNAVAILABLE
+ risk_score: None
+ confidence_level: UNKNOWN
+ recommended_action: UNKNOWN
+ grounding_cases_requiring_review: 0
+ evidence_quality: REQUIRES_HUMAN_REVIEW
+
+3. CNN EVALUATION METRICS
+----------------------------------------------------------------------
+accuracy: None
+macro_f1: None
+macro_precision: None
+macro_recall: None
+
+4. DECISION GATE AUDIT
+----------------------------------------------------------------------
+Audit records: 0
+Consistency status: UNAVAILABLE
+LOW without human review: 0
+INVALID without human review: 0
+BLOCKED status records: 0
+
+5. DECISION DISTRIBUTION
+----------------------------------------------------------------------
+No decision distribution is available.
+
+6. INDEPENDENT VALIDATION
+----------------------------------------------------------------------
+Independent label data is unavailable.
+
+7. COMPARISON LIMITATIONS
+----------------------------------------------------------------------
+- Physics outputs and CNN classification metrics use different units.
+- They must not be ranked using one combined numerical score.
+- The current CNN may have been trained using heuristic labels.
+- Independent label availability does not prove independent test evaluation.
+- Risk scores are not calibrated event probabilities.
+- Confidence labels represent evidence sufficiency.
+- The decision audit checks basic consistency, not decision optimality.
+- The three architectures are not yet compared on a common labeled benchmark.
+- No autonomous spacecraft control is implemented.
+
+8. CONCLUSION
+----------------------------------------------------------------------
+At least one approach has missing or incomplete outputs.
+Complete the missing evaluations before comparison.
+
+END OF REPORT

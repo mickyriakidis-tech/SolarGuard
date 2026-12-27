@@ -1,0 +1,17 @@
+subsystem,metric,value,unit,status,interpretation
+Physics,Mean CME velocity,755.0,km/s,AVAILABLE,Mean velocity in the available DBM simulation.
+Physics,Latest CME velocity,610.0,km/s,AVAILABLE,Latest available simulated velocity.
+Physics,Latest CME distance,149597870.7,km,AVAILABLE,Latest available simulated distance.
+Digital Twin,Latest battery energy,62.0,Wh,AVAILABLE,Latest available simulated battery energy.
+Digital Twin,Latest memory usage,,MB,AVAILABLE,Latest available simulated memory usage.
+Digital Twin,Latest radiation index,0.45,normalized index,AVAILABLE,Latest available simulated radiation exposure index.
+Risk Assessment,Latest risk score,,score units,UNAVAILABLE,Risk score produced by the prototype risk model.
+Risk Assessment,Risk category,UNKNOWN,category,UNAVAILABLE,Category reported by the available risk dataset.
+Confidence Gate,Confidence level,INVALID,evidence status,AVAILABLE,"Evidence sufficiency label, not event probability."
+Confidence Gate,Recommended action,LIMITED,action label,AVAILABLE,Prototype recommendation; human review remains necessary.
+CNN,Model file,MODEL_FILE_AVAILABLE,status,MODEL_FILE_AVAILABLE,Checks whether the trained CNN model file exists.
+CNN,Evaluation status,METRIC_SCHEMA_INCOMPLETE,status,METRIC_SCHEMA_INCOMPLETE,Checks whether CNN evaluation metrics are available.
+LLM,Context package,AVAILABLE,status,AVAILABLE,Availability of the structured scientific context.
+LLM,Chat history,UNAVAILABLE,status,UNAVAILABLE,Availability of the local assistant chat history.
+Explainability,Explanation dataset,AVAILABLE,status,AVAILABLE,Availability of the Day83 explanation dataset.
+LLM,Live external API,NOT_CONNECTED,integration status,NOT_CONNECTED,No external LLM inference API is connected.

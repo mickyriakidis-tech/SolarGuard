@@ -1,0 +1,5 @@
+confidence_level,recommended_action,decision_status,requires_human_review
+HIGH,NORMAL,NOT_AVAILABLE,False
+HIGH,PROTECTIVE,NOT_AVAILABLE,False
+LOW,LIMITED,NOT_AVAILABLE,True
+INVALID,LIMITED,NOT_AVAILABLE,True
