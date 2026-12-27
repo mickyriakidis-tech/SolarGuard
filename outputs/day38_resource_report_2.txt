@@ -1,0 +1,58 @@
+SOLARGUARD - DAY 38
+SPACECRAFT RESOURCE SIMULATION
+============================================================
+
+SIMULATION CONFIGURATION
+-----------------------------------
+Duration: 72 hours
+Time step: 1 hour
+Battery capacity: 1200.0 Wh
+Initial battery energy: 960.0 Wh
+Solar generation: 180.0 W
+Base spacecraft consumption: 100.0 W
+Communication consumption: 25.0 W
+
+SCENARIO RESULTS
+-----------------------------------
+
+Scenario: NOMINAL
+Final battery energy: 1200.00 Wh
+Final energy status: NORMAL
+Battery depletion hour: nan
+Final memory usage: 1168.00 MB
+Final memory status: NORMAL
+Final radiation index: 0.172
+Final radiation status: NORMAL
+
+Scenario: ELEVATED
+Final battery energy: 1200.00 Wh
+Final energy status: NORMAL
+Battery depletion hour: nan
+Final memory usage: 1240.00 MB
+Final memory status: NORMAL
+Final radiation index: 0.388
+Final radiation status: NORMAL
+
+Scenario: SEVERE
+Final battery energy: 0.00 Wh
+Final energy status: DEPLETED
+Battery depletion hour: 18.0
+Final memory usage: 1312.00 MB
+Final memory status: NORMAL
+Final radiation index: 0.676
+Final radiation status: WARNING
+
+SCIENTIFIC LIMITATIONS
+-----------------------------------
+1. All scenario multipliers are hypothetical.
+2. Solar generation is treated as constant within each scenario.
+3. Power consumption is represented by a simplified constant load.
+4. Memory usage follows a simplified linear growth model.
+5. Radiation exposure is a normalized simulation index, not a physical dose.
+6. The model does not reproduce the complete behavior of a real spacecraft.
+7. Results are intended for research and educational decision-support experiments.
+
+MODEL INTERPRETATION
+-----------------------------------
+The simulation compares resource trends under different hypothetical operating conditions.
+It does not predict the behavior of a specific operational spacecraft.

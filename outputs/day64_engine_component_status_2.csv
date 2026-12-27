@@ -1,0 +1,6 @@
+component,available,row_count,schema_status,missing_columns,usable_for_engine
+PHYSICS,True,4321,SCHEMA_OK,,True
+RESOURCES,True,219,SCHEMA_OK,,True
+HYBRID_RISK,True,3,SCHEMA_OK,,True
+CONFIDENCE_GATE,True,3,SCHEMA_OK,,True
+CNN,False,0,MISSING_OR_EMPTY,,False

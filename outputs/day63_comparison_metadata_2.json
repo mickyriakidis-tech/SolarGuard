@@ -1,0 +1,19 @@
+{
+    "day": 63,
+    "module": "Physics vs ML Comparison",
+    "physics_input": "day36_integrated_dbm_results_2.csv",
+    "cnn_input": "day62_cnn_predictions_normalized_2.csv",
+    "cnn_metrics_input": "day62_cnn_metrics_normalized_2.csv",
+    "risk_input": "day39_hybrid_risk_results_2.csv",
+    "gate_input": "day49_decision_gate_results_2.csv",
+    "quality_input": "day30_validation_results_2.csv",
+    "physics_available": true,
+    "cnn_available": false,
+    "risk_available": true,
+    "gate_available": true,
+    "quality_available": true,
+    "exact_timestamp_matches": 0,
+    "direct_performance_ranking_performed": false,
+    "common_independent_test_set_verified": false,
+    "scientific_note": "This is a descriptive component and data coverage comparison. It is not a fair predictive performance benchmark."
+}

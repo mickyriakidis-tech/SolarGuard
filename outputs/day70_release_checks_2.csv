@@ -1,0 +1,28 @@
+category,check_name,status,details,source
+FILE_AVAILABILITY,NOAA unified data,PASS,Critical file exists and is readable.,day29_noaa_unified_data_2.csv
+FILE_AVAILABILITY,Data validation,PASS,Critical file exists and is readable.,day30_validation_results_2.csv
+FILE_AVAILABILITY,DBM parameters,PASS,Critical file exists and is readable.,day31_dbm_parameters_2.json
+FILE_AVAILABILITY,Physics results,PASS,Critical file exists and is readable.,day36_integrated_dbm_results_2.csv
+FILE_AVAILABILITY,Digital Twin simulation,PASS,Critical file exists and is readable.,day38_resource_simulation_2.csv
+FILE_AVAILABILITY,Hybrid risk assessment,PASS,Critical file exists and is readable.,day39_hybrid_risk_results_2.csv
+FILE_AVAILABILITY,Decision Confidence Gate,PASS,Critical file exists and is readable.,day49_decision_gate_results_2.csv
+FILE_AVAILABILITY,Gate evaluation,PASS,Critical file exists and is readable.,day61_gate_evaluation_2.csv
+FILE_AVAILABILITY,ML integration status,PASS,Critical file exists and is readable.,day62_ml_integration_status_2.csv
+FILE_AVAILABILITY,Hybrid Decision Engine,PASS,Critical file exists and is readable.,day64_hybrid_decision_results_2.csv
+FILE_AVAILABILITY,Scientific validation,PASS,Critical file exists and is readable.,day67_scientific_validation_results_2.csv
+FILE_AVAILABILITY,System integration,PASS,Critical file exists and is readable.,day68_integration_status_2.csv
+FILE_AVAILABILITY,Day69 system tests,PASS,Critical file exists and is readable.,day69_system_test_results_2.csv
+OPTIONAL_COMPONENTS,Physics ML comparison,PASS,Readable records: 5,day63_model_component_comparison_2.csv
+OPTIONAL_COMPONENTS,CNN predictions,REVIEW_REQUIRED,File exists but is empty or unreadable.,day62_cnn_predictions_normalized_2.csv
+OPTIONAL_COMPONENTS,CNN metrics,REVIEW_REQUIRED,File exists but is empty or unreadable.,day62_cnn_metrics_normalized_2.csv
+DAY69_EVALUATION,Day69_test_outcome,REVIEW_REQUIRED,"PASS=38, FAIL=0, REVIEW_REQUIRED=6, NOT_RUN=0",day69_system_test_results_2.csv
+DAY69_REVIEW,risk_data_completeness,REVIEW_REQUIRED,Data completeness values are missing or non-numeric.,day39_hybrid_risk_results_2.csv
+DAY69_REVIEW,gate_action_labels,REVIEW_REQUIRED,Unexpected action labels: ['NO_ACTION_AVAILABLE'],day49_decision_gate_results_2.csv
+DAY69_REVIEW,CNN_availability,REVIEW_REQUIRED,Day62 reported CNN_NOT_AVAILABLE. CNN predictions cannot be treated as integrated.,day62_ml_integration_status_2.csv
+DAY69_REVIEW,CNN_prediction_records,REVIEW_REQUIRED,CNN predictions file exists but contains no records.,day62_cnn_predictions_normalized_2.csv
+DAY69_REVIEW,engine_action_labels,REVIEW_REQUIRED,No recommended_action column was found.,day64_hybrid_decision_results_2.csv
+DAY69_REVIEW,engine_decision_status,REVIEW_REQUIRED,No decision_status column was found.,day64_hybrid_decision_results_2.csv
+DECISION_GATE,Gate_confidence_labels,PASS,Recognized labels: ['INVALID'],day49_decision_gate_results_2.csv
+SYSTEM_SCOPE,Human_authority,REVIEW_REQUIRED,Confirm in the project documentation that all recommendations require human approval. Day69 does not verify a real operator workflow.,day49_decision_gate_results_2.csv
+SYSTEM_SCOPE,Autonomous_spacecraft_control,PASS,Release assessment is for a research decision-support prototype only. No real spacecraft control is authorized.,Project scope
+SYSTEM_SCOPE,Digital_Twin_scope,PASS,"Digital Twin results are treated as hypothetical simulation outputs, not a validated spacecraft replica.",Project scope

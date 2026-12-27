@@ -1,0 +1,12 @@
+category,check_name,status,severity,details
+NOAA,INPUT_AVAILABLE,PASS,MEDIUM,1435 records loaded.
+NOAA,SOLAR_WIND_COLUMN,PASS,MEDIUM,Detected column: speed
+NOAA,IMF_BZ_COLUMN,PASS,MEDIUM,Detected column: bz_gsm
+NOAA,SOLAR_WIND_NUMERIC_RANGE,PASS,MEDIUM,Valid values: 1435/1435. Range 0-3000 km/s is a prototype screening range.
+NOAA,IMF_BZ_NUMERIC_RANGE,PASS,MEDIUM,Valid values: 1435/1435. Range -100 to 100 nT is a prototype screening range.
+RESOURCES,RESOURCE_DATA_AVAILABLE,PASS,MEDIUM,219 records loaded.
+RESOURCES,ENERGY_FINITE,PASS,MEDIUM,Detected column: battery_energy_wh; valid records: 219
+RESOURCES,ENERGY_NONNEGATIVE,PASS,MEDIUM,Resource values should not be negative.
+RESOURCES,MEMORY_FINITE,PASS,MEDIUM,Detected column: memory_usage_mb; valid records: 219
+RESOURCES,MEMORY_NONNEGATIVE,PASS,MEDIUM,Resource values should not be negative.
+RESOURCES,RADIATION_COLUMN,REVIEW_REQUIRED,MEDIUM,No recognized radiation column found.

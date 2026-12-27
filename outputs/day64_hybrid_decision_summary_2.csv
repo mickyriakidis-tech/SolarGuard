@@ -1,0 +1,15 @@
+metric,value
+engine_status,PARTIAL_INPUTS_CNN_UNAVAILABLE
+recommendation_status,DEFERRED_HUMAN_REVIEW_REQUIRED
+physics_available,True
+resources_available,True
+risk_available,True
+gate_available,True
+cnn_available,False
+gate_confidence,LOW
+gate_recommended_action,NO_ACTION_AVAILABLE
+risk_score,57.313720166638674
+radiation_value,0.6760000000000005
+radiation_source_column,radiation_exposure_index
+autonomous_control_enabled,False
+timestamp_alignment_verified,False

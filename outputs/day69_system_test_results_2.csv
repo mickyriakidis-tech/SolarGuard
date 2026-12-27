@@ -1,0 +1,45 @@
+category,test_name,status,details,source_file
+FILE_ACCESS,noaa_readability,PASS,File exists and can be read.,day29_noaa_unified_data_2.csv
+FILE_ACCESS,validation_readability,PASS,File exists and can be read.,day30_validation_results_2.csv
+FILE_ACCESS,dbm_parameters_readability,PASS,File exists and can be read.,day31_dbm_parameters_2.json
+FILE_ACCESS,physics_readability,PASS,File exists and can be read.,day36_integrated_dbm_results_2.csv
+FILE_ACCESS,digital_twin_readability,PASS,File exists and can be read.,day38_resource_simulation_2.csv
+FILE_ACCESS,risk_readability,PASS,File exists and can be read.,day39_hybrid_risk_results_2.csv
+FILE_ACCESS,gate_readability,PASS,File exists and can be read.,day49_decision_gate_results_2.csv
+FILE_ACCESS,gate_evaluation_readability,PASS,File exists and can be read.,day61_gate_evaluation_2.csv
+FILE_ACCESS,ml_status_readability,PASS,File exists and can be read.,day62_ml_integration_status_2.csv
+FILE_ACCESS,ml_comparison_readability,PASS,File exists and can be read.,day63_model_component_comparison_2.csv
+FILE_ACCESS,hybrid_engine_readability,PASS,File exists and can be read.,day64_hybrid_decision_results_2.csv
+FILE_ACCESS,scientific_validation_readability,PASS,File exists and can be read.,day67_scientific_validation_results_2.csv
+FILE_ACCESS,integration_status_readability,PASS,File exists and can be read.,day68_integration_status_2.csv
+DATA_PIPELINE,NOAA_required_columns,PASS,All required columns are available.,day29_noaa_unified_data_2.csv
+DATA_PIPELINE,NOAA_speed_numeric,PASS,Numeric speed records: 1435,day29_noaa_unified_data_2.csv
+DATA_PIPELINE,NOAA_bz_numeric,PASS,Numeric Bz records: 1435,day29_noaa_unified_data_2.csv
+DATA_PIPELINE,NOAA_speed_screening,PASS,Values outside prototype screening range: 0,day29_noaa_unified_data_2.csv
+DATA_PIPELINE,NOAA_bz_screening,PASS,Values outside prototype screening range: 0,day29_noaa_unified_data_2.csv
+DATA_VALIDATION,validation_fields,PASS,"Available validation fields: ['valid_timestamp', 'valid_speed', 'valid_bz']",day30_validation_results_2.csv
+DATA_VALIDATION,valid_record_distribution,PASS,Valid records: 1435; other records: 0,day30_validation_results_2.csv
+PHYSICS,DBM_parameter_schema,PASS,Required DBM parameters are available.,day31_dbm_parameters_2.json
+PHYSICS,DBM_velocity,PASS,Numeric velocity values: 4321,day36_integrated_dbm_results_2.csv
+PHYSICS,DBM_velocity_nonnegative,PASS,Negative velocity values: 0,day36_integrated_dbm_results_2.csv
+PHYSICS,DBM_time,PASS,Numeric time values: 4321,day36_integrated_dbm_results_2.csv
+PHYSICS,DBM_distance,PASS,Numeric distance values: 4321; negative values: 0,day36_integrated_dbm_results_2.csv
+DIGITAL_TWIN,numeric_resource_data,PASS,"Numeric resource columns: ['time_hours', 'battery_energy_wh', 'battery_remaining_percent', 'memory_usage_mb', 'memory_usage_percent', 'radiation_exposure_index', 'solar_generation_w', 'total_consumption_w']",day38_resource_simulation_2.csv
+DIGITAL_TWIN,nonnegative_resource_screening,PASS,Columns containing negative values: [],day38_resource_simulation_2.csv
+DIGITAL_TWIN,scenario_coverage,PASS,"Scenarios found: ['ELEVATED', 'NOMINAL', 'SEVERE']",day38_resource_simulation_2.csv
+DECISION_SYSTEM,risk_score,PASS,Numeric hybrid risk values: 3; invalid values: 0,day39_hybrid_risk_results_2.csv
+DECISION_SYSTEM,risk_data_completeness,REVIEW_REQUIRED,Data completeness values are missing or non-numeric.,day39_hybrid_risk_results_2.csv
+DECISION_SYSTEM,gate_schema,PASS,All required columns are available.,day49_decision_gate_results_2.csv
+DECISION_SYSTEM,gate_confidence_labels,PASS,Unexpected confidence labels: [],day49_decision_gate_results_2.csv
+DECISION_SYSTEM,gate_action_labels,REVIEW_REQUIRED,Unexpected action labels: ['NO_ACTION_AVAILABLE'],day49_decision_gate_results_2.csv
+DECISION_SYSTEM,blocked_action_separation,PASS,BLOCKED is not present in the recommended_action field.,day49_decision_gate_results_2.csv
+MACHINE_LEARNING,ML_status_file,PASS,Status records available: 5,day62_ml_integration_status_2.csv
+MACHINE_LEARNING,CNN_availability,REVIEW_REQUIRED,Day62 reported CNN_NOT_AVAILABLE. CNN predictions cannot be treated as integrated.,day62_ml_integration_status_2.csv
+MACHINE_LEARNING,CNN_prediction_records,REVIEW_REQUIRED,CNN predictions file exists but contains no records.,day62_cnn_predictions_normalized_2.csv
+MACHINE_LEARNING,Physics_ML_comparison,PASS,Comparison records available: 5. File availability only.,day63_model_component_comparison_2.csv
+HYBRID_ENGINE,engine_output,PASS,Hybrid engine records available: 1,day64_hybrid_decision_results_2.csv
+HYBRID_ENGINE,engine_action_labels,REVIEW_REQUIRED,No recommended_action column was found.,day64_hybrid_decision_results_2.csv
+HYBRID_ENGINE,engine_decision_status,REVIEW_REQUIRED,No decision_status column was found.,day64_hybrid_decision_results_2.csv
+HYBRID_ENGINE,autonomous_control,PASS,No spacecraft commands are issued. The prototype remains decision-support only.,day64_hybrid_decision_results_2.csv
+SCIENTIFIC_VALIDATION,Day67_validation,PASS,Validation records available: 32. Individual outcomes require inspection.,day67_scientific_validation_results_2.csv
+INTEGRATION,Day68_integration_audit,PASS,Integration audit records available: 12. File presence does not prove runtime compatibility.,day68_integration_status_2.csv

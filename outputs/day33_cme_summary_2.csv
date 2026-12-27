@@ -1,0 +1,4 @@
+scenario,initial_velocity,final_velocity,mean_velocity
+Fast Solar Wind,1000.0,618.3901338030201,659.3531089976298
+Moderate Solar Wind,1000.0,418.6747131824677,466.8534819030017
+Slow Solar Wind,1000.0,318.75748378597154,369.7294863663279

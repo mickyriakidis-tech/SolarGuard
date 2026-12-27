@@ -1,0 +1,5 @@
+parameter,value,unit,valid,explanation,status
+Initial CME speed,1000.0,km/s,True,Initial CME speed must be positive.,PASS
+Solar wind speed,400.0,km/s,True,Solar wind speed must be positive.,PASS
+Drag parameter gamma,2e-07,1/km,True,Drag parameter must be positive.,PASS
+Initial distance,20.0,Solar radii,True,Initial distance must be positive.,PASS

@@ -1,0 +1,39 @@
+{
+    "day": 65,
+    "project": "SolarGuard",
+    "module": "Dashboard Performance Optimization",
+    "generated_utc": "2026-12-27T18:27:34.298849+00:00",
+    "summary": {
+        "datasets_tested": 8,
+        "datasets_loaded": 8,
+        "datasets_failed": 0,
+        "average_load_time_seconds": 0.000761,
+        "total_dataframe_memory_mb": 0.8183,
+        "largest_dataset": "Physics",
+        "largest_dataset_memory_mb": 0.391604,
+        "total_memory_columns_analyzed": 151
+    },
+    "input_files": {
+        "NOAA": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day29_noaa_unified_data_2.csv",
+        "Validation": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day30_validation_results_2.csv",
+        "Physics": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv",
+        "Resources": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv",
+        "Hybrid Risk": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv",
+        "Decision Gate": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv",
+        "ML Snapshot": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_system_snapshot_2.csv",
+        "Hybrid Engine": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv"
+    },
+    "output_files": {
+        "performance": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_performance_results_2.csv",
+        "memory": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_memory_analysis_2.csv",
+        "recommendations": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_optimization_recommendations_2.csv",
+        "plot": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_performance_2.png",
+        "metadata": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_performance_metadata_2.json",
+        "report": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day65_performance_report_2.txt"
+    },
+    "method": {
+        "timer": "time.perf_counter",
+        "memory_measurement": "DataFrame.memory_usage(index=True, deep=True)",
+        "source_files_modified": false
+    }
+}

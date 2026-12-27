@@ -1,0 +1,2 @@
+physics_available,physics_velocity_km_s,physics_distance_value,physics_distance_unit,risk_available,risk_score,gate_available,confidence_status,recommended_action,decision_status,cnn_status,cnn_prediction_available,cnn_prediction_records,cnn_metrics_available,cnn_metric_records
+True,418.6747131824677,134925313.2353815,km,True,57.313720166638674,True,INVALID,NO_ACTION_AVAILABLE,HUMAN_REVIEW_REQUIRED,CNN_NOT_AVAILABLE,False,0,False,0

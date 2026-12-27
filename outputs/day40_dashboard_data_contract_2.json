@@ -1,0 +1,225 @@
+{
+    "project": "SolarGuard",
+    "document": "Dashboard Data Contract",
+    "version": "1.0",
+    "created_utc": "2026-12-26T23:19:42.298503+00:00",
+    "data_directory": "outputs",
+    "dashboard_sections": [
+        {
+            "id": "overview",
+            "name": "Mission Overview",
+            "description": "General system status and latest available observations.",
+            "data_sources": [
+                "NOAA Unified Data",
+                "Data Validation Summary",
+                "Hybrid Risk Results"
+            ]
+        },
+        {
+            "id": "space_weather",
+            "name": "Space Weather",
+            "description": "Solar wind, IMF Bz and historical observations.",
+            "data_sources": [
+                "NOAA Unified Data",
+                "NOAA Context Summary"
+            ]
+        },
+        {
+            "id": "cme_analysis",
+            "name": "CME Analysis",
+            "description": "Simplified DBM propagation and scenario comparisons.",
+            "data_sources": [
+                "DBM Simulation",
+                "CME Scenarios",
+                "Integrated DBM Results"
+            ]
+        },
+        {
+            "id": "data_quality",
+            "name": "Data Quality",
+            "description": "Input validation, missing values and timestamp checks.",
+            "data_sources": [
+                "Data Validation Results",
+                "Data Validation Summary"
+            ]
+        },
+        {
+            "id": "digital_twin",
+            "name": "Digital Twin",
+            "description": "Hypothetical spacecraft configuration and simulated resources.",
+            "data_sources": [
+                "Spacecraft Profile",
+                "Resource Simulation",
+                "Resource Summary"
+            ]
+        },
+        {
+            "id": "risk_analysis",
+            "name": "Risk Analysis",
+            "description": "Hybrid risk assessment and decision-support outputs.",
+            "data_sources": [
+                "Hybrid Risk Results",
+                "Risk Comparison"
+            ]
+        },
+        {
+            "id": "experiments",
+            "name": "Experiments",
+            "description": "Model testing, validation and scientific comparisons.",
+            "data_sources": [
+                "Physics Validation",
+                "DBM Testing Summary",
+                "CME Scenarios"
+            ]
+        },
+        {
+            "id": "reports",
+            "name": "Reports",
+            "description": "Generated reports and experiment summaries.",
+            "data_sources": []
+        }
+    ],
+    "datasets": [
+        {
+            "name": "NOAA Unified Data",
+            "filename": "day29_noaa_unified_data_2.csv",
+            "type": "csv",
+            "required_columns": [
+                "time_tag",
+                "speed",
+                "bz_gsm"
+            ],
+            "dashboard_section": "Space Weather Overview",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Data Validation Results",
+            "filename": "day30_validation_results_2.csv",
+            "type": "csv",
+            "required_columns": [
+                "valid_timestamp",
+                "valid_speed",
+                "valid_bz",
+                "valid_record"
+            ],
+            "dashboard_section": "Data Quality",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Data Validation Summary",
+            "filename": "day30_validation_summary_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Data Quality",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "DBM Simulation",
+            "filename": "day32_dbm_simulation_2.csv",
+            "type": "csv",
+            "required_columns": [
+                "time_hours",
+                "velocity_km_s"
+            ],
+            "dashboard_section": "CME Propagation",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "CME Scenarios",
+            "filename": "day33_cme_scenarios_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "CME Scenario Analysis",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Physics Validation",
+            "filename": "day34_physics_validation_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Physics Validation",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "DBM Testing Summary",
+            "filename": "day35_dbm_testing_summary_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Model Performance",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Integrated DBM Results",
+            "filename": "day36_integrated_dbm_results_2.csv",
+            "type": "csv",
+            "required_columns": [
+                "time_hours",
+                "velocity_km_s",
+                "distance_km"
+            ],
+            "dashboard_section": "CME Propagation",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "NOAA Context Summary",
+            "filename": "day36_noaa_context_summary_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Space Weather Context",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Spacecraft Profile",
+            "filename": "day37_spacecraft_profile_2.json",
+            "type": "json",
+            "required_columns": [],
+            "dashboard_section": "Digital Twin",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Resource Simulation",
+            "filename": "day38_resource_simulation_2.csv",
+            "type": "csv",
+            "required_columns": [
+                "scenario",
+                "time_hours"
+            ],
+            "dashboard_section": "Spacecraft Resources",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Resource Summary",
+            "filename": "day38_resource_summary_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Spacecraft Resources",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Hybrid Risk Results",
+            "filename": "day39_hybrid_risk_results_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Risk Analysis",
+            "current_status": "AVAILABLE"
+        },
+        {
+            "name": "Risk Comparison",
+            "filename": "day39_risk_comparison_2.csv",
+            "type": "csv",
+            "required_columns": [],
+            "dashboard_section": "Risk Analysis",
+            "current_status": "AVAILABLE"
+        }
+    ],
+    "design_rules": [
+        "Dashboard components must read data from project output files.",
+        "Missing datasets must not be replaced with invented measurements.",
+        "Synthetic scenarios must be clearly labeled as simulations.",
+        "Historical observations and simulated model outputs must remain distinguishable.",
+        "Data quality problems must be visible to the user.",
+        "Unavailable information must be displayed as unavailable.",
+        "The dashboard is read-only and must not control real spacecraft.",
+        "Decision recommendations must not be presented as autonomous commands."
+    ]
+}

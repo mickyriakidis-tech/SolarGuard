@@ -1,0 +1,22 @@
+SOLARGUARD DAY 46
+SPACE WEATHER HISTORICAL TIMELINE REPORT
+=======================================================
+
+Records analyzed: 1435
+Mean solar wind speed: 608.12 km/s
+Maximum solar wind speed: 689.10 km/s
+Minimum solar wind speed: 541.60 km/s
+Mean IMF Bz: 0.11 nT
+Minimum IMF Bz: -6.99 nT
+Maximum IMF Bz: 6.15 nT
+
+First observation: 2026-12-24 18:18:00+00:00
+Last observation: 2026-12-25 18:14:00+00:00
+
+Detected time gaps above 5 minutes: 0
+
+SCIENTIFIC LIMITATIONS
+- Historical measurements are not future forecasts.
+- Time gaps indicate missing observations.
+- The analysis does not establish causal relationships.
+- No operational spacecraft decisions are generated.

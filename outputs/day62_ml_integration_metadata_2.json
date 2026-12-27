@@ -1,0 +1,46 @@
+{
+    "day": 62,
+    "module": "Machine Learning Model Integration",
+    "physics_input": "day36_integrated_dbm_results_2.csv",
+    "risk_input": "day39_hybrid_risk_results_2.csv",
+    "gate_input": "day49_decision_gate_results_2.csv",
+    "cnn_prediction_input": "day80_cnn_predictions_2.csv",
+    "cnn_metrics_input": "day80_cnn_evaluation_metrics_2.csv",
+    "physics": {
+        "physics_available": true,
+        "latest_velocity": 418.6747131824677,
+        "velocity_source_column": "velocity_km_s",
+        "latest_distance": 134925313.2353815,
+        "distance_source_column": "distance_km",
+        "distance_unit": "km"
+    },
+    "risk": {
+        "risk_available": true,
+        "latest_risk_score": 57.313720166638674,
+        "risk_source_column": "hybrid_risk_score"
+    },
+    "confidence_gate": {
+        "gate_available": true,
+        "confidence_status": "INVALID",
+        "recommended_action": "NO_ACTION_AVAILABLE",
+        "decision_status": "HUMAN_REVIEW_REQUIRED",
+        "confidence_source_column": "confidence_status",
+        "action_source_column": "recommended_action",
+        "status_source_column": "decision_status"
+    },
+    "cnn_predictions": {
+        "available": false,
+        "records": 0,
+        "reason": "CNN prediction file is missing or empty."
+    },
+    "cnn_metrics": {
+        "available": false,
+        "records": 0,
+        "reason": "CNN metrics file is missing or empty."
+    },
+    "cnn_status": "CNN_NOT_AVAILABLE",
+    "artificial_metrics_generated": false,
+    "decision_gate_modified": false,
+    "spacecraft_control_enabled": false,
+    "scientific_note": "This module integrates available outputs. It does not establish predictive performance or calibration."
+}

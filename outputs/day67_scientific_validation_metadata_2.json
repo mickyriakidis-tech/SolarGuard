@@ -1,0 +1,39 @@
+{
+    "day": 67,
+    "project": "SolarGuard",
+    "module": "Scientific Validation",
+    "generated_utc": "2026-12-27T16:56:21.084799+00:00",
+    "total_checks": 32,
+    "passed": 30,
+    "review_required": 2,
+    "input_files": {
+        "noaa": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day29_noaa_unified_data_2.csv",
+        "data_quality": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day30_validation_results_2.csv",
+        "dbm_parameters": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day31_dbm_parameters_2.json",
+        "physics": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv",
+        "resources": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv",
+        "risk": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv",
+        "gate": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv",
+        "cnn_status": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_integration_status_2.csv",
+        "decision_engine": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv"
+    },
+    "output_files": {
+        "results": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_results_2.csv",
+        "physics": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_physics_validation_2.csv",
+        "data_quality": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_data_quality_validation_2.csv",
+        "gate": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_gate_validation_2.csv",
+        "summary": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_validation_summary_2.csv",
+        "plot": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_2.png",
+        "metadata": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_metadata_2.json",
+        "report": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_report_2.txt"
+    },
+    "validation_scope": [
+        "NOAA data screening",
+        "DBM numerical consistency",
+        "Resource value screening",
+        "Hybrid risk score screening",
+        "Decision Gate label consistency",
+        "AI integration status"
+    ],
+    "scientific_accuracy_established": false
+}

@@ -1,0 +1,13 @@
+confidence,predicted,actual,correct
+HIGH,1,1,True
+HIGH,1,1,True
+HIGH,1,0,False
+HIGH,0,0,True
+MEDIUM,1,1,True
+MEDIUM,0,0,True
+MEDIUM,1,0,False
+MEDIUM,0,0,True
+LOW,1,1,True
+LOW,0,0,True
+LOW,0,1,False
+LOW,1,0,False

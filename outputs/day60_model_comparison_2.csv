@@ -1,0 +1,6 @@
+model,evaluation_status,primary_metric,metric_value,metric_interpretation
+PHYSICS_ONLY,DESCRIPTIVE_ONLY,mean_velocity_km_s,466.8534819030017,"Descriptive model output, not prediction accuracy."
+CNN,UNAVAILABLE,test_accuracy,,Accuracy against the CNN evaluation dataset. Training labels may be heuristic.
+CNN_INDEPENDENT_LABEL_EVALUATION,UNAVAILABLE,independent_accuracy,,Accuracy only on timestamp-matched independent labels.
+HYBRID_RISK_ASSESSMENT,DESCRIPTIVE_ONLY,mean_risk_score,37.11671495830533,Descriptive risk output; not calibrated probability.
+DECISION_CONFIDENCE_GATE,UNAVAILABLE,low_confidence_without_review,0.0,Basic review consistency check.

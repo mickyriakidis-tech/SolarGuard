@@ -1,0 +1,84 @@
+SOLARGUARD DAY 49 - DECISION CONFIDENCE GATE
+=================================================================
+
+Generated UTC: 2026-12-27T18:15:14.581136+00:00
+Source status: Gate records created
+
+IMPORTANT INTERPRETATION
+-----------------------------------------------------------------
+Confidence labels describe evidence sufficiency.
+They are not calibrated event probabilities.
+The prototype does not autonomously control spacecraft.
+Human review remains part of the decision process.
+
+CONFIGURED QUALITY THRESHOLDS
+-----------------------------------------------------------------
+Minimum data completeness: 0.80
+Minimum data freshness: 0.80
+These thresholds are experimental prototype settings.
+
+DAY 30 VALIDATION CONTEXT
+-----------------------------------------------------------------
+Status: AVAILABLE
+Records: 1435
+Valid percentage: 100.0
+
+DAY 39 DATA QUALITY CONTEXT
+-----------------------------------------------------------------
+data_completeness: 1.0
+data_freshness: 0.03902439024390244
+data_quality_status: AVAILABLE_FROM_RECORD_COUNTS
+total_records: 1435.0
+valid_records: 1435.0
+recent_records: 56.0
+older_records: 1379.0
+
+DECISION GATE SUMMARY
+-----------------------------------------------------------------
+Total records: 3
+
+Confidence LOW: 3
+
+Decision HUMAN_REVIEW_REQUIRED: 3
+
+INDIVIDUAL RECORDS
+-----------------------------------------------------------------
+Source row: 1
+Confidence: LOW
+Action: NO_ACTION_AVAILABLE
+Decision status: HUMAN_REVIEW_REQUIRED
+Risk score: 24.186376416638662
+Risk category: LOW
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Quality reason: The fraction of recent records is below the experimental threshold.
+
+Source row: 2
+Confidence: LOW
+Action: NO_ACTION_AVAILABLE
+Decision status: HUMAN_REVIEW_REQUIRED
+Risk score: 29.850048291638668
+Risk category: LOW
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Quality reason: The fraction of recent records is below the experimental threshold.
+
+Source row: 3
+Confidence: LOW
+Action: NO_ACTION_AVAILABLE
+Decision status: HUMAN_REVIEW_REQUIRED
+Risk score: 57.313720166638674
+Risk category: MODERATE
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Quality reason: The fraction of recent records is below the experimental threshold.
+
+LIMITATIONS
+-----------------------------------------------------------------
+1. Confidence is not a calibrated event probability.
+2. Quality thresholds are experimental assumptions.
+3. Data completeness and freshness are separate measures.
+4. NO_ACTION_AVAILABLE is a deferred state, not an action.
+5. Decision history is reconstructed from Day 39 rows.
+6. Operator review is not independently verified.
+7. No autonomous spacecraft control is implemented.

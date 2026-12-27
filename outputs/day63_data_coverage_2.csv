@@ -1,0 +1,6 @@
+dataset,records,valid_timestamps,available
+Physics DBM,4321,0,True
+CNN Predictions,0,0,False
+Risk Assessment,1,0,True
+Confidence Gate,1,0,True
+Data Validation,1435,0,True

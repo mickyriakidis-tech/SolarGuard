@@ -1,0 +1,46 @@
+SOLARGUARD - DAY 53 HISTORICAL DATA ANALYSIS
+============================================================
+Generated UTC: 2026-12-26T11:31:43.791646+00:00
+
+DATA SOURCE
+------------------------------------------------------------
+Input file: day29_noaa_unified_data_2.csv
+Loading status: LOADED
+Observation count: 1435
+Coverage hours: 23.93
+Coverage days: 1.00
+Median observation interval (minutes): 1.0
+
+STATISTICAL RESULTS
+------------------------------------------------------------
+Variable: solar_wind_speed_km_s
+count: 1435
+mean: 608.1177700348433
+median: 604.0
+standard_deviation: 28.763984251192795
+minimum: 541.6
+maximum: 689.1
+Variable: imf_bz_nt
+count: 1435
+mean: 0.11228571428571428
+median: 0.12
+standard_deviation: 2.121739980752939
+minimum: -6.99
+maximum: 6.15
+
+EXTREME OBSERVATIONS
+------------------------------------------------------------
+Threshold solar wind speed: 600.0 km/s
+Threshold IMF Bz: -10.0 nT
+Flagged observations: 776
+
+LIMITATIONS
+------------------------------------------------------------
+1. Statistical thresholds are configurable research parameters.
+2. Flagged observations are not automatically geomagnetic storms.
+3. This analysis does not independently establish CME arrival times.
+4. Historical coverage depends on the input file.
+5. Missing observations may affect the statistical summaries.
+6. Data quality ranges are prototype checks, not official NOAA standards.
+
+END OF REPORT

@@ -1,0 +1,2 @@
+generated_at_utc,total_records,valid_records,invalid_records,validity_rate_percent,duplicate_timestamp_rows,future_timestamp_rows,recent_records,older_records
+2026-12-25T18:18:10.653068+00:00,1435,1435,0,100.0,0,0,56,1379

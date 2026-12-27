@@ -1,0 +1,8 @@
+metric,value
+total_modules,12
+readable_modules,12
+missing_modules,0
+dependency_failures,0
+ready_modules,12
+review_required_modules,0
+integration_status,READY_FOR_SYSTEM_TESTING

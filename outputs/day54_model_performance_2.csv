@@ -1,0 +1,4 @@
+module,status,records,mean_velocity_km_s,velocity_std_km_s,mean_distance_km,monotonic_distance,mean_risk_score,maximum_risk_score,minimum_risk_score,accuracy,precision,recall,f1_score,prediction_records
+PHYSICS,AVAILABLE,4321.0,466.8534819030017,82.11878382034612,78646504.12182447,True,,,,,,,,
+HYBRID_RISK,AVAILABLE,3.0,,,,,37.11671495830533,57.313720166638674,24.186376416638662,,,,,
+CNN,UNAVAILABLE,,,,,,,,,,,,,0.0

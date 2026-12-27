@@ -1,0 +1,5 @@
+component,available,source_column,descriptive_mean,source_records
+RISK_SCORE,True,hybrid_risk_score,37.11671495830533,3
+BATTERY_ENERGY,False,NOT_FOUND,,219
+RADIATION,False,NOT_FOUND,,219
+PHYSICS_VELOCITY,True,velocity_km_s,466.8534819030017,4321

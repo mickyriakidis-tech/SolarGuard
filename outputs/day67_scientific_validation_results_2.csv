@@ -1,0 +1,33 @@
+category,check_name,status,severity,details
+NOAA,INPUT_AVAILABLE,PASS,MEDIUM,1435 records loaded.
+NOAA,SOLAR_WIND_COLUMN,PASS,MEDIUM,Detected column: speed
+NOAA,IMF_BZ_COLUMN,PASS,MEDIUM,Detected column: bz_gsm
+NOAA,SOLAR_WIND_NUMERIC_RANGE,PASS,MEDIUM,Valid values: 1435/1435. Range 0-3000 km/s is a prototype screening range.
+NOAA,IMF_BZ_NUMERIC_RANGE,PASS,MEDIUM,Valid values: 1435/1435. Range -100 to 100 nT is a prototype screening range.
+PHYSICS,TIME_COLUMN,PASS,MEDIUM,Detected column: time_hours
+PHYSICS,VELOCITY_COLUMN,PASS,MEDIUM,Detected column: velocity_km_s
+PHYSICS,DISTANCE_COLUMN,PASS,MEDIUM,Solar radii: distance_solar_radii; km: distance_km
+PHYSICS,VELOCITY_FINITE,PASS,MEDIUM,Finite velocity values: 4321
+PHYSICS,VELOCITY_NONNEGATIVE,PASS,MEDIUM,Velocity values should not be negative in this model.
+PHYSICS,VELOCITY_NUMERICAL_STABILITY,PASS,MEDIUM,Checks whether consecutive velocity differences are finite.
+PHYSICS,TIME_FINITE,PASS,MEDIUM,Valid time values: 4321
+PHYSICS,TIME_ORDER,PASS,MEDIUM,Time values should be ordered increasingly.
+PHYSICS,DISTANCE_NONNEGATIVE,PASS,MEDIUM,Distance in solar radii should be nonnegative.
+PHYSICS,DBM_PARAMETER_COMPLETENESS,PASS,MEDIUM,Missing parameters: []
+PHYSICS,DRAG_PARAMETER_POSITIVE,PASS,MEDIUM,Drag parameter: 2e-07
+RESOURCES,RESOURCE_DATA_AVAILABLE,PASS,MEDIUM,219 records loaded.
+RESOURCES,ENERGY_FINITE,PASS,MEDIUM,Detected column: battery_energy_wh; valid records: 219
+RESOURCES,ENERGY_NONNEGATIVE,PASS,MEDIUM,Resource values should not be negative.
+RESOURCES,MEMORY_FINITE,PASS,MEDIUM,Detected column: memory_usage_mb; valid records: 219
+RESOURCES,MEMORY_NONNEGATIVE,PASS,MEDIUM,Resource values should not be negative.
+RESOURCES,RADIATION_COLUMN,REVIEW_REQUIRED,MEDIUM,No recognized radiation column found.
+RISK,RISK_SCORE_COLUMN,PASS,MEDIUM,Detected column: hybrid_risk_score
+RISK,RISK_SCORE_FINITE,PASS,MEDIUM,Valid numeric risk values: 3
+RISK,RISK_SCORE_NONNEGATIVE,PASS,MEDIUM,Checks nonnegative scores without assuming calibration.
+GATE,GATE_REQUIRED_COLUMNS,PASS,HIGH,Missing columns: []
+GATE,CONFIDENCE_LABELS,PASS,MEDIUM,Unexpected labels: []
+GATE,ACTION_LABELS,REVIEW_REQUIRED,MEDIUM,Unexpected action labels: ['NO_ACTION_AVAILABLE']
+GATE,BLOCKED_NOT_USED_AS_ACTION,PASS,MEDIUM,"BLOCKED must be represented as a decision status, not an action."
+AI_INTEGRATION,CNN_STATUS_AVAILABLE,PASS,MEDIUM,5 status records loaded.
+AI_INTEGRATION,DECISION_ENGINE_AVAILABLE,PASS,MEDIUM,1 engine records loaded.
+AI_INTEGRATION,AUTONOMOUS_CONTROL_DISABLED,PASS,MEDIUM,Prototype must not autonomously control spacecraft.

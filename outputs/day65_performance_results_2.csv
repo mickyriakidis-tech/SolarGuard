@@ -1,0 +1,9 @@
+dataset,file_path,file_exists,file_size_mb,load_time_seconds,row_count,column_count,memory_usage_mb,status,error
+NOAA,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day29_noaa_unified_data_2.csv,True,0.1329174041748047,0.002526,1435,11,0.156191,LOADED,
+Validation,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day30_validation_results_2.csv,True,0.20673656463623047,0.000737,1435,17,0.241093,LOADED,
+Physics,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv,True,0.5507259368896484,0.000979,4321,10,0.391604,LOADED,
+Resources,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv,True,0.02035999298095703,0.000313,219,12,0.025505,LOADED,
+Hybrid Risk,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv,True,0.0012331008911132812,0.000372,3,22,0.001058,LOADED,
+Decision Gate,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv,True,0.00142669677734375,0.000304,3,17,0.001464,LOADED,
+ML Snapshot,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_system_snapshot_2.csv,True,0.000415802001953125,0.000358,1,15,0.00027,LOADED,
+Hybrid Engine,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv,True,0.0018491744995117188,0.000498,1,47,0.001115,LOADED,

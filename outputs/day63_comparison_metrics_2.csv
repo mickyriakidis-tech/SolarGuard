@@ -1,0 +1,2 @@
+physics_records,physics_velocity_records,physics_velocity_mean_km_s,physics_velocity_min_km_s,physics_velocity_max_km_s,cnn_prediction_records,cnn_confidence_records,cnn_accuracy_source_metric,cnn_macro_f1_source_metric,exact_timestamp_matches,direct_accuracy_comparison_possible
+4321,4321,466.8534819030017,418.6747131824677,1000.0,0,0,,,0,False

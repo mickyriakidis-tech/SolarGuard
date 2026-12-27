@@ -1,0 +1,27 @@
+
+SOLARGUARD - DAY 29 PIPELINE REPORT
+
+Generated UTC:
+2026-12-25T18:18:05.336362+00:00
+
+Total records: 1435
+Valid records: 1435
+Invalid records: 0
+
+Validity rate: 100.00%
+
+Solar Wind source:
+https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json
+
+Magnetic field source:
+https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json
+
+Merge tolerance:
+60 seconds
+
+Active NOAA records selected: YES
+
+Validation ranges are prototype screening
+criteria, not official NOAA standards.
+
+The pipeline does not produce a CME forecast.
