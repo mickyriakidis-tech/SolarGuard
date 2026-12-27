@@ -1,8 +1,0 @@
-perturbation_case,v0_kms,solar_wind_kms,gamma,arrival_time_hours,delta_arrival_hours,impact_speed_1au_kms,note
-Baseline (Nominal),900.0,420.0,2e-08,54.83,0.0,585.45,Experimental parameter sweep (not empirical uncertainty)
-Initial Speed -10%,810.0,420.0,2e-08,58.0,3.17,568.11,Experimental parameter sweep (not empirical uncertainty)
-Initial Speed +10%,990.0,420.0,2e-08,52.17,-2.66,601.02,Experimental parameter sweep (not empirical uncertainty)
-Drag Parameter -20%,900.0,420.0,1.6e-08,52.83,-2.0,614.73,Experimental parameter sweep (not empirical uncertainty)
-Drag Parameter +20%,900.0,420.0,2.4e-08,56.67,1.84,562.92,Experimental parameter sweep (not empirical uncertainty)
-Solar Wind -10%,900.0,378.0,2e-08,57.67,2.84,542.43,Experimental parameter sweep (not empirical uncertainty)
-Solar Wind +10%,900.0,462.0,2e-08,52.5,-2.33,626.61,Experimental parameter sweep (not empirical uncertainty)

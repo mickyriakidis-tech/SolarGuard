@@ -1,9 +1,0 @@
-<svg xmlns="http://w3.org" width="560" height="220" style="background:#08111F;color:#E5EDF7;font-family:sans-serif">
-    <text x="20" y="30" fill="#22D3EE" font-size="15" font-weight="bold">Explainability & Data Integrity Audit (6 Test Cases)</text>
-    <text x="20" y="75" fill="#E5EDF7" font-size="12">Clean & Verified Cases</text>
-    <rect x="230" y="58" width="180" height="22" fill="#22C55E" rx="3"/>
-    <text x="420" y="75" fill="#22C55E" font-size="12">3 / 6</text>
-    <text x="20" y="125" fill="#E5EDF7" font-size="12">Flagged Integrity / Gate Cases</text>
-    <rect x="230" y="108" width="180" height="22" fill="#F59E0B" rx="3"/>
-    <text x="420" y="125" fill="#F59E0B" font-size="12">3 / 6 (100% Explained)</text>
-    </svg>

@@ -1,2 +1,0 @@
-training_windows,validation_windows,test_windows,epochs_completed,validation_accuracy,validation_loss,window_size,stride,random_seed
-170,32,32,30,0.8125,0.39415276050567627,60,10,42
