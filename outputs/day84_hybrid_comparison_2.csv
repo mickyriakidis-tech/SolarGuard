@@ -1,5 +1,0 @@
-architecture_layer,source_artifact,artifact_available,functional_role,verified_output_summary
-1. Physics Layer (DBM & Twin),day72_physics_validation_2.csv,True,CME propagation & resource bounds simulation,Max transit=60.5h | Records=661
-2. CNN Layer (1D-CNN Classifier),day80_cnn_evaluation_metrics_2.csv,True,60-step time-series pattern classification,Test Acc=68.48% | Macro F1=67.97%
-3. LLM Layer (Explainable Assistant),day83_explainable_report_2.json,True,Context-grounded scientific explanation (non-predictive),Assumptions documented=3 | Auditable=True
-4. Decision Support (Confidence Gate),day74_gate_evaluation_2.csv,True,"Uncertainty gating, Human Review & Safety Contract",Scenarios=8 | Human Review Rate=75.0%

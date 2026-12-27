@@ -1,4 +1,0 @@
-temporal_segment,windows_evaluated,accuracy_pct,macro_f1_pct,pred_QUIET,pred_MODERATE,pred_ELEVATED,retrained
-Period_1_Early,540,77.04,77.61,34,243,263,False
-Period_2_Middle,540,82.96,81.91,72,300,168,False
-Period_3_Late_Drift,540,90.74,87.77,112,428,0,False

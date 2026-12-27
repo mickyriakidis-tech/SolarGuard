@@ -1,4 +1,0 @@
-class,precision,recall,f1_score,support
-QUIET,0.836,0.517,0.639,89
-MODERATE,0.609,0.882,0.72,76
-ELEVATED,0.0,0.0,0.0,0

@@ -1,7 +1,0 @@
-scenario_id,data_source,data_quality,missing_values,uncertainty_level,risk_score,confidence,decision,human_review,integrity_passed,explanation
-EXP54_01_NOMINAL,SYNTHETIC_BENCHMARK_V1,0.96,False,0.05,14.0,HIGH,NORMAL,False,True,Rules triggered: RULE_NOMINAL_PASS | Source: SYNTHETIC_BENCHMARK_V1 | Quality: 0.96 | Uncertainty: 0.05 | Human Review: False
-EXP54_02_STORM,SYNTHETIC_BENCHMARK_V1,0.94,False,0.1,81.0,HIGH,PROTECTIVE,True,True,Rules triggered: RULE_HIGH_SOLAR_RISK_PROTECTIVE | Source: SYNTHETIC_BENCHMARK_V1 | Quality: 0.94 | Uncertainty: 0.10 | Human Review: True
-EXP54_03_MISSING_BZ,SYNTHETIC_BENCHMARK_V1,0.3,True,0.12,0.0,INVALID,LIMITED,True,False,"Rules triggered: RULE_MISSING_DATA, RULE_CONFIDENCE_INVALID_DEFER | Source: SYNTHETIC_BENCHMARK_V1 | Quality: 0.30 | Uncertainty: 0.12 | Human Review: True"
-EXP54_04_HIGH_UNC,SYNTHETIC_BENCHMARK_V1,0.91,False,0.44,66.5,LOW,LIMITED,True,True,Rules triggered: RULE_HIGH_UNCERTAINTY_GATE | Source: SYNTHETIC_BENCHMARK_V1 | Quality: 0.91 | Uncertainty: 0.44 | Human Review: True
-EXP54_05_UNKNOWN_SRC,UNKNOWN,0.3,False,0.1,72.0,INVALID,LIMITED,True,False,"Rules triggered: RULE_PROVENANCE_FAIL, RULE_CONFIDENCE_INVALID_DEFER | Source: UNKNOWN | Quality: 0.30 | Uncertainty: 0.10 | Human Review: True"
-EXP54_06_CORRUPT_VAL,SYNTHETIC_BENCHMARK_V1,0.0,False,0.2,0.0,INVALID,LIMITED,True,False,"Rules triggered: RULE_INVALID_VALUE, RULE_CONFIDENCE_INVALID_DEFER | Source: SYNTHETIC_BENCHMARK_V1 | Quality: 0.00 | Uncertainty: 0.20 | Human Review: True"
