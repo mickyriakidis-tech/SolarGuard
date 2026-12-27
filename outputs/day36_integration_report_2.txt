@@ -1,0 +1,35 @@
+SOLARGUARD - DAY 36 PHYSICS INTEGRATION
+=======================================================
+
+MODEL INFORMATION
+------------------------------
+Model name: Drag-Based Model
+Initial CME speed: 1000.000 km/s
+Configured solar wind speed: 400.000 km/s
+Drag parameter: 2.00000000e-07 1/km
+Initial distance: 20.000 solar radii
+Initial distance in kilometers: 13914000.000 km
+
+DBM SIMULATION RESULTS
+------------------------------
+Number of DBM records: 4321
+Simulation duration: 72.000 hours
+Final CME velocity: 418.675 km/s
+Final CME distance: 134925313.235 km
+Final CME distance: 193.942 solar radii
+
+NOAA OBSERVATIONAL CONTEXT
+------------------------------
+Number of NOAA records: 1435
+Mean solar wind speed: 608.118 km/s
+Mean IMF Bz: 0.112 nT
+First NOAA timestamp: 2026-12-24 18:18:00+00:00
+Last NOAA timestamp: 2026-12-25 18:14:00+00:00
+
+SCIENTIFIC LIMITATIONS
+------------------------------
+1. The DBM output is a simplified simulation.
+2. The configured model parameters are not calibrated by this integration script.
+3. NOAA observations are summarized separately and are not assumed to represent the simulated CME event.
+4. The integration does not produce an operational CME arrival forecast.
+5. The results are intended for research and educational prototyping only.

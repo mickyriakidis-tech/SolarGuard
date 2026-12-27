@@ -1,0 +1,2 @@
+project,release_day,release_status,total_checks,passed,failed,review_required
+SolarGuard,70,CONDITIONAL_RELEASE,27,17,0,10

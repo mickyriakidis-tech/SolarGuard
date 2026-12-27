@@ -1,0 +1,4 @@
+source_row,confidence_level,recommended_action,decision_status,human_review_required,low_or_invalid,review_rule_expected,review_rule_violation,review_status,action_status,status_blocked
+0,INVALID,UNKNOWN,HUMAN_REVIEW_REQUIRED,,True,True,False,REVIEW_NOT_VERIFIED,ACTION_NOT_VERIFIED,False
+1,INVALID,UNKNOWN,HUMAN_REVIEW_REQUIRED,,True,True,False,REVIEW_NOT_VERIFIED,ACTION_NOT_VERIFIED,False
+2,INVALID,UNKNOWN,HUMAN_REVIEW_REQUIRED,,True,True,False,REVIEW_NOT_VERIFIED,ACTION_NOT_VERIFIED,False

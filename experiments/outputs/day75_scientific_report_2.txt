@@ -1,6 +1,0 @@
-SOLARGUARD SCIENTIFIC COMPARISON
-==================================================
-
-No comparable numeric metrics were available.
-
-Metrics have different units and meanings. Their raw values must not be interpreted as a common performance scale.

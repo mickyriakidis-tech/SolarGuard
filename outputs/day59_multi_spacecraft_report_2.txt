@@ -1,0 +1,35 @@
+SOLARGUARD MULTI-SPACECRAFT SIMULATION
+==========================================================
+Created UTC: 2026-12-26T22:50:05.178785+00:00
+
+SPACECRAFT PROFILES
+spacecraft_id  battery_capacity_wh  initial_energy_wh  solar_generation_w  nominal_consumption_w  protective_consumption_w  initial_memory_mb  memory_capacity_mb  memory_growth_mb_per_hour  radiation_baseline
+ SPACECRAFT_A               1200.0              960.0               180.0                  100.0                      65.0             1024.0              4096.0                        8.0                0.10
+ SPACECRAFT_B                900.0              720.0               130.0                   95.0                      60.0              800.0              3072.0                       10.0                0.15
+ SPACECRAFT_C               1500.0             1200.0               220.0                  125.0                      80.0             1500.0              6144.0                        6.0                0.08
+
+SIMULATION SUMMARY
+spacecraft_id scenario  final_battery_wh  minimum_battery_percentage  final_memory_mb  maximum_memory_percentage  maximum_radiation_index
+ SPACECRAFT_A ELEVATED            1200.0                   84.416667           1724.8                  42.109375                     0.25
+ SPACECRAFT_A  NOMINAL            1200.0                   86.666667           1608.0                  39.257812                     0.10
+ SPACECRAFT_A   SEVERE            1200.0                   81.416667           1900.0                  46.386719                     0.45
+ SPACECRAFT_B ELEVATED             900.0                   81.722222           1676.0                  54.557292                     0.30
+ SPACECRAFT_B  NOMINAL             900.0                   83.888889           1530.0                  49.804688                     0.15
+ SPACECRAFT_B   SEVERE               0.0                    0.000000           1895.0                  61.686198                     0.50
+ SPACECRAFT_C ELEVATED            1500.0                   84.133333           2025.6                  32.968750                     0.23
+ SPACECRAFT_C  NOMINAL            1500.0                   86.333333           1938.0                  31.542969                     0.08
+ SPACECRAFT_C   SEVERE            1500.0                   81.200000           2157.0                  35.107422                     0.43
+
+SIMULATION CONFIGURATION
+Duration: 72 hours
+Time step: 1 hour
+Spacecraft profiles: 3
+Scenario types: 3
+
+LIMITATIONS
+All spacecraft profiles are hypothetical.
+All scenario parameters are synthetic.
+This simulation is not a faithful replica of any real spacecraft.
+The model does not control spacecraft hardware.
+Thermal and communication subsystems are not dynamically simulated.
+The results are suitable for controlled software experiments only.

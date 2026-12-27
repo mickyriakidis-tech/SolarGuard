@@ -1,0 +1,12 @@
+module,dependency,required,module_available,dependency_available,dependency_status
+Data Validation,NOAA Pipeline,True,True,True,AVAILABLE
+Physics Integration,DBM Parameters,True,True,True,AVAILABLE
+Digital Twin,DBM Parameters,True,True,True,AVAILABLE
+Hybrid Risk,Physics Integration,True,True,True,AVAILABLE
+Hybrid Risk,Digital Twin,True,True,True,AVAILABLE
+Decision Gate,Hybrid Risk,True,True,True,AVAILABLE
+Gate Evaluation,Decision Gate,True,True,True,AVAILABLE
+ML Integration,Physics Integration,True,True,True,AVAILABLE
+Physics ML Comparison,ML Integration,False,True,True,AVAILABLE
+Hybrid Decision Engine,Decision Gate,True,True,True,AVAILABLE
+Scientific Validation,Hybrid Decision Engine,True,True,True,AVAILABLE

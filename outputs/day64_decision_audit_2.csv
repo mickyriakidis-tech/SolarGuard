@@ -1,0 +1,9 @@
+audit_check,status,details
+PHYSICS_INPUT,PASS,Records: 4321; Velocity: 418.6747131824677
+RESOURCE_INPUT,PASS,Records: 219; Radiation: 0.6760000000000005; Source: radiation_exposure_index
+RISK_INPUT,PASS,Risk score: 57.313720166638674; Source: hybrid_risk_score
+CONFIDENCE_GATE_INPUT,PASS,Confidence: LOW; Action: NO_ACTION_AVAILABLE; Decision: HUMAN_REVIEW_REQUIRED
+CNN_INPUT,UNAVAILABLE,Prediction: NOT_AVAILABLE; Records: 0
+RADIATION_FIELD_MAPPING,PASS,Value: 0.6760000000000005; Source column: radiation_exposure_index
+TIMESTAMP_ALIGNMENT,NOT_VERIFIED,Latest records from separate files are not guaranteed to represent the same observation time.
+AUTONOMOUS_CONTROL,DISABLED,The prototype does not issue spacecraft commands.

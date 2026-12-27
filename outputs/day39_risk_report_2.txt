@@ -1,0 +1,68 @@
+SOLARGUARD - DAY 39
+HYBRID RISK ASSESSMENT
+=================================================================
+
+DBM CONTEXT
+----------------------------------------
+DBM records: 4321
+Mean CME velocity: 466.85 km/s
+Maximum CME velocity: 1000.00 km/s
+
+DATA QUALITY
+----------------------------------------
+Quality source status: AVAILABLE_FROM_RECORD_COUNTS
+Completeness: 1.0
+Freshness: 0.03902439024390244
+Total records: 1435
+Valid records: 1435
+Recent records: 56
+Older records: 1379
+Minimum completeness threshold: 0.80
+Minimum freshness threshold: 0.80
+
+SCENARIO RESULTS
+----------------------------------------
+
+Scenario: NOMINAL
+Hybrid risk score: 24.19
+Risk category: LOW
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Confidence status: LOW
+Decision status: HUMAN_REVIEW_REQUIRED
+Review reason: The fraction of recent records is below the experimental threshold.
+
+Scenario: ELEVATED
+Hybrid risk score: 29.85
+Risk category: LOW
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Confidence status: LOW
+Decision status: HUMAN_REVIEW_REQUIRED
+Review reason: The fraction of recent records is below the experimental threshold.
+
+Scenario: SEVERE
+Hybrid risk score: 57.31
+Risk category: MODERATE
+Data completeness: 1.0
+Data freshness: 0.03902439024390244
+Confidence status: LOW
+Decision status: HUMAN_REVIEW_REQUIRED
+Review reason: The fraction of recent records is below the experimental threshold.
+
+MODEL WEIGHTS
+----------------------------------------
+cme_context: 0.35
+energy_stress: 0.25
+memory_stress: 0.15
+radiation_stress: 0.25
+
+SCIENTIFIC LIMITATIONS
+----------------------------------------
+1. Risk weights are experimental assumptions.
+2. The risk score is not a calibrated probability.
+3. The CME context score uses a simplified velocity reference scale.
+4. DBM and resource scenarios are not assumed to describe the same observed real-world event.
+5. Data completeness and data freshness are separate measures.
+6. Low data freshness requires human review.
+7. The system does not autonomously control a real spacecraft.

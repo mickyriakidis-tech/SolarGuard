@@ -1,0 +1,41 @@
+{
+    "day": 68,
+    "project": "SolarGuard",
+    "module": "Final System Integration",
+    "generated_utc": "2026-12-27T17:01:15.285838+00:00",
+    "summary": {
+        "total_modules": 12,
+        "readable_modules": 12,
+        "missing_modules": 0,
+        "dependency_failures": 0,
+        "ready_modules": 12,
+        "review_required_modules": 0,
+        "integration_status": "READY_FOR_SYSTEM_TESTING"
+    },
+    "inputs": {
+        "NOAA Pipeline": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day29_noaa_unified_data_2.csv",
+        "Data Validation": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day30_validation_results_2.csv",
+        "DBM Parameters": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day31_dbm_parameters_2.json",
+        "Physics Integration": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv",
+        "Digital Twin": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv",
+        "Hybrid Risk": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv",
+        "Decision Gate": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv",
+        "Gate Evaluation": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day61_gate_evaluation_2.csv",
+        "ML Integration": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_integration_status_2.csv",
+        "Physics ML Comparison": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day63_model_component_comparison_2.csv",
+        "Hybrid Decision Engine": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv",
+        "Scientific Validation": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_results_2.csv"
+    },
+    "outputs": {
+        "inventory": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_system_inventory_2.csv",
+        "status": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_integration_status_2.csv",
+        "dependencies": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_dependency_audit_2.csv",
+        "summary": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_final_integration_summary_2.csv",
+        "plot": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_system_integration_2.png",
+        "metadata": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_integration_metadata_2.json",
+        "report": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day68_integration_report_2.txt"
+    },
+    "integration_type": "FILE_AND_DEPENDENCY_AUDIT",
+    "timestamp_alignment_verified": false,
+    "scientific_validity_verified": false
+}

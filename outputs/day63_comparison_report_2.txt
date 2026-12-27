@@ -1,0 +1,80 @@
+SOLARGUARD - DAY 63 PHYSICS VS ML COMPARISON
+====================================================================
+
+1. COMPONENT AVAILABILITY
+--------------------------------------------------------------------
+PHYSICS_DBM: AVAILABLE (4321 records)
+CNN: CNN_NOT_AVAILABLE (0 records)
+HYBRID_RISK: AVAILABLE (1 records)
+CONFIDENCE_GATE: AVAILABLE (1 records)
+DATA_VALIDATION: AVAILABLE (1435 records)
+
+2. PHYSICS MODEL
+--------------------------------------------------------------------
+Available: True
+Records: 4321
+Velocity records: 4321
+Mean velocity: 466.8534819030017
+Latest velocity: 418.6747131824677
+Distance unit: km
+
+3. MACHINE LEARNING MODEL
+--------------------------------------------------------------------
+CNN available: False
+CNN predictions: 0
+CNN classes: []
+Confidence records: 0
+CNN metric records: 0
+Source accuracy metric: nan
+Source macro F1 metric: nan
+
+4. HYBRID RISK AND CONFIDENCE GATE
+--------------------------------------------------------------------
+Risk available: True
+Risk score: 57.313720166638674
+Gate available: True
+Confidence status: INVALID
+Recommended action: NO_ACTION_AVAILABLE
+Decision status: HUMAN_REVIEW_REQUIRED
+
+5. DATA COVERAGE
+--------------------------------------------------------------------
+Physics DBM: 4321 records
+CNN Predictions: 0 records
+Risk Assessment: 1 records
+Confidence Gate: 1 records
+Data Validation: 1435 records
+
+6. TEMPORAL ALIGNMENT
+--------------------------------------------------------------------
+Exact Physics-CNN timestamp matches: 0
+Direct accuracy comparison possible: False
+
+7. SCIENTIFIC INTERPRETATION
+--------------------------------------------------------------------
+CNN_NOT_AVAILABLE: No valid CNN predictions were found. A Physics-versus-CNN performance comparison cannot currently be completed.
+No exact timestamp overlap was identified between the available Physics and CNN records.
+
+8. SCIENTIFIC LIMITATIONS
+--------------------------------------------------------------------
+- DBM outputs describe a simplified physical simulation.
+- CNN outputs require independent evaluation.
+- Different output types cannot be ranked using raw values.
+- CNN accuracy cannot be compared directly with DBM velocity.
+- Exact timestamp overlap does not establish model agreement.
+- Historical and simulated data must retain separate provenance.
+- Risk scores are not automatically calibrated probabilities.
+- Confidence status represents evidence sufficiency.
+- This comparison does not establish operational forecasting skill.
+
+9. OUTPUT FILES
+--------------------------------------------------------------------
+day63_model_component_comparison_2.csv
+day63_data_coverage_2.csv
+day63_model_alignment_2.csv
+day63_comparison_metrics_2.csv
+day63_physics_ml_comparison_2.png
+day63_comparison_metadata_2.json
+day63_comparison_report_2.txt
+
+END OF DAY 63 REPORT

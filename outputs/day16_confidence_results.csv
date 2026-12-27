@@ -1,0 +1,2 @@
+total_rows,valid_rows,data_quality,mean_speed,standard_deviation,variability,uncertainty_indicator,confidence,human_review
+10,10,1.0,540.0,60.55300708194983,0.11213519829990709,MEDIUM,MEDIUM,True

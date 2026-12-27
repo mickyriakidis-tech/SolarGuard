@@ -1,0 +1,18 @@
+component,category,priority,detected_in_source,matched_keywords,description
+Persistent Sidebar,Navigation,HIGH,True,sidebar;st.sidebar,Navigation between the main SolarGuard pages.
+Top Status Bar,System Status,HIGH,True,status;data source,"System state, date and data source information."
+Central Earth Visualization,Visualization,HIGH,True,earth;plotly;scatter3d;surface,Scientific Earth and space-weather context view.
+Solar Wind Panel,Telemetry,HIGH,True,solar wind;speed,Solar wind speed information.
+IMF Bz Panel,Telemetry,HIGH,True,bz;imf,Interplanetary magnetic field Bz.
+Kp Panel,Telemetry,MEDIUM,False,,Geomagnetic Kp index when a valid source is available.
+Data Quality Panel,Data Quality,HIGH,True,validation,"Timestamp, missing-data and validation status."
+Forecast Uncertainty Panel,Uncertainty,HIGH,False,,Clear uncertainty and evidence limitations.
+Space Weather Timeline,Historical Analysis,HIGH,False,,Historical solar wind and magnetic field charts.
+CME Analysis,Physics,HIGH,True,cme;dbm,DBM scenario and CME propagation information.
+Digital Twin,Simulation,HIGH,True,digital twin,Hypothetical spacecraft resource simulation.
+Risk Analysis,Decision Support,HIGH,True,risk analysis,Hybrid risk score and component contributions.
+Decision Confidence Gate,Decision Support,HIGH,False,,"Confidence state, action and decision status."
+Decision History,Audit,MEDIUM,False,,Historical Gate outputs and decision audit.
+Experiments and Results,Research,MEDIUM,True,experiments,Scientific comparison and experiment results.
+Reports,Research,MEDIUM,True,reports,Generated research reports and metadata.
+AI Assistant,AI,HIGH,False,,Grounded SolarGuard question-answer interface.

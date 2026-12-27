@@ -1,0 +1,10 @@
+module,description,source_status,integration_status,rows,columns_or_keys
+NOAA,Space weather observations,LOADED,INTEGRATED,1435.0,11
+VALIDATION,Data quality validation,LOADED,LOADED,1435.0,17
+DBM,CME propagation model,LOADED,INTEGRATED,4321.0,10
+SPACECRAFT,Digital Twin spacecraft profile,LOADED,LOADED,,14
+RESOURCES,Spacecraft resource simulation,LOADED,INTEGRATED,219.0,12
+RISK,Hybrid risk assessment,LOADED,INTEGRATED,3.0,13
+TIMELINE,Historical space weather timeline,LOADED,LOADED,1435.0,11
+GATE,Decision Confidence Gate,LOADED,INTEGRATED,3.0,9
+HISTORY,Decision history,LOADED,LOADED,3.0,11

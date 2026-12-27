@@ -1,0 +1,6 @@
+component,component_status,available_output,numeric_value,unit,interpretation
+Physics Engine,AVAILABLE,velocity_km_s,418.6747131824677,km/s,Latest available DBM velocity.
+Hybrid Risk Assessment,AVAILABLE,hybrid_risk_score,57.313720166638674,source-defined risk scale,Latest available risk score.
+Decision Confidence Gate,AVAILABLE,confidence_status,,categorical,INVALID
+CNN Predictions,CNN_NOT_AVAILABLE,,,categorical prediction,CNN prediction file is missing or empty.
+CNN Evaluation Metrics,NOT_AVAILABLE,Evaluation metrics,,multiple metrics,CNN metrics file is missing or empty.

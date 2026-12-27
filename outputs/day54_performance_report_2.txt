@@ -1,0 +1,29 @@
+SOLARGUARD MODEL PERFORMANCE EVALUATION
+==========================================================
+Created UTC: 2026-12-26T22:06:36.934207+00:00
+
+MODULE PERFORMANCE SUMMARY
+     module      status  records  mean_velocity_km_s  velocity_std_km_s  mean_distance_km monotonic_distance  mean_risk_score  maximum_risk_score  minimum_risk_score  accuracy  precision  recall  f1_score  prediction_records
+    PHYSICS   AVAILABLE   4321.0          466.853482          82.118784      7.864650e+07               True              NaN                 NaN                 NaN       NaN        NaN     NaN       NaN                 NaN
+HYBRID_RISK   AVAILABLE      3.0                 NaN                NaN               NaN                NaN        37.116715            57.31372           24.186376       NaN        NaN     NaN       NaN                 NaN
+        CNN UNAVAILABLE      NaN                 NaN                NaN               NaN                NaN              NaN                 NaN                 NaN       NaN        NaN     NaN       NaN                 0.0
+
+CONFIDENCE DISTRIBUTION
+Confidence data unavailable.
+
+SCIENTIFIC INTERPRETATION
+The physics module is evaluated using descriptive trajectory statistics.
+The CNN metrics are read from its existing evaluation output.
+The hybrid risk module is evaluated using descriptive risk-score statistics.
+The confidence gate is evaluated by the distribution of its confidence labels.
+
+LIMITATIONS
+These outputs do not establish operational spacecraft protection.
+CNN metrics are meaningful only if the test labels are independently verified.
+Risk scores are not calibrated event probabilities.
+Confidence labels represent evidence sufficiency, not event probability.
+Different module metrics must not be combined into one accuracy score.
+A fair model comparison requires the same independent test cases.
+
+EVALUATION STATUS
+Modules with recognized evaluation data: 2/3

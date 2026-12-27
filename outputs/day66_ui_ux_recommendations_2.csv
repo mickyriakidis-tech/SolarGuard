@@ -1,0 +1,18 @@
+component,priority,recommendation
+Persistent Sidebar,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Top Status Bar,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Central Earth Visualization,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Solar Wind Panel,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+IMF Bz Panel,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Kp Panel,MEDIUM,Review the dashboard source and add this component if it is not already implemented.
+Data Quality Panel,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Forecast Uncertainty Panel,HIGH,Review the dashboard source and add this component if it is not already implemented.
+Space Weather Timeline,HIGH,Review the dashboard source and add this component if it is not already implemented.
+CME Analysis,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Digital Twin,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Risk Analysis,HIGH,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Decision Confidence Gate,HIGH,Review the dashboard source and add this component if it is not already implemented.
+Decision History,MEDIUM,Review the dashboard source and add this component if it is not already implemented.
+Experiments and Results,MEDIUM,"Verify that the component renders correctly, uses real data and handles missing inputs."
+Reports,MEDIUM,"Verify that the component renders correctly, uses real data and handles missing inputs."
+AI Assistant,HIGH,Review the dashboard source and add this component if it is not already implemented.

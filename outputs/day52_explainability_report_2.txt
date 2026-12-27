@@ -1,0 +1,31 @@
+SOLARGUARD - DAY 52 EXPLAINABILITY REPORT
+==========================================================
+Generated UTC: 2026-12-26T23:20:34.489070+00:00
+
+SUMMARY
+----------------------------------------------------------
+Total records: 3
+Records with explanations: 3
+Records requiring human review: 3
+
+CONFIDENCE DISTRIBUTION
+----------------------------------------------------------
+INVALID: 3
+
+DATA QUALITY
+----------------------------------------------------------
+Validation status: ASSESSED
+Valid percentage: 100.0
+Validation records: 1435
+
+METHODOLOGICAL LIMITATIONS
+----------------------------------------------------------
+1. Explanations summarize existing model outputs.
+2. They do not prove causal relationships.
+3. Resource factors are derived from simulation data.
+4. Missing evidence is explicitly reported.
+5. Confidence labels are not calibrated event probabilities.
+6. The system does not autonomously control spacecraft.
+7. Human review remains necessary when evidence is insufficient.
+
+END OF REPORT

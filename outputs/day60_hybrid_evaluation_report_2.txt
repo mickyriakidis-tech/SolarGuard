@@ -1,0 +1,117 @@
+SOLARGUARD - DAY 60
+HYBRID PHYSICS-AI EVALUATION
+=================================================================
+
+1. DATA AVAILABILITY
+-----------------------------------------------------------------
+physics: AVAILABLE
+risk: AVAILABLE
+gate: UNAVAILABLE
+cnn_predictions: UNAVAILABLE
+cnn_metrics: UNAVAILABLE
+independent_labels: UNAVAILABLE
+
+2. PHYSICS MODEL
+-----------------------------------------------------------------
+module: PHYSICS
+status: DESCRIPTIVE_ONLY
+records: 4321
+mean_velocity_km_s: 466.8534819030017
+velocity_std_km_s: 82.11878382034612
+mean_distance_km: 78646504.12182447
+distance_unit_handling: KM
+distance_monotonic: True
+
+3. HYBRID RISK ASSESSMENT
+-----------------------------------------------------------------
+module: RISK_ASSESSMENT
+status: DESCRIPTIVE_ONLY
+records: 3
+mean_risk_score: 37.11671495830533
+risk_std: 17.718875791539357
+risk_min: 24.186376416638662
+risk_max: 57.313720166638674
+
+4. DECISION CONFIDENCE GATE
+-----------------------------------------------------------------
+module: CONFIDENCE_GATE
+status: UNAVAILABLE
+records: 0
+confidence_distribution: {}
+action_distribution: {}
+decision_status_distribution: {}
+low_confidence_without_review: 0
+
+5. CNN EVALUATION
+-----------------------------------------------------------------
+module: CNN
+status: UNAVAILABLE
+accuracy: nan
+precision: nan
+recall: nan
+f1_score: nan
+records: 0
+
+6. INDEPENDENT LABEL EVALUATION
+-----------------------------------------------------------------
+status: UNAVAILABLE
+matched_records: 0
+accuracy: nan
+macro_precision: nan
+macro_recall: nan
+macro_f1: nan
+timestamp_column_predictions: None
+timestamp_column_labels: None
+prediction_column: None
+label_column: None
+
+7. MODEL COMPARISON
+-----------------------------------------------------------------
+PHYSICS_ONLY: DESCRIPTIVE_ONLY
+Metric: mean_velocity_km_s
+Value: 466.8534819030017
+Interpretation: Descriptive model output, not prediction accuracy.
+
+CNN: UNAVAILABLE
+Metric: test_accuracy
+Value: nan
+Interpretation: Accuracy against the CNN evaluation dataset. Training labels may be heuristic.
+
+CNN_INDEPENDENT_LABEL_EVALUATION: UNAVAILABLE
+Metric: independent_accuracy
+Value: nan
+Interpretation: Accuracy only on timestamp-matched independent labels.
+
+HYBRID_RISK_ASSESSMENT: DESCRIPTIVE_ONLY
+Metric: mean_risk_score
+Value: 37.11671495830533
+Interpretation: Descriptive risk output; not calibrated probability.
+
+DECISION_CONFIDENCE_GATE: UNAVAILABLE
+Metric: low_confidence_without_review
+Value: 0.0
+Interpretation: Basic review consistency check.
+
+8. SCIENTIFIC INTERPRETATION
+-----------------------------------------------------------------
+The Physics module provides outputs from a simplified Drag-Based Model.
+The CNN metrics describe performance on the available evaluation dataset.
+CNN labels generated through heuristic rules are not equivalent to independently verified space-weather events.
+Independent CNN evaluation is reported only when prediction timestamps can be matched to independent labels.
+Physics outputs, CNN classification metrics, risk scores and confidence-gate checks measure different properties.
+Their numerical values must not be directly averaged or ranked as if they were the same metric.
+
+9. LIMITATIONS
+-----------------------------------------------------------------
+The DBM is a simplified physical model and is not validated here against an independent CME trajectory.
+The CNN may learn patterns in heuristic labels rather than independently verified forecasting targets.
+The hybrid risk score is not a calibrated probability.
+The confidence gate is evaluated through basic consistency checks and not through a complete operational safety study.
+The language assistant is not treated as a measurement or forecasting model.
+The system remains a research prototype and does not control real spacecraft.
+Human operators retain final decision authority.
+
+10. CONCLUSION
+-----------------------------------------------------------------
+Independent CNN evaluation remains inconclusive because suitable timestamp-matched labels were unavailable.
+The current results support a descriptive integration assessment, not a claim of validated hybrid forecasting.

@@ -1,0 +1,6 @@
+SOLARGUARD DATA QUALITY REPORT
+Total rows: 10
+Missing values: 0
+Invalid measurements: 0
+Duplicate timestamps: 0
+Large time gaps: 0

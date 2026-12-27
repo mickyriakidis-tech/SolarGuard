@@ -1,0 +1,20 @@
+SOLARGUARD - DAY 35 DBM TESTING
+
+Initial CME speed: 1000.0 km/s
+Solar wind speed: 400.0 km/s
+Drag parameter: 2e-07 1/km
+Simulation duration: 72 hours
+
+RESULTS:
+         model  time_step_seconds  final_velocity_km_s  final_distance_km  final_distance_solar_radii  distance_difference_from_30s_km  distance_difference_percent
+           DBM              120.0           418.660153       1.349116e+08                  193.922152                    -2.047720e+04                     0.015176
+           DBM               60.0           418.674713       1.349253e+08                  193.941804                    -6.805137e+03                     0.005043
+           DBM               30.0           418.681988       1.349321e+08                  193.951586                     0.000000e+00                     0.000000
+Constant Speed                NaN          1000.000000       2.731140e+08                  392.574386                     1.381819e+08                   102.408443
+
+NOTES:
+- The 30-second simulation is used as a numerical reference.
+- Differences between time steps indicate numerical sensitivity.
+- The constant-speed model is a simple baseline.
+- Numerical convergence does not establish physical accuracy.
+- No real CME arrival prediction is produced.

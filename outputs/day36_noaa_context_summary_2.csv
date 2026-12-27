@@ -1,0 +1,9 @@
+metric,value
+record_count,1435.0
+mean_solar_wind_speed_km_s,608.1177700348433
+median_solar_wind_speed_km_s,604.0
+minimum_solar_wind_speed_km_s,541.6
+maximum_solar_wind_speed_km_s,689.1
+mean_bz_gsm_nt,0.11228571428571428
+minimum_bz_gsm_nt,-6.99
+maximum_bz_gsm_nt,6.15

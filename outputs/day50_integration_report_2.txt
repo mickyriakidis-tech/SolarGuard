@@ -1,0 +1,34 @@
+SOLARGUARD DAY 50 - INTEGRATED DASHBOARD REPORT
+==============================================================
+
+Generated UTC: 2026-12-26T11:09:13.208917+00:00
+
+SOURCE INVENTORY
+--------------------------------------------------------------
+NOAA: LOADED | Records or keys: 1435
+VALIDATION: LOADED | Records or keys: 1435
+DBM: LOADED | Records or keys: 4321
+SPACECRAFT: LOADED | Records or keys: 14
+RESOURCES: LOADED | Records or keys: 219
+RISK: LOADED | Records or keys: 3
+TIMELINE: LOADED | Records or keys: 1435
+CONFIDENCE: LOADED | Records or keys: 3
+HISTORY: LOADED | Records or keys: 3
+
+PREPARED DATASETS
+--------------------------------------------------------------
+NOAA: PREPARED
+DBM: PREPARED
+RESOURCES: PREPARED
+RISK: AVAILABLE
+CONFIDENCE: AVAILABLE
+
+SCIENTIFIC LIMITATIONS
+--------------------------------------------------------------
+The dashboard combines historical data and simulations.
+NOAA observations are not automatically linked to the
+simulated CME as the same event.
+The spacecraft profile is hypothetical.
+Confidence labels are not calibrated probabilities.
+No real spacecraft is tracked or controlled.
+Dashboard integration is not scientific validation.

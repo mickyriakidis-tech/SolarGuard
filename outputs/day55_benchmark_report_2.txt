@@ -1,0 +1,21 @@
+SOLARGUARD PHYSICS MODEL BENCHMARK
+====================================================
+Created UTC: 2026-12-26T22:17:20.448147+00:00
+
+BENCHMARK RESULTS
+                     model       mae_km      rmse_km  maximum_error_km  execution_time_seconds
+             DBM_REFERENCE 0.000000e+00 0.000000e+00      0.000000e+00                     NaN
+CONSTANT_VELOCITY_BASELINE 6.486750e+07 7.690979e+07      1.381887e+08                0.000059
+
+Compared records: 4321
+
+METHODOLOGY
+The DBM trajectory is used as an internal reference.
+The baseline assumes constant velocity equal to the initial DBM velocity.
+Both trajectories use the same initial distance and time values.
+
+SCIENTIFIC LIMITATIONS
+The DBM reference is not an independent observed CME trajectory.
+Zero DBM reference error is not evidence of predictive accuracy.
+This experiment measures disagreement with the selected reference.
+Execution time depends on the computer and runtime environment.
