@@ -1,0 +1,141 @@
+SOLARGUARD - DASHBOARD READINESS REPORT
+=======================================================
+
+Generated: 2026-12-26T23:19:42.301219+00:00
+
+GENERAL SUMMARY
+-------------------------------------------------------
+Total expected files: 14
+Available files: 14
+Missing files: 0
+Unreadable files: 0
+Schema mismatches: 0
+File availability: 100.0%
+Critical datasets ready: True
+
+FILE-BY-FILE INSPECTION
+-------------------------------------------------------
+
+Dataset: NOAA Unified Data
+File: day29_noaa_unified_data_2.csv
+Status: AVAILABLE
+Rows: 1435.0
+Columns: time_tag, speed, wind_source, bz_gsm, mag_source, valid_speed, valid_bz, complete_record, record_status, age_minutes, data_freshness
+Missing columns: 
+Error: 
+
+Dataset: Data Validation Results
+File: day30_validation_results_2.csv
+Status: AVAILABLE
+Rows: 1435.0
+Columns: time_tag, speed, wind_source, bz_gsm, mag_source, valid_speed, valid_bz, complete_record, record_status, age_minutes, data_freshness, timestamp_utc, valid_timestamp, valid_record, duplicate_timestamp, freshness_status, validation_status
+Missing columns: 
+Error: 
+
+Dataset: Data Validation Summary
+File: day30_validation_summary_2.csv
+Status: AVAILABLE
+Rows: 1.0
+Columns: generated_at_utc, total_records, valid_records, invalid_records, validity_rate_percent, duplicate_timestamp_rows, future_timestamp_rows, recent_records, older_records
+Missing columns: 
+Error: 
+
+Dataset: DBM Simulation
+File: day32_dbm_simulation_2.csv
+Status: AVAILABLE
+Rows: 4321.0
+Columns: time_hours, velocity_km_s, distance_solar_radii
+Missing columns: 
+Error: 
+
+Dataset: CME Scenarios
+File: day33_cme_scenarios_2.csv
+Status: AVAILABLE
+Rows: 12963.0
+Columns: time_hours, velocity_km_s, scenario
+Missing columns: 
+Error: 
+
+Dataset: Physics Validation
+File: day34_physics_validation_2.csv
+Status: AVAILABLE
+Rows: 4.0
+Columns: parameter, value, unit, valid, explanation, status
+Missing columns: 
+Error: 
+
+Dataset: DBM Testing Summary
+File: day35_dbm_testing_summary_2.csv
+Status: AVAILABLE
+Rows: 4.0
+Columns: model, time_step_seconds, final_velocity_km_s, final_distance_km, final_distance_solar_radii, distance_difference_from_30s_km, distance_difference_percent
+Missing columns: 
+Error: 
+
+Dataset: Integrated DBM Results
+File: day36_integrated_dbm_results_2.csv
+Status: AVAILABLE
+Rows: 4321.0
+Columns: time_hours, velocity_km_s, distance_km, distance_solar_radii, relative_speed_km_s, model_initial_distance_km, model_initial_speed_km_s, model_drag_parameter_per_km, model_solar_wind_speed_km_s, integration_status
+Missing columns: 
+Error: 
+
+Dataset: NOAA Context Summary
+File: day36_noaa_context_summary_2.csv
+Status: AVAILABLE
+Rows: 8.0
+Columns: metric, value
+Missing columns: 
+Error: 
+
+Dataset: Spacecraft Profile
+File: day37_spacecraft_profile_2.json
+Status: AVAILABLE
+Rows: nan
+Columns: 
+Missing columns: 
+Error: 
+
+Dataset: Resource Simulation
+File: day38_resource_simulation_2.csv
+Status: AVAILABLE
+Rows: 219.0
+Columns: scenario, time_hours, battery_energy_wh, battery_remaining_percent, memory_usage_mb, memory_usage_percent, radiation_exposure_index, energy_status, memory_status, radiation_status, solar_generation_w, total_consumption_w
+Missing columns: 
+Error: 
+
+Dataset: Resource Summary
+File: day38_resource_summary_2.csv
+Status: AVAILABLE
+Rows: 3.0
+Columns: scenario, simulation_duration_hours, initial_energy_wh, final_energy_wh, minimum_energy_wh, battery_depletion_hour, final_energy_status, initial_memory_mb, final_memory_mb, maximum_memory_usage_percent, final_memory_status, initial_radiation_index, final_radiation_index, final_radiation_status
+Missing columns: 
+Error: 
+
+Dataset: Hybrid Risk Results
+File: day39_hybrid_risk_results_2.csv
+Status: AVAILABLE
+Rows: 3.0
+Columns: scenario, cme_context_score, energy_stress_score, memory_stress_score, radiation_stress_score, hybrid_risk_score, risk_category, data_completeness, confidence_status, decision_status, final_energy_status, final_memory_status, final_radiation_status
+Missing columns: 
+Error: 
+
+Dataset: Risk Comparison
+File: day39_risk_comparison_2.csv
+Status: AVAILABLE
+Rows: 3.0
+Columns: scenario, hybrid_risk_score, risk_category, confidence_status, decision_status
+Missing columns: 
+Error: 
+
+ARCHITECTURE NOTES
+-------------------------------------------------------
+1. The dashboard will use a modular architecture.
+2. Each section will read from its corresponding data source.
+3. Missing data must be reported, not fabricated.
+4. Simulated spacecraft data must be labeled as hypothetical.
+5. The dashboard will be read-only.
+6. This report checks file availability and basic schemas.
+7. File availability does not establish scientific validity.
+
+END OF REPORT

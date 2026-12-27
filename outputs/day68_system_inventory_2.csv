@@ -1,0 +1,13 @@
+module,file_path,exists,readable,record_count,column_count,file_size_kb,file_type,status,error
+NOAA Pipeline,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day29_noaa_unified_data_2.csv,True,True,1435,11,136.107,.csv,READABLE_NONEMPTY,
+Data Validation,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day30_validation_results_2.csv,True,True,1435,17,211.698,.csv,READABLE_NONEMPTY,
+DBM Parameters,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day31_dbm_parameters_2.json,True,True,0,0,0.715,.json,READABLE_JSON,
+Physics Integration,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv,True,True,4321,10,563.943,.csv,READABLE_NONEMPTY,
+Digital Twin,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv,True,True,219,12,20.849,.csv,READABLE_NONEMPTY,
+Hybrid Risk,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv,True,True,3,13,0.638,.csv,READABLE_NONEMPTY,
+Decision Gate,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv,True,True,3,9,0.729,.csv,READABLE_NONEMPTY,
+Gate Evaluation,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day61_gate_evaluation_2.csv,True,True,3,11,0.483,.csv,READABLE_NONEMPTY,
+ML Integration,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_integration_status_2.csv,True,True,5,3,0.213,.csv,READABLE_NONEMPTY,
+Physics ML Comparison,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day63_model_component_comparison_2.csv,True,True,5,7,0.597,.csv,READABLE_NONEMPTY,
+Hybrid Decision Engine,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv,True,True,1,47,1.783,.csv,READABLE_NONEMPTY,
+Scientific Validation,/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day67_scientific_validation_results_2.csv,True,True,32,5,2.522,.csv,READABLE_NONEMPTY,

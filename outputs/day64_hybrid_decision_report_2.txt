@@ -1,0 +1,59 @@
+SOLARGUARD DAY 64 - HYBRID DECISION ENGINE
+============================================================
+
+Generated UTC: 2026-12-27T18:24:36.822701+00:00
+Engine status: PARTIAL_INPUTS_CNN_UNAVAILABLE
+Recommendation status: DEFERRED_HUMAN_REVIEW_REQUIRED
+
+COMPONENT AVAILABILITY
+-----------------------------------
+Physics available: True
+Resources available: True
+Hybrid risk available: True
+Confidence Gate available: True
+CNN available: False
+
+EXTRACTED VALUES
+-----------------------------------
+Physics velocity (km/s): 418.6747131824677
+Physics distance: 193.9418042768169
+Physics distance source: distance_solar_radii
+Resource energy: 0.0
+Resource memory: 1312.0
+Radiation index: 0.6760000000000005
+Radiation source column: radiation_exposure_index
+Risk score: 57.313720166638674
+Risk score source: hybrid_risk_score
+Risk category: MODERATE
+Gate confidence: LOW
+Gate action: NO_ACTION_AVAILABLE
+Gate status: HUMAN_REVIEW_REQUIRED
+CNN prediction: NOT_AVAILABLE
+
+ENGINE INTERPRETATION
+-----------------------------------
+The engine summarizes available module outputs. It does not independently validate model accuracy, synchronize timestamps, or authorize spacecraft actions. Human operator authority is retained.
+
+AUDIT RESULTS
+-----------------------------------
+PHYSICS_INPUT: PASS - Records: 4321; Velocity: 418.6747131824677
+RESOURCE_INPUT: PASS - Records: 219; Radiation: 0.6760000000000005; Source: radiation_exposure_index
+RISK_INPUT: PASS - Risk score: 57.313720166638674; Source: hybrid_risk_score
+CONFIDENCE_GATE_INPUT: PASS - Confidence: LOW; Action: NO_ACTION_AVAILABLE; Decision: HUMAN_REVIEW_REQUIRED
+CNN_INPUT: UNAVAILABLE - Prediction: NOT_AVAILABLE; Records: 0
+RADIATION_FIELD_MAPPING: PASS - Value: 0.6760000000000005; Source column: radiation_exposure_index
+TIMESTAMP_ALIGNMENT: NOT_VERIFIED - Latest records from separate files are not guaranteed to represent the same observation time.
+AUTONOMOUS_CONTROL: DISABLED - The prototype does not issue spacecraft commands.
+
+SCIENTIFIC LIMITATIONS
+-----------------------------------
+1. Latest records from separate files may not be time-aligned.
+2. Component availability does not establish model accuracy.
+3. CNN outputs are not treated as validated forecasts.
+4. Risk scores are not calibrated event probabilities.
+5. Gate confidence describes evidence sufficiency.
+6. Resource profiles are simulation inputs.
+7. The engine does not control real spacecraft.
+8. Human operator authority remains in place.
+
+END OF REPORT

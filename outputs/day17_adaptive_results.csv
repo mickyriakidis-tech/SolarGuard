@@ -1,0 +1,2 @@
+data_quality,mean_speed,standard_deviation,variability,fixed_confidence,adaptive_confidence,fixed_human_review,adaptive_human_review
+1.0,540.0,60.55300708194983,0.11213519829990709,HIGH,MEDIUM,False,True

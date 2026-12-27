@@ -1,0 +1,6 @@
+component,availability,records,primary_output,latest_value,unit,scientific_interpretation
+PHYSICS_DBM,AVAILABLE,4321,CME velocity,418.6747131824677,km/s,Simulated CME propagation output.
+CNN,CNN_NOT_AVAILABLE,0,Predicted class,,categorical,Machine learning predictions; independent validity must be evaluated.
+HYBRID_RISK,AVAILABLE,1,Risk score,57.313720166638674,source-defined scale,Risk assessment output; not a calibrated probability.
+CONFIDENCE_GATE,AVAILABLE,1,Confidence status,,categorical,INVALID
+DATA_VALIDATION,AVAILABLE,1435,Valid records,1435.0,records,Data quality summary; not model performance.

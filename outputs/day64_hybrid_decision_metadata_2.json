@@ -1,0 +1,51 @@
+{
+    "project": "SolarGuard",
+    "day": 64,
+    "module": "Hybrid Decision Engine",
+    "generated_utc": "2026-12-27T18:24:36.822701+00:00",
+    "engine_status": "PARTIAL_INPUTS_CNN_UNAVAILABLE",
+    "recommendation_status": "DEFERRED_HUMAN_REVIEW_REQUIRED",
+    "input_files": {
+        "physics": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day36_integrated_dbm_results_2.csv",
+        "resources": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day38_resource_simulation_2.csv",
+        "risk": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day39_hybrid_risk_results_2.csv",
+        "gate": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day49_decision_gate_results_2.csv",
+        "cnn": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_cnn_predictions_normalized_2.csv",
+        "cnn_status": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day62_ml_integration_status_2.csv"
+    },
+    "output_files": {
+        "results": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_results_2.csv",
+        "components": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_engine_component_status_2.csv",
+        "audit": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_decision_audit_2.csv",
+        "summary": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_summary_2.csv",
+        "plot": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_2.png",
+        "metadata": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_metadata_2.json",
+        "report": "/Users/dimitriskoutsos/PycharmProjects/SolarGuard2/outputs/day64_hybrid_decision_report_2.txt"
+    },
+    "component_availability": {
+        "physics": true,
+        "resources": true,
+        "hybrid_risk": true,
+        "confidence_gate": true,
+        "cnn": false
+    },
+    "radiation_mapping": {
+        "value": 0.6760000000000005,
+        "source_column": "radiation_exposure_index"
+    },
+    "risk_mapping": {
+        "value": 57.313720166638674,
+        "source_column": "hybrid_risk_score"
+    },
+    "timestamp_alignment_verified": false,
+    "autonomous_control_enabled": false,
+    "human_operator_authority": true,
+    "component_status_records": 5,
+    "audit_records": 8,
+    "limitations": [
+        "Component availability does not prove scientific accuracy.",
+        "Latest records may not be time-aligned.",
+        "CNN outputs require independent evaluation.",
+        "No autonomous spacecraft control is implemented."
+    ]
+}

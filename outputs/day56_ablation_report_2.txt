@@ -1,0 +1,29 @@
+SOLARGUARD ABLATION STUDY
+================================================
+Created UTC: 2026-12-26T22:23:36.578012+00:00
+
+COMPONENT INVENTORY
+       component  available     source_column  descriptive_mean  source_records
+      RISK_SCORE       True hybrid_risk_score         37.116715               3
+  BATTERY_ENERGY      False         NOT_FOUND               NaN             219
+       RADIATION      False         NOT_FOUND               NaN             219
+PHYSICS_VELOCITY       True     velocity_km_s        466.853482            4321
+
+CONFIGURATION RESULTS
+           configuration  available_component_count          included_components excluded_components  availability_fraction
+   FULL_AVAILABLE_SYSTEM                          2 RISK_SCORE, PHYSICS_VELOCITY                NONE                    1.0
+  WITHOUT_BATTERY_ENERGY                          2 RISK_SCORE, PHYSICS_VELOCITY      BATTERY_ENERGY                    1.0
+       WITHOUT_RADIATION                          2 RISK_SCORE, PHYSICS_VELOCITY           RADIATION                    1.0
+WITHOUT_PHYSICS_VELOCITY                          1                   RISK_SCORE    PHYSICS_VELOCITY                    0.5
+
+SCIENTIFIC INTERPRETATION
+This version evaluates component availability.
+It does not measure predictive performance after component removal.
+
+LIMITATIONS
+The input datasets may not be timestamp-aligned.
+The component values have different physical meanings and units.
+Availability fraction is not a model accuracy metric.
+A predictive ablation requires identical independent test cases.
+All configurations must be evaluated using the same target labels.
+The resulting metrics should be compared using predefined criteria.

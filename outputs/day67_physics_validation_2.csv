@@ -1,0 +1,2 @@
+record_count,time_column,velocity_column,distance_solar_radii_column,distance_km_column,velocity_min_km_s,velocity_max_km_s
+4321,time_hours,velocity_km_s,distance_solar_radii,distance_km,418.6747131824677,1000.0

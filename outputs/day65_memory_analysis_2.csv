@@ -1,0 +1,152 @@
+dataset,column,data_type,memory_usage_mb,missing_values,unique_values
+NOAA,time_tag,str,0.045161,0,1435
+NOAA,speed,float64,0.010948,0,769
+NOAA,wind_source,str,0.019159,0,1
+NOAA,bz_gsm,float64,0.010948,0,696
+NOAA,mag_source,str,0.019159,0,1
+NOAA,valid_speed,bool,0.001369,0,1
+NOAA,valid_bz,bool,0.001369,0,1
+NOAA,complete_record,bool,0.001369,0,1
+NOAA,record_status,str,0.017791,0,1
+NOAA,age_minutes,float64,0.010948,0,1435
+NOAA,data_freshness,str,0.017844,0,2
+Validation,time_tag,str,0.045161,0,1435
+Validation,speed,float64,0.010948,0,769
+Validation,wind_source,str,0.019159,0,1
+Validation,bz_gsm,float64,0.010948,0,696
+Validation,mag_source,str,0.019159,0,1
+Validation,valid_speed,bool,0.001369,0,1
+Validation,valid_bz,bool,0.001369,0,1
+Validation,complete_record,bool,0.001369,0,1
+Validation,record_status,str,0.017791,0,1
+Validation,age_minutes,float64,0.010948,0,1435
+Validation,data_freshness,str,0.017844,0,2
+Validation,timestamp_utc,str,0.045161,0,1435
+Validation,valid_timestamp,bool,0.001369,0,1
+Validation,valid_record,bool,0.001369,0,1
+Validation,duplicate_timestamp,bool,0.001369,0,1
+Validation,freshness_status,str,0.017844,0,2
+Validation,validation_status,str,0.017791,0,1
+Physics,time_hours,float64,0.032967,0,4321
+Physics,velocity_km_s,float64,0.032967,0,4321
+Physics,distance_km,float64,0.032967,0,4321
+Physics,distance_solar_radii,float64,0.032967,0,4321
+Physics,relative_speed_km_s,float64,0.032967,0,4321
+Physics,model_initial_distance_km,float64,0.032967,0,1
+Physics,model_initial_speed_km_s,float64,0.032967,0,1
+Physics,model_drag_parameter_per_km,float64,0.032967,0,1
+Physics,model_solar_wind_speed_km_s,float64,0.032967,0,1
+Physics,integration_status,str,0.094779,0,1
+Resources,scenario,str,0.003133,0,3
+Resources,time_hours,int64,0.001671,0,73
+Resources,battery_energy_wh,float64,0.001671,0,49
+Resources,battery_remaining_percent,float64,0.001671,0,49
+Resources,memory_usage_mb,float64,0.001671,0,151
+Resources,memory_usage_percent,float64,0.001671,0,151
+Resources,radiation_exposure_index,float64,0.001671,0,163
+Resources,energy_status,str,0.003022,0,4
+Resources,memory_status,str,0.002924,0,1
+Resources,radiation_status,str,0.002934,0,2
+Resources,solar_generation_w,float64,0.001671,0,3
+Resources,total_consumption_w,float64,0.001671,0,3
+Hybrid Risk,scenario,str,4.3e-05,0,3
+Hybrid Risk,mean_cme_velocity_km_s,float64,2.3e-05,0,1
+Hybrid Risk,maximum_cme_velocity_km_s,float64,2.3e-05,0,1
+Hybrid Risk,cme_context_score,float64,2.3e-05,0,1
+Hybrid Risk,energy_stress_score,float64,2.3e-05,0,2
+Hybrid Risk,memory_stress_score,float64,2.3e-05,0,3
+Hybrid Risk,radiation_stress_score,float64,2.3e-05,0,3
+Hybrid Risk,hybrid_risk_score,float64,2.3e-05,0,3
+Hybrid Risk,risk_category,str,3.6e-05,0,2
+Hybrid Risk,data_completeness,float64,2.3e-05,0,1
+Hybrid Risk,data_freshness,float64,2.3e-05,0,1
+Hybrid Risk,total_records,int64,2.3e-05,0,1
+Hybrid Risk,valid_records,int64,2.3e-05,0,1
+Hybrid Risk,recent_records,int64,2.3e-05,0,1
+Hybrid Risk,older_records,int64,2.3e-05,0,1
+Hybrid Risk,data_quality_status,str,0.000103,0,1
+Hybrid Risk,confidence_status,str,3.1e-05,0,1
+Hybrid Risk,decision_status,str,8.3e-05,0,1
+Hybrid Risk,quality_review_reason,str,0.000215,0,1
+Hybrid Risk,final_energy_status,str,4.2e-05,0,2
+Hybrid Risk,final_memory_status,str,4e-05,0,1
+Hybrid Risk,final_radiation_status,str,4.1e-05,0,2
+Decision Gate,source_row,int64,2.3e-05,0,3
+Decision Gate,timestamp,str,5.7e-05,0,3
+Decision Gate,confidence_status,str,3.1e-05,0,1
+Decision Gate,recommended_action,str,7.7e-05,0,1
+Decision Gate,decision_status,str,8.3e-05,0,1
+Decision Gate,risk_score,float64,2.3e-05,0,3
+Decision Gate,risk_category,str,3.6e-05,0,2
+Decision Gate,data_completeness,float64,2.3e-05,0,1
+Decision Gate,data_freshness,float64,2.3e-05,0,1
+Decision Gate,data_quality_status,str,0.000103,0,1
+Decision Gate,total_records,float64,2.3e-05,0,1
+Decision Gate,valid_records,float64,2.3e-05,0,1
+Decision Gate,recent_records,float64,2.3e-05,0,1
+Decision Gate,older_records,float64,2.3e-05,0,1
+Decision Gate,source_reason,str,0.000215,0,1
+Decision Gate,quality_guard_reason,str,0.000215,0,1
+Decision Gate,gate_explanation,str,0.000338,0,1
+ML Snapshot,physics_available,bool,1e-06,0,1
+ML Snapshot,physics_velocity_km_s,float64,8e-06,0,1
+ML Snapshot,physics_distance_value,float64,8e-06,0,1
+ML Snapshot,physics_distance_unit,str,1e-05,0,1
+ML Snapshot,risk_available,bool,1e-06,0,1
+ML Snapshot,risk_score,float64,8e-06,0,1
+ML Snapshot,gate_available,bool,1e-06,0,1
+ML Snapshot,confidence_status,str,1.4e-05,0,1
+ML Snapshot,recommended_action,str,2.6e-05,0,1
+ML Snapshot,decision_status,str,2.8e-05,0,1
+ML Snapshot,cnn_status,str,2.4e-05,0,1
+ML Snapshot,cnn_prediction_available,bool,1e-06,0,1
+ML Snapshot,cnn_prediction_records,int64,8e-06,0,1
+ML Snapshot,cnn_metrics_available,bool,1e-06,0,1
+ML Snapshot,cnn_metric_records,int64,8e-06,0,1
+Hybrid Engine,generated_utc,str,3.8e-05,0,1
+Hybrid Engine,physics_available,bool,1e-06,0,1
+Hybrid Engine,physics_velocity_km_s,float64,8e-06,0,1
+Hybrid Engine,physics_velocity_source_column,str,2e-05,0,1
+Hybrid Engine,physics_distance_value,float64,8e-06,0,1
+Hybrid Engine,physics_distance_source_column,str,2.7e-05,0,1
+Hybrid Engine,physics_record_count,int64,8e-06,0,1
+Hybrid Engine,resources_available,bool,1e-06,0,1
+Hybrid Engine,resource_energy_value,float64,8e-06,0,1
+Hybrid Engine,resource_energy_source_column,str,2.4e-05,0,1
+Hybrid Engine,resource_memory_value,float64,8e-06,0,1
+Hybrid Engine,resource_memory_source_column,str,2.2e-05,0,1
+Hybrid Engine,resource_radiation_value,float64,8e-06,0,1
+Hybrid Engine,resource_radiation_source_column,str,3.1e-05,0,1
+Hybrid Engine,resource_record_count,int64,8e-06,0,1
+Hybrid Engine,risk_available,bool,1e-06,0,1
+Hybrid Engine,risk_score,float64,8e-06,0,1
+Hybrid Engine,risk_score_source_column,str,2.4e-05,0,1
+Hybrid Engine,risk_category,str,1.5e-05,0,1
+Hybrid Engine,risk_category_source_column,str,2e-05,0,1
+Hybrid Engine,risk_record_count,int64,8e-06,0,1
+Hybrid Engine,gate_available,bool,1e-06,0,1
+Hybrid Engine,gate_confidence,str,1e-05,0,1
+Hybrid Engine,gate_confidence_source_column,str,2.4e-05,0,1
+Hybrid Engine,gate_recommended_action,str,2.6e-05,0,1
+Hybrid Engine,gate_action_source_column,str,2.5e-05,0,1
+Hybrid Engine,gate_decision_status,str,2.8e-05,0,1
+Hybrid Engine,gate_status_source_column,str,2.2e-05,0,1
+Hybrid Engine,gate_explanation,str,0.000113,0,1
+Hybrid Engine,gate_explanation_source_column,str,2.3e-05,0,1
+Hybrid Engine,gate_record_count,int64,8e-06,0,1
+Hybrid Engine,cnn_available,bool,1e-06,0,1
+Hybrid Engine,cnn_prediction,str,2e-05,0,1
+Hybrid Engine,cnn_prediction_source_column,float64,8e-06,1,0
+Hybrid Engine,cnn_confidence,float64,8e-06,1,0
+Hybrid Engine,cnn_confidence_source_column,float64,8e-06,1,0
+Hybrid Engine,cnn_integration_status,str,2e-05,0,1
+Hybrid Engine,cnn_status_source_column,str,1.3e-05,0,1
+Hybrid Engine,cnn_record_count,int64,8e-06,0,1
+Hybrid Engine,engine_status,str,3.6e-05,0,1
+Hybrid Engine,recommendation_status,str,3.6e-05,0,1
+Hybrid Engine,decision_engine_type,str,4.1e-05,0,1
+Hybrid Engine,autonomous_control_enabled,bool,1e-06,0,1
+Hybrid Engine,human_operator_authority,bool,1e-06,0,1
+Hybrid Engine,independent_timestamp_alignment_verified,bool,1e-06,0,1
+Hybrid Engine,engine_action,str,2.6e-05,0,1
+Hybrid Engine,engine_explanation,str,0.000192,0,1

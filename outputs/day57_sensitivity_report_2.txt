@@ -1,0 +1,38 @@
+SOLARGUARD DBM SENSITIVITY ANALYSIS
+====================================================
+Created UTC: 2026-12-26T22:28:24.820354+00:00
+
+SCENARIO RESULTS
+ scenario_id        parameter  factor  initial_speed_km_s  solar_wind_speed_km_s  gamma_per_km  final_velocity_km_s  final_distance_km  distance_from_earth_km
+           1    initial_speed     0.8               800.0                  400.0  2.000000e-07           411.243170       2.045375e+08           -5.493964e+07
+           2 solar_wind_speed     0.8              1000.0                  320.0  2.000000e-07           331.374012       1.725476e+08           -2.294971e+07
+           3            gamma     0.8              1000.0                  400.0  1.600000e-07           414.119769       2.100947e+08           -6.049683e+07
+           4    initial_speed     0.9               900.0                  400.0  2.000000e-07           411.306397       2.056162e+08           -5.601831e+07
+           5 solar_wind_speed     0.9              1000.0                  360.0  2.000000e-07           371.362226       1.895332e+08           -3.993537e+07
+           6            gamma     0.9              1000.0                  400.0  1.800000e-07           412.583612       2.081307e+08           -5.853286e+07
+           7    initial_speed     1.0              1000.0                  400.0  2.000000e-07           411.348893       2.065000e+08           -5.690215e+07
+           8 solar_wind_speed     1.0              1000.0                  400.0  2.000000e-07           411.348893       2.065000e+08           -5.690215e+07
+           9            gamma     1.0              1000.0                  400.0  2.000000e-07           411.348893       2.065000e+08           -5.690215e+07
+          10    initial_speed     1.1              1100.0                  400.0  2.000000e-07           411.379406       2.072483e+08           -5.765047e+07
+          11 solar_wind_speed     1.1              1000.0                  440.0  2.000000e-07           451.333685       2.234454e+08           -7.384750e+07
+          12            gamma     1.1              1000.0                  400.0  2.200000e-07           410.334814       2.051218e+08           -5.552397e+07
+          13    initial_speed     1.2              1200.0                  400.0  2.000000e-07           411.402370       2.078969e+08           -5.829903e+07
+          14 solar_wind_speed     1.2              1000.0                  480.0  2.000000e-07           491.316180       2.403662e+08           -9.076829e+07
+          15            gamma     1.2              1000.0                  400.0  2.400000e-07           409.487086       2.039400e+08           -5.434209e+07
+
+PARAMETER SUMMARY
+       parameter  minimum_final_distance_km  maximum_final_distance_km  minimum_final_velocity_km_s  maximum_final_velocity_km_s
+           gamma               2.039400e+08               2.100947e+08                   409.487086                   414.119769
+   initial_speed               2.045375e+08               2.078969e+08                   411.243170                   411.402370
+solar_wind_speed               1.725476e+08               2.403662e+08                   331.374012                   491.316180
+
+METHODOLOGY
+One parameter is varied at a time.
+The remaining parameters are held at their baseline values.
+Each parameter is tested at 80%, 90%, 100%, 110%, and 120%.
+
+LIMITATIONS
+The baseline parameters are not calibrated probabilities.
+The parameter ranges are experimental perturbations.
+The simulation uses simplified one-dimensional DBM assumptions.
+The results are not operational CME arrival predictions.

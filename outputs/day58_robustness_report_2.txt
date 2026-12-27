@@ -1,0 +1,70 @@
+SOLARGUARD - DAY 58 ROBUSTNESS TESTING REPORT
+============================================================
+
+1. ORIGINAL DATASET
+------------------------------------------------------------
+total_rows: 1435
+missing_speed: 0
+missing_bz_gsm: 0
+duplicate_rows: 0
+invalid_numeric_rows: 0
+extreme_speed_rows: 0
+extreme_bz_rows: 0
+
+2. ROBUSTNESS TEST RESULTS
+------------------------------------------------------------
+BASELINE: PROCESSED
+Rows: 1435
+Missing fraction: 0.0000
+Invalid numeric fraction: 0.0000
+Duplicate rows: 0
+
+MISSING_VALUE: INVALID_NUMERIC_DATA
+Rows: 1435
+Missing fraction: 0.0007
+Invalid numeric fraction: 0.0007
+Duplicate rows: 0
+
+DUPLICATE_RECORDS: DUPLICATES_DETECTED
+Rows: 1436
+Missing fraction: 0.0000
+Invalid numeric fraction: 0.0000
+Duplicate rows: 1
+
+NON_NUMERIC_VALUE: INVALID_NUMERIC_DATA
+Rows: 1435
+Missing fraction: 0.0007
+Invalid numeric fraction: 0.0007
+Duplicate rows: 0
+
+EXTREME_VALUES: EXTREME_VALUES_DETECTED
+Rows: 1435
+Missing fraction: 0.0000
+Invalid numeric fraction: 0.0000
+Duplicate rows: 0
+
+SHUFFLED_RECORDS: PROCESSED
+Rows: 1435
+Missing fraction: 0.0000
+Invalid numeric fraction: 0.0000
+Duplicate rows: 0
+
+SMALL_DATASET: PROCESSED
+Rows: 3
+Missing fraction: 0.0000
+Invalid numeric fraction: 0.0000
+Duplicate rows: 0
+
+3. INTERPRETATION
+------------------------------------------------------------
+The tests evaluate how simple data-quality checks respond to modified copies of the input dataset.
+The original NOAA input file is not modified.
+The screening bounds are prototype checks and are not official NOAA validity standards.
+The tests do not establish operational reliability or forecast accuracy.
+
+4. LIMITATIONS
+------------------------------------------------------------
+Synthetic test cases do not cover every possible data failure.
+A shuffled dataset should not change order-independent statistics such as the mean.
+A small dataset may not represent the full range of space-weather conditions.
+Automated checks cannot replace scientific review of unusual measurements.

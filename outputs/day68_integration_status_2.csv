@@ -1,0 +1,13 @@
+module,status,readable,record_count,dependency_issues,integration_readiness
+NOAA Pipeline,AVAILABLE,True,1435,0,READY_FOR_TESTING
+Data Validation,AVAILABLE,True,1435,0,READY_FOR_TESTING
+DBM Parameters,AVAILABLE,True,0,0,READY_FOR_TESTING
+Physics Integration,AVAILABLE,True,4321,0,READY_FOR_TESTING
+Digital Twin,AVAILABLE,True,219,0,READY_FOR_TESTING
+Hybrid Risk,AVAILABLE,True,3,0,READY_FOR_TESTING
+Decision Gate,AVAILABLE,True,3,0,READY_FOR_TESTING
+Gate Evaluation,AVAILABLE,True,3,0,READY_FOR_TESTING
+ML Integration,AVAILABLE,True,5,0,READY_FOR_TESTING
+Physics ML Comparison,AVAILABLE,True,5,0,READY_FOR_TESTING
+Hybrid Decision Engine,AVAILABLE,True,1,0,READY_FOR_TESTING
+Scientific Validation,AVAILABLE,True,32,0,READY_FOR_TESTING

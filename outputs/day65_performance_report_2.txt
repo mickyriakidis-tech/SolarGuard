@@ -1,0 +1,57 @@
+SOLARGUARD DAY 65 - DASHBOARD PERFORMANCE OPTIMIZATION
+=================================================================
+
+Generated UTC: 2026-12-27T18:27:34.299125+00:00
+
+PERFORMANCE SUMMARY
+-----------------------------------
+datasets_tested: 8
+datasets_loaded: 8
+datasets_failed: 0
+average_load_time_seconds: 0.000761
+total_dataframe_memory_mb: 0.8183
+largest_dataset: Physics
+largest_dataset_memory_mb: 0.391604
+total_memory_columns_analyzed: 151
+
+DATASET PERFORMANCE
+-----------------------------------
+NOAA: status=LOADED, load_time=0.002526, memory_mb=0.156191, rows=1435, columns=11
+Validation: status=LOADED, load_time=0.000737, memory_mb=0.241093, rows=1435, columns=17
+Physics: status=LOADED, load_time=0.000979, memory_mb=0.391604, rows=4321, columns=10
+Resources: status=LOADED, load_time=0.000313, memory_mb=0.025505, rows=219, columns=12
+Hybrid Risk: status=LOADED, load_time=0.000372, memory_mb=0.001058, rows=3, columns=22
+Decision Gate: status=LOADED, load_time=0.000304, memory_mb=0.001464, rows=3, columns=17
+ML Snapshot: status=LOADED, load_time=0.000358, memory_mb=0.00027, rows=1, columns=15
+Hybrid Engine: status=LOADED, load_time=0.000498, memory_mb=0.001115, rows=1, columns=47
+
+OPTIMIZATION RECOMMENDATIONS
+-----------------------------------
+LOW - ALL: No threshold-based optimization issue was detected.
+Reason: All measured datasets loaded within the selected prototype thresholds.
+
+MEMORY ANALYSIS
+-----------------------------------
+Analyzed columns: 151
+Physics / integration_status: 0.094779 MB (str)
+NOAA / time_tag: 0.045161 MB (str)
+Validation / time_tag: 0.045161 MB (str)
+Validation / timestamp_utc: 0.045161 MB (str)
+Physics / model_solar_wind_speed_km_s: 0.032967 MB (float64)
+Physics / model_drag_parameter_per_km: 0.032967 MB (float64)
+Physics / model_initial_speed_km_s: 0.032967 MB (float64)
+Physics / model_initial_distance_km: 0.032967 MB (float64)
+Physics / relative_speed_km_s: 0.032967 MB (float64)
+Physics / distance_solar_radii: 0.032967 MB (float64)
+
+METHODOLOGY AND LIMITATIONS
+-----------------------------------
+1. CSV loading time is measured locally using perf_counter.
+2. Memory usage refers to the loaded Pandas DataFrame.
+3. Results depend on the computer and current system load.
+4. This script benchmarks data loading, not browser rendering.
+5. It does not measure Streamlit interaction latency.
+6. It does not modify or overwrite source datasets.
+7. Recommendations use simple prototype thresholds.
+
+END OF REPORT

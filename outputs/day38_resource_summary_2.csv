@@ -1,0 +1,4 @@
+scenario,simulation_duration_hours,initial_energy_wh,final_energy_wh,minimum_energy_wh,battery_depletion_hour,final_energy_status,initial_memory_mb,final_memory_mb,maximum_memory_usage_percent,final_memory_status,initial_radiation_index,final_radiation_index,final_radiation_status
+NOMINAL,72,960.0,1200.0,960.0,,NORMAL,1024.0,1168.0,28.515625,NORMAL,0.1,0.17200000000000007,NORMAL
+ELEVATED,72,960.0,1200.0,960.0,,NORMAL,1024.0,1240.0,30.2734375,NORMAL,0.1,0.38800000000000023,NORMAL
+SEVERE,72,960.0,0.0,0.0,18.0,DEPLETED,1024.0,1312.0,32.03125,NORMAL,0.1,0.6760000000000005,WARNING

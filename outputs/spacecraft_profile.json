@@ -1,0 +1,8 @@
+{
+    "name": "SolarGuard-Sat-01",
+    "energy_level": 45,
+    "battery_capacity": 100,
+    "memory_usage": 75,
+    "radiation_sensitivity": 0.7,
+    "operational_mode": "NORMAL"
+}

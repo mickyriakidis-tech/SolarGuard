@@ -1,0 +1,70 @@
+SOLARGUARD DAY 67 - SCIENTIFIC VALIDATION
+============================================================
+
+Generated UTC: 2026-12-27T16:56:21.085429+00:00
+
+VALIDATION SUMMARY
+-----------------------------------
+total_checks: 32.0
+passed: 30.0
+review_required: 2.0
+pass_rate_percent: 93.75
+
+PHYSICS DATA SUMMARY
+-----------------------------------
+record_count: 4321
+time_column: time_hours
+velocity_column: velocity_km_s
+distance_solar_radii_column: distance_solar_radii
+distance_km_column: distance_km
+velocity_min_km_s: 418.6747131824677
+velocity_max_km_s: 1000.0
+
+VALIDATION CHECKS
+-----------------------------------
+PASS | NOAA | INPUT_AVAILABLE | 1435 records loaded.
+PASS | NOAA | SOLAR_WIND_COLUMN | Detected column: speed
+PASS | NOAA | IMF_BZ_COLUMN | Detected column: bz_gsm
+PASS | NOAA | SOLAR_WIND_NUMERIC_RANGE | Valid values: 1435/1435. Range 0-3000 km/s is a prototype screening range.
+PASS | NOAA | IMF_BZ_NUMERIC_RANGE | Valid values: 1435/1435. Range -100 to 100 nT is a prototype screening range.
+PASS | PHYSICS | TIME_COLUMN | Detected column: time_hours
+PASS | PHYSICS | VELOCITY_COLUMN | Detected column: velocity_km_s
+PASS | PHYSICS | DISTANCE_COLUMN | Solar radii: distance_solar_radii; km: distance_km
+PASS | PHYSICS | VELOCITY_FINITE | Finite velocity values: 4321
+PASS | PHYSICS | VELOCITY_NONNEGATIVE | Velocity values should not be negative in this model.
+PASS | PHYSICS | VELOCITY_NUMERICAL_STABILITY | Checks whether consecutive velocity differences are finite.
+PASS | PHYSICS | TIME_FINITE | Valid time values: 4321
+PASS | PHYSICS | TIME_ORDER | Time values should be ordered increasingly.
+PASS | PHYSICS | DISTANCE_NONNEGATIVE | Distance in solar radii should be nonnegative.
+PASS | PHYSICS | DBM_PARAMETER_COMPLETENESS | Missing parameters: []
+PASS | PHYSICS | DRAG_PARAMETER_POSITIVE | Drag parameter: 2e-07
+PASS | RESOURCES | RESOURCE_DATA_AVAILABLE | 219 records loaded.
+PASS | RESOURCES | ENERGY_FINITE | Detected column: battery_energy_wh; valid records: 219
+PASS | RESOURCES | ENERGY_NONNEGATIVE | Resource values should not be negative.
+PASS | RESOURCES | MEMORY_FINITE | Detected column: memory_usage_mb; valid records: 219
+PASS | RESOURCES | MEMORY_NONNEGATIVE | Resource values should not be negative.
+REVIEW_REQUIRED | RESOURCES | RADIATION_COLUMN | No recognized radiation column found.
+PASS | RISK | RISK_SCORE_COLUMN | Detected column: hybrid_risk_score
+PASS | RISK | RISK_SCORE_FINITE | Valid numeric risk values: 3
+PASS | RISK | RISK_SCORE_NONNEGATIVE | Checks nonnegative scores without assuming calibration.
+PASS | GATE | GATE_REQUIRED_COLUMNS | Missing columns: []
+PASS | GATE | CONFIDENCE_LABELS | Unexpected labels: []
+REVIEW_REQUIRED | GATE | ACTION_LABELS | Unexpected action labels: ['NO_ACTION_AVAILABLE']
+PASS | GATE | BLOCKED_NOT_USED_AS_ACTION | BLOCKED must be represented as a decision status, not an action.
+PASS | AI_INTEGRATION | CNN_STATUS_AVAILABLE | 5 status records loaded.
+PASS | AI_INTEGRATION | DECISION_ENGINE_AVAILABLE | 1 engine records loaded.
+PASS | AI_INTEGRATION | AUTONOMOUS_CONTROL_DISABLED | Prototype must not autonomously control spacecraft.
+
+SCIENTIFIC LIMITATIONS
+-----------------------------------
+1. Numerical consistency does not prove physical accuracy.
+2. DBM parameters have not been independently calibrated here.
+3. NOAA screening ranges are prototype checks, not official limits.
+4. Synthetic spacecraft scenarios are not real spacecraft telemetry.
+5. Risk scores are not calibrated event probabilities.
+6. CNN availability does not prove independent predictive skill.
+7. Confidence labels describe evidence sufficiency.
+8. Timestamp alignment must be tested separately.
+9. Human operator authority remains mandatory.
+
+END OF REPORT
