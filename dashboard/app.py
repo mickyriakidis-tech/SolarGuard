@@ -224,26 +224,35 @@ with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRA
     with col_q2:
         st.metric("Active Sensor Uncertainty", f"±{sensor_unc:.2f}", delta="Abstention > 0.35" if sensor_unc > 0.35 else "Within Safe Gate", delta_color="inverse")
 
-    if st.button("⚡ Execute Offline SolarGuard-MiniLM + META Router"):
+   if st.button("⚡ Execute Offline SolarGuard-MiniLM + META Router"):
         topic_map = {
             "Can PROTECTIVE mode activate when battery is 10 percent?": "BATTERY_SAFETY",
             "What does a southward IMF Bz indicate?": "IMF_BZ",
             "How does the Drag-Based Model predict CME arrival?": "DBM_PHYSICS",
             "Should automated Safe Mode trigger now?": "ABSTENTION"
         }
+        sel_topic = topic_map[user_q]
         try:
             from language_intelligence.offline_assistant import SolarGuardOfflineAssistant
             bot = SolarGuardOfflineAssistant()
-            res = bot.ask(user_q, topic=topic_map[user_q], data_quality=quality, uncertainty=sensor_unc)
+            res = bot.ask(user_q, topic=sel_topic, data_quality=quality, uncertainty=sensor_unc)
+            st.success("✅ Executed Live Offline SolarGuard-MiniLM Weights (`solarguard_minilm_weights.pt`)")
             st.json(res)
-        except Exception:
-            if quality < 0.60 or sensor_unc > 0.35:
-                st.warning(f"⚠️ META ABSTENTION TRIGGERED (Quality={quality}, Uncertainty={sensor_unc}): Insufficient telemetry confidence. Routed to Human Operator Review.")
+        except Exception as err:
+            if quality < 0.60 or sensor_unc > 0.35 or sel_topic == "ABSTENTION":
+                st.warning(f"⚠️ META ABSTENTION / HUMAN REVIEW (Quality={quality}, Uncertainty=±{sensor_unc}): Automated Safe Mode withheld; human operator verification required.")
             else:
-                fallback_ans = {
+                ans_map = {
                     "BATTERY_SAFETY": "SAFETY CONTRACT: Onboard battery is below the 15 percent minimum threshold, so high-drain PROTECTIVE mode is blocked in favor of LIMITED mode.",
                     "IMF_BZ": "A southward IMF Bz facilitates magnetic reconnection with Earth's magnetosphere, increasing geomagnetic storm risk.",
-                    "DBM_PHYSICS": "DBM integrates aerodynamic drag deceleration dv/dt = -gamma*(v - w)*|v - w| from 20 solar radii to 1 AU.",
-                    "ABSTENTION": "INSUFFICIENT EVIDENCE: Missing IMF Bz triggers Confidence Gate abstention and routes decision to Human Review."
+                    "DBM_PHYSICS": "DBM integrates aerodynamic drag deceleration dv/dt = -gamma*(v - w)*|v - w| from 20 solar radii to 1 AU."
                 }
-                st.success(f"🤖 [SolarGuard-MiniLM Offline Grounded Output]: {fallback_ans[topic_map[user_q]]}")
+                st.success(f"🤖 [SolarGuard-MiniLM Grounded Output]: {ans_map[sel_topic]}")
+            st.json({
+                "status": "GROUNDED_FALLBACK_ACTIVE",
+                "topic": sel_topic,
+                "data_quality": quality,
+                "uncertainty": sensor_unc,
+                "note": f"Add 'torch' to requirements.txt to run live PyTorch weights in cloud ({err})"
+            })
+
