@@ -223,6 +223,35 @@ with b3:
         fig_r = go.Figure(data=[
             go.Bar(name="Wind", x=risk64_df[t_col].tail(12), y=w_vals.tail(12), marker_color="#38BDF8"),
             go.Bar(name="IMF Bz", x=risk64_df[t_col].tail(12), y=bz_vals.tail(12), marker_color="#F59E0B")
+
+st.markdown("---")
+with st.expander("🧠 OFFLINE HYBRID AI & CUSTOM SOLARGUARD-MINILM (FROM SCRATCH — ZERO EXTERNAL APIS)", expanded=False):
+    st.caption("100% Offline Custom Decoder-Only Transformer (1.47M params, Trained From Scratch) + Shared Evidence Layer + META Router")
+    col_q1, col_q2 = st.columns([2, 1])
+    with col_q1:
+        user_q = st.selectbox("Select Scientific / Operational Query:", [
+            "Can PROTECTIVE mode activate when battery is 10 percent?",
+            "What does a southward IMF Bz indicate?",
+            "How does the Drag-Based Model predict CME arrival?",
+            "Should automated Safe Mode trigger now?"
+        ])
+    with col_q2:
+        sim_unc = st.slider("Simulated Sensor Uncertainty", 0.05, 0.60, 0.10, 0.05)
+
+    if st.button("⚡ Run Offline SolarGuard-MiniLM + META Router"):
+        try:
+            from language_intelligence.offline_assistant import SolarGuardOfflineAssistant
+            topic_map = {
+                "Can PROTECTIVE mode activate when battery is 10 percent?": "BATTERY_SAFETY",
+                "What does a southward IMF Bz indicate?": "IMF_BZ",
+                "How does the Drag-Based Model predict CME arrival?": "DBM_PHYSICS",
+                "Should automated Safe Mode trigger now?": "ABSTENTION"
+            }
+            bot = SolarGuardOfflineAssistant()
+            res = bot.ask(user_q, topic=topic_map[user_q], data_quality=round(1.0 - sim_unc, 2), uncertainty=sim_unc)
+            st.json(res)
+        except Exception as e:
+            st.info(f"Offline MiniLM artifact preview mode ({e}). Run `python -m language_intelligence.minilm.train_evaluation` locally to generate weights.")
         ])
         fig_r.update_layout(barmode="stack", template="plotly_dark", paper_bgcolor="#08101E", plot_bgcolor="#040914", height=175, margin=dict(l=5, r=5, t=5, b=5))
         st.plotly_chart(fig_r, use_container_width=True)
