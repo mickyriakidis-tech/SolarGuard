@@ -1,0 +1,8 @@
+[
+  "Solar wind speed above 600 km/s combined with southward IMF Bz below -10 nT increases geomagnetic storm risk.",
+  "The Drag-Based Model computes CME propagation deceleration using initial velocity, ambient solar wind speed, and drag parameter gamma.",
+  "Newell coupling function quantifies solar wind energy transfer into Earth's magnetosphere using velocity, transverse magnetic field, and clock angle.",
+  "When telemetry uncertainty exceeds 0.35 or IMF Bz is missing, the Decision Confidence Gate abstains and requires human operator review.",
+  "If onboard spacecraft battery drops below 15 percent, high-drain PROTECTIVE mode is blocked by hard safety contracts.",
+  "SolarGuard 1D-CNN classifies 60-step chronological windows into QUIET, MODERATE, and ELEVATED regimes using train-only normalization."
+]

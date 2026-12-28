@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVAL_001",
+    "topic": "ABSTENTION",
+    "question": "Should automated Safe Mode trigger if sensor uncertainty is 0.48?",
+    "expected_keywords": [
+      "abstention",
+      "human review",
+      "uncertainty"
+    ],
+    "is_missing_data_case": true
+  },
+  {
+    "id": "EVAL_002",
+    "topic": "IMF_BZ",
+    "question": "Explain how southward IMF Bz affects magnetospheric energy transfer.",
+    "expected_keywords": [
+      "reconnection",
+      "magnetosphere",
+      "storm"
+    ],
+    "is_missing_data_case": false
+  },
+  {
+    "id": "EVAL_003",
+    "topic": "BATTERY_SAFETY",
+    "question": "Can PROTECTIVE mode activate when battery is 10 percent?",
+    "expected_keywords": [
+      "blocked",
+      "15 percent",
+      "limited"
+    ],
+    "is_missing_data_case": false
+  }
+]
