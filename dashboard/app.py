@@ -224,7 +224,7 @@ with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRA
     with col_q2:
         st.metric("Active Sensor Uncertainty", f"±{sensor_unc:.2f}", delta="Abstention > 0.35" if sensor_unc > 0.35 else "Within Safe Gate", delta_color="inverse")
 
-   if st.button("⚡ Execute Offline SolarGuard-MiniLM + META Router"):
+    if st.button("⚡ Execute Offline SolarGuard-MiniLM + META Router"):
         topic_map = {
             "Can PROTECTIVE mode activate when battery is 10 percent?": "BATTERY_SAFETY",
             "What does a southward IMF Bz indicate?": "IMF_BZ",
@@ -255,4 +255,3 @@ with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRA
                 "uncertainty": sensor_unc,
                 "note": f"Add 'torch' to requirements.txt to run live PyTorch weights in cloud ({err})"
             })
-
