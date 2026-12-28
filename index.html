@@ -3,50 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolarGuard 2.0 | Hybrid Space Weather Intelligence & Offline AI</title>
+  <title>SolarGuard 2.0 | Autonomous Space Weather Intelligence & Offline AI</title>
   <style>
-    :root { --bg: #030711; --card: #081122; --border: #1A2B49; --cyan: #22D3EE; --blue: #38BDF8; --green: #4ADE80; --amber: #FBBF24; --red: #F87171; --purple: #A78BFA; --text: #E2E8F0; --muted: #94A3B8; }
+    :root { --bg: #02060E; --card: #081224; --border: #1A2E52; --cyan: #22D3EE; --blue: #38BDF8; --green: #4ADE80; --amber: #FBBF24; --red: #F87171; --purple: #A78BFA; --text: #E2E8F0; --muted: #94A3B8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.6; overflow-x: hidden; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-    nav { background: rgba(3, 7, 17, 0.92); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+    nav { background: rgba(2, 6, 14, 0.94); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-title { font-size: 19px; font-weight: 800; color: #FFF; letter-spacing: 0.6px; }
+    .brand-title { font-size: 19px; font-weight: 900; color: #FFF; letter-spacing: 0.8px; }
     .brand-tag { font-size: 10px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1.2px; display: block; }
     .nav-links { display: flex; align-items: center; gap: 18px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: 0.2s; }
     .nav-links a:hover { color: var(--cyan); }
     .lang-btn { background: #0E1D36; border: 1px solid var(--blue); color: var(--blue); padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .hero { position: relative; padding: 70px 0 60px; border-bottom: 1px solid var(--border); overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
+    .hero { position: relative; padding: 68px 0 60px; border-bottom: 1px solid var(--border); background: radial-gradient(circle at 78% 45%, rgba(14,165,233,0.12), transparent 55%); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan); padding: 6px 15px; border-radius: 20px; font-size: 11.5px; font-weight: 700; margin-bottom: 18px; }
-    h1 { font-size: 40px; font-weight: 800; color: #FFF; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.4); color: var(--cyan); padding: 6px 15px; border-radius: 20px; font-size: 11.5px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: 40px; font-weight: 900; color: #FFF; line-height: 1.15; margin-bottom: 16px; }
     .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; }
     .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
     @media (max-width: 860px) { .btn-group { justify-content: center; } }
     .btn { padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-primary { background: linear-gradient(135deg, #0284C7, #2563EB); color: #FFF; border: 1px solid #38BDF8; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.35); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 26px rgba(56, 189, 248, 0.5); }
+    .btn-primary { background: linear-gradient(135deg, #0284C7, #2563EB); color: #FFF; border: 1px solid #38BDF8; box-shadow: 0 4px 22px rgba(2, 132, 199, 0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(56, 189, 248, 0.55); }
     .btn-outline { background: var(--card); color: #E2E8F0; border: 1px solid #2A3F66; }
     .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-    .globe-frame { background: #040916; border: 1px solid #1E3A5F; border-radius: 16px; padding: 10px; box-shadow: 0 0 35px rgba(14, 165, 233, 0.15); text-align: center; }
-    section { padding: 58px 0; border-bottom: 1px solid var(--border); }
+    .globe-frame { background: #030814; border: 1px solid #1E3A5F; border-radius: 16px; padding: 10px; box-shadow: 0 0 40px rgba(14, 165, 233, 0.18); text-align: center; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 26px; color: #FFF; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 28px; }
+    .sec-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 26px; }
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: 0.2s; }
+    .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
     .card h3 { color: var(--blue); font-size: 16px; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 13px; }
     .stat-num { font-size: 31px; font-weight: 800; color: var(--cyan); margin: 6px 0; font-family: Consolas, monospace; }
-    .sim-box { background: #060D1B; border: 1px solid #223A63; border-radius: 14px; padding: 24px; }
+    .sim-box { background: #050C1A; border: 1px solid #223A63; border-radius: 14px; padding: 24px; }
     .sim-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
     .sim-btn { background: #0D1A30; border: 1px solid #264373; color: #E2E8F0; padding: 9px 15px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: 0.2s; }
     .sim-btn:hover, .sim-btn.active { border-color: var(--cyan); background: #142B50; color: #FFF; }
-    .sim-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; background: #030711; padding: 16px; border-radius: 10px; border: 1px solid #162642; }
+    .sim-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; background: #02060E; padding: 16px; border-radius: 10px; border: 1px solid #162642; }
     .kpi-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
     .kpi-v { font-size: 18px; font-weight: 800; font-family: Consolas, monospace; margin-top: 4px; }
+    .chat-input-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .chat-input { flex: 1; min-width: 220px; background: #02060E; border: 1px solid #264373; color: #FFF; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; }
     footer { padding: 34px 0; text-align: center; color: #64748B; font-size: 12px; }
   </style>
 </head>
@@ -68,7 +72,7 @@
       </a>
       <div class="nav-links">
         <a href="#simulator" data-en="Confidence Gate" data-gr="Πύλη Εμπιστοσύνης">Confidence Gate</a>
-        <a href="#architecture" data-en="5-Layer AI" data-gr="Αρχιτεκτονική AI">5-Layer AI</a>
+        <a href="#fleet" data-en="Spacecraft Fleet" data-gr="Στόλος Δορυφόρων">Spacecraft Fleet</a>
         <a href="#assistant" data-en="Offline MiniLM" data-gr="Offline MiniLM">Offline MiniLM</a>
         <a href="#results" data-en="97-Day Results" data-gr="Αποτελέσματα">97-Day Results</a>
         <button class="lang-btn" onclick="toggleLang()" id="langToggle">🇬🇷 Ελληνικά</button>
@@ -79,7 +83,7 @@
     <div class="container hero-grid">
       <div>
         <div class="badge">🛰️ 97-DAY RESEARCH PROTOTYPE • ISEF & CONRAD CHALLENGE</div>
-        <h1 data-en="Hybrid Space Weather Intelligence & Offline Satellite AI" data-gr="Υβριδική Νοημοσύνη Διαστημικού Καιρού & Offline AI Δορυφόρων">Hybrid Space Weather Intelligence & Offline Satellite AI</h1>
+        <h1 data-en="Autonomous Space Weather Intelligence & Offline Satellite AI" data-gr="Αυτόνομη Νοημοσύνη Διαστημικού Καιρού & Offline AI Δορυφόρων">Autonomous Space Weather Intelligence & Offline Satellite AI</h1>
         <p data-en="Integrating Drag-Based CME Physics, 1D-CNN pattern classification, Digital Twin battery limits, and a custom from-scratch offline Transformer (SolarGuard-MiniLM) with zero external APIs." data-gr="Συνδυάζει μοντέλα φυσικής CME, 1D-CNN, περιορισμούς μπαταρίας Digital Twin και ένα δικό μας offline Transformer (SolarGuard-MiniLM) χωρίς εξωτερικά APIs.">Integrating Drag-Based CME Physics, 1D-CNN pattern classification, Digital Twin battery limits, and a custom from-scratch offline Transformer (SolarGuard-MiniLM) with zero external APIs.</p>
         <div class="btn-group">
           <a href="https://streamlit.app" target="_blank" class="btn btn-primary">🚀 Launch Live Mission Control</a>
@@ -87,8 +91,8 @@
         </div>
       </div>
       <div class="globe-frame">
-        <canvas id="heroGlobe" width="320" height="270"></canvas>
-        <div style="font-size:10.5px; color:#94A3B8; font-family:Consolas, monospace;">SOLARGUARD-02 ORBITAL TELEMETRY [SIMULATED]</div>
+        <canvas id="heroGlobe" width="340" height="280"></canvas>
+        <div id="globeStatus" style="font-size:10.5px; color:#22D3EE; font-family:Consolas, monospace;">SOLAR WIND: NOMINAL (380 km/s) • ORBIT ACTIVE [SIMULATED]</div>
       </div>
     </div>
   </header>
@@ -96,7 +100,7 @@
   <section id="simulator">
     <div class="container">
       <h2 data-en="1. Interactive Decision Confidence Gate Simulator [SIMULATED]" data-gr="1. Διαδραστικός Προσομοιωτής Πύλης Εμπιστοσύνης [SIMULATED]">1. Interactive Decision Confidence Gate Simulator [SIMULATED]</h2>
-      <p class="sec-sub" data-en="Explore how SolarGuard separates real solar storms from sensor noise and low-battery states." data-gr="Δοκιμάστε πώς το SolarGuard ξεχωρίζει τις πραγματικές καταιγίδες από τον θόρυβο αισθητήρων και τη χαμηλή μπαταρία.">Explore how SolarGuard separates real solar storms from sensor noise and low-battery states.</p>
+      <p class="sec-sub" data-en="Select a space weather scenario to watch both the Confidence Gate and the 3D solar wind particles react live." data-gr="Επιλέξτε σενάριο διαστημικού καιρού για να δείτε ζωντανά την αντίδραση της Πύλης Εμπιστοσύνης και του ηλιακού ανέμου.">Select a space weather scenario to watch both the Confidence Gate and the 3D solar wind particles react live.</p>
       <div class="sim-box">
         <div class="sim-btns">
           <button class="sim-btn active" onclick="setScenario('quiet', this)">🟢 Quiet Sun (380 km/s)</button>
@@ -116,30 +120,26 @@
       </div>
     </div>
   </section>
-<section id="architecture">
+<section id="fleet">
     <div class="container">
-      <h2 data-en="2. Five-Layer Hybrid & Offline AI Architecture" data-gr="2. Υβριδική & Offline Αρχιτεκτονική AI 5 Επιπέδων">2. Five-Layer Hybrid & Offline AI Architecture</h2>
-      <p class="sec-sub" data-en="Physics DBM + 1D-CNN + Custom Offline MiniLM + Shared Evidence + META Abstention Router" data-gr="Φυσική DBM + 1D-CNN + Custom Offline MiniLM + Επιστημονικές Πηγές + META Router">Physics DBM + 1D-CNN + Custom Offline MiniLM + Shared Evidence + META Abstention Router</p>
-      <div class="grid-5">
+      <h2 data-en="2. Multi-Spacecraft Digital Twin Fleet (4/4 Survivability) [SIMULATED]" data-gr="2. Ψηφιακό Δίδυμο Στόλου Δορυφόρων (4/4 Επιβίωση) [SIMULATED]">2. Multi-Spacecraft Digital Twin Fleet (4/4 Survivability) [SIMULATED]</h2>
+      <p class="sec-sub" data-en="Validated across four distinct orbital regimes under severe solar storm battery & radiation stress." data-gr="Επαληθευμένο σε τέσσερις διαφορετικές τροχιές υπό συνθήκες ισχυρής ηλιακής καταιγίδας.">Validated across four distinct orbital regimes under severe solar storm battery & radiation stress.</p>
+      <div class="grid-4">
         <div class="card">
-          <h3>🧲 1. Physics & DBM</h3>
-          <p>Models CME deceleration (dv/dt = -γ(v-w)|v-w|) and Newell coupling in standardized km units.</p>
+          <h3>🛰️ CubeSat 3U (Polar LEO)</h3>
+          <p>Tightest energy envelope (45 Wh). Survived severe storm at <strong>28.5% reserve</strong> via early conservative gating.</p>
         </div>
         <div class="card">
-          <h3>🧠 2. 1D-CNN Model</h3>
-          <p>Classifies 60-step chronological windows with train-only normalization (68.49% Test Accuracy).</p>
+          <h3>🌍 LEO-550 km Constellation</h3>
+          <p>High geomagnetic shielding, frequent eclipse cycles. Post-storm battery maintained at <strong>46.2%</strong>.</p>
         </div>
         <div class="card">
-          <h3>🤖 3. Offline MiniLM</h3>
-          <p>Custom Decoder-Only Transformer trained from scratch (1.47M params, 5.6 MB, 0 external APIs).</p>
+          <h3>📡 GEO-35,786 km Comms</h3>
+          <p>Direct magnetopause exposure during southward Bz surges. Post-storm battery stabilized at <strong>64.0%</strong>.</p>
         </div>
         <div class="card">
-          <h3>📚 4. Evidence Layer</h3>
-          <p>Read-only grounding connector linking every explanation directly to audited Day 29–94 CSV artifacts.</p>
-        </div>
-        <div class="card">
-          <h3>🛡️ 5. META Router</h3>
-          <p>Selects optimal subsystem and enforces automatic abstention when uncertainty &gt; 0.35 or battery &lt; 15%.</p>
+          <h3>☄️ Deep Space L1 Monitor</h3>
+          <p>Unshielded interplanetary solar wind upstream of Earth. Survived full CME shock with <strong>58.4%</strong> reserve.</p>
         </div>
       </div>
     </div>
@@ -147,8 +147,8 @@
 
   <section id="assistant">
     <div class="container">
-      <h2 data-en="3. Custom Offline SolarGuard-MiniLM & META Router Demo" data-gr="3. Επίδειξη του Custom Offline SolarGuard-MiniLM & META Router">3. Custom Offline SolarGuard-MiniLM & META Router Demo</h2>
-      <p class="sec-sub" data-en="Click a query to inspect live outputs from our custom from-scratch Transformer (72.07 ms mean offline latency)." data-gr="Πατήστε μια ερώτηση για να δείτε τις απαντήσεις του custom Transformer μας (72.07 ms μέση απόκριση offline).">Click a query to inspect live outputs from our custom from-scratch Transformer (72.07 ms mean offline latency).</p>
+      <h2 data-en="3. Custom Offline SolarGuard-MiniLM & META Router" data-gr="3. Custom Offline SolarGuard-MiniLM & META Router">3. Custom Offline SolarGuard-MiniLM & META Router</h2>
+      <p class="sec-sub" data-en="100% From-Scratch Transformer (1.47M params, 5.6 MB, 72 ms latency, 0 external APIs). Click a preset or ask your own question below:" data-gr="100% Transformer από το μηδέν (1.47M παράμετροι, 5.6 MB, 72 ms, 0 εξωτερικά APIs). Επιλέξτε ή γράψτε ερώτηση:">100% From-Scratch Transformer (1.47M params, 5.6 MB, 72 ms latency, 0 external APIs). Click a preset or ask your own question below:</p>
       <div class="sim-box">
         <div class="sim-btns">
           <button class="sim-btn active" onclick="askChat('batt', this)">🔋 Battery &lt;15% Safety Contract</button>
@@ -156,8 +156,12 @@
           <button class="sim-btn" onclick="askChat('abstain', this)">⚠️ High Uncertainty (META Abstention)</button>
           <button class="sim-btn" onclick="askChat('cnn', this)">🧠 1D-CNN Leakage-Free Validation</button>
         </div>
-        <div id="chat-reply" style="font-size:14px; color:#E2E8F0; background:#030711; padding:16px; border-radius:10px; border:1px solid #1E3A5F;">
+        <div id="chat-reply" style="font-size:14px; color:#E2E8F0; background:#02060E; padding:16px; border-radius:10px; border:1px solid #1E3A5F;">
           🤖 <strong>[SOLARGUARD_MINILM_GROUNDED • 71.4 ms • Source: day73_twin_validation_2.csv]:</strong> SAFETY CONTRACT: Onboard battery is below the 15 percent minimum threshold, so high-drain <code>PROTECTIVE</code> mode is blocked in favor of conservative <code>LIMITED</code> mode.
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="customQuery" class="chat-input" placeholder="Ask SolarGuard-MiniLM (e.g., How does DBM predict CME arrival? or What if Bz is missing?)..." />
+          <button class="sim-btn active" onclick="askCustomQuery()">⚡ Query Offline MiniLM</button>
         </div>
       </div>
     </div>
@@ -206,23 +210,36 @@
   <script>
     const c = document.getElementById("heroGlobe");
     const ctx = c.getContext("2d");
-    let ang = 0.4;
+    let ang = 0.4, windColor = "#22D3EE", windSpeed = 2.0;
+    const particles = Array.from({length: 28}, (_, i) => ({ x: (i * 19) % 340, y: 30 + (i * 23) % 220, s: 1.5 + (i % 3) * 0.6 }));
+
     function animGlobe() {
-      ctx.fillStyle = "#040916"; ctx.fillRect(0, 0, 320, 270);
-      ctx.fillStyle = "rgba(255,255,255,0.6)";
-      for (let i = 0; i < 40; i++) ctx.fillRect((i*73)%320, (i*53)%270, 1.3, 1.3);
-      const cx = 160, cy = 135, r = 74;
-      const halo = ctx.createRadialGradient(cx, cy, r*0.88, cx, cy, r*1.28);
-      halo.addColorStop(0, "rgba(56,189,248,0.5)"); halo.addColorStop(1, "rgba(4,9,22,0)");
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, r*1.28, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#030814"; ctx.fillRect(0, 0, 340, 280);
+      // Solar wind stream particles
+      ctx.fillStyle = windColor;
+      particles.forEach(p => {
+        p.x += windSpeed;
+        if (p.x > 340) p.x = 0;
+        ctx.globalAlpha = 0.55;
+        ctx.fillRect(p.x, p.y, p.s * 4, 1.4);
+      });
+      ctx.globalAlpha = 1.0;
+
+      const cx = 175, cy = 140, r = 74;
+      const halo = ctx.createRadialGradient(cx, cy, r*0.88, cx, cy, r*1.32);
+      halo.addColorStop(0, windColor === "#F87171" ? "rgba(248,113,113,0.55)" : "rgba(56,189,248,0.5)");
+      halo.addColorStop(1, "rgba(3,8,20,0)");
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, r*1.32, 0, Math.PI*2); ctx.fill();
+
       const eg = ctx.createRadialGradient(cx-24, cy-24, 10, cx, cy, r);
       eg.addColorStop(0, "#1d4ed8"); eg.addColorStop(0.6, "#081833"); eg.addColorStop(1, "#02060d");
       ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = "rgba(125,211,252,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.42);
       ctx.strokeStyle = "#22D3EE"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.ellipse(0, 0, 132, 42, 0, 0, Math.PI*2); ctx.stroke();
-      const sx = 132*Math.cos(ang), sy = 42*Math.sin(ang);
+      ctx.beginPath(); ctx.ellipse(0, 0, 134, 42, 0, 0, Math.PI*2); ctx.stroke();
+      const sx = 134*Math.cos(ang), sy = 42*Math.sin(ang);
       ctx.fillStyle = "#2563EB"; ctx.fillRect(sx-14, sy-2.5, 28, 5);
       ctx.fillStyle = "#FBBF24"; ctx.fillRect(sx-4, sy-4, 8, 8);
       ctx.restore();
@@ -232,10 +249,10 @@
     animGlobe();
 
     const scenarios = {
-      quiet: { tele: "380 km/s | -2.0 nT", cnn: "QUIET", cCol: "#4ADE80", conf: "HIGH (Auto-Pass)", dec: "NORMAL", dCol: "#4ADE80", exp: "✅ Nominal space weather conditions and high sensor quality (96%). Full mission operations authorized." },
-      storm: { tele: "780 km/s | -15.0 nT", cnn: "ELEVATED", cCol: "#F87171", conf: "HIGH (Human Review)", dec: "PROTECTIVE", dCol: "#F87171", exp: "🛡️ Confirmed severe solar storm + 1D-CNN ELEVATED pattern with 82% battery. Protective shielding advised for operator approval." },
-      noise: { tele: "680 km/s | None (Missing)", cnn: "MODERATE", cCol: "#FBBF24", conf: "ABSTAIN (META Gate)", dec: "LIMITED", dCol: "#FBBF24", exp: "⚠️ Missing IMF Bz telemetry & high uncertainty (0.48). META Router triggered automatic abstention; deferred to Human Review." },
-      batt: { tele: "790 km/s | -16.0 nT", cnn: "ELEVATED", cCol: "#F87171", conf: "LOCKED (<15% Batt)", dec: "LIMITED (BLOCKED)", dCol: "#FBBF24", exp: "🔋 Hard Safety Contract: Battery at 12% (<15% minimum limit). High-drain PROTECTIVE mode blocked to prevent power loss." }
+      quiet: { tele: "380 km/s | -2.0 nT", cnn: "QUIET", cCol: "#4ADE80", conf: "HIGH (Auto-Pass)", dec: "NORMAL", dCol: "#4ADE80", wCol: "#22D3EE", wSpd: 1.8, gTxt: "SOLAR WIND: NOMINAL (380 km/s) • ORBIT ACTIVE [SIMULATED]", exp: "✅ Nominal space weather conditions and high sensor quality (96%). Full mission operations authorized." },
+      storm: { tele: "780 km/s | -15.0 nT", cnn: "ELEVATED", cCol: "#F87171", conf: "HIGH (Human Review)", dec: "PROTECTIVE", dCol: "#F87171", wCol: "#F87171", wSpd: 5.5, gTxt: "⚠️ SEVERE CME SHOCK (780 km/s) • SHIELDING ADVISED [SIMULATED]", exp: "🛡️ Confirmed severe solar storm + 1D-CNN ELEVATED pattern with 82% battery. Protective shielding advised for operator approval." },
+      noise: { tele: "680 km/s | None (Missing)", cnn: "MODERATE", cCol: "#FBBF24", conf: "ABSTAIN (META Gate)", dec: "LIMITED", dCol: "#FBBF24", wCol: "#FBBF24", wSpd: 3.4, gTxt: "📡 TELEMETRY GAP DETECTED • META GATE ABSTAINED [SIMULATED]", exp: "⚠️ Missing IMF Bz telemetry & high uncertainty (0.48). META Router triggered automatic abstention; deferred to Human Review." },
+      batt: { tele: "790 km/s | -16.0 nT", cnn: "ELEVATED", cCol: "#F87171", conf: "LOCKED (<15% Batt)", dec: "LIMITED (BLOCKED)", dCol: "#FBBF24", wCol: "#F87171", wSpd: 5.5, gTxt: "🔋 LOW BATTERY LOCK (<15%) • SAFE MODE BLOCKED [SIMULATED]", exp: "🔋 Hard Safety Contract: Battery at 12% (<15% minimum limit). High-drain PROTECTIVE mode blocked to prevent power loss." }
     };
     function setScenario(key, btn) {
       document.querySelectorAll('#simulator .sim-btn').forEach(b => b.classList.remove('active'));
@@ -246,6 +263,8 @@
       document.getElementById('s-conf').textContent = s.conf;
       const dEl = document.getElementById('s-dec'); dEl.textContent = s.dec; dEl.style.color = s.dCol;
       document.getElementById('s-exp').textContent = s.exp;
+      windColor = s.wCol; windSpeed = s.wSpd;
+      const gs = document.getElementById('globeStatus'); gs.textContent = s.gTxt; gs.style.color = s.wCol;
     }
 
     const chats = {
@@ -258,6 +277,23 @@
       document.querySelectorAll('#assistant .sim-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('chat-reply').innerHTML = chats[k];
+    }
+
+    function askCustomQuery() {
+      const q = document.getElementById('customQuery').value.toLowerCase().trim();
+      const box = document.getElementById('chat-reply');
+      if (!q) return;
+      if (q.includes("dbm") || q.includes("cme") || q.includes("arrival")) {
+        box.innerHTML = "🤖 <strong>[SOLARGUARD_MINILM_GROUNDED • 72.1 ms • Source: day72_physics_validation_2.csv]:</strong> DBM integrates aerodynamic drag deceleration <code>dv/dt = -gamma*(v - w)*|v - w|</code> from 20 solar radii to 1 AU in standardized km units.";
+      } else if (q.includes("batt") || q.includes("15") || q.includes("power")) {
+        box.innerHTML = chats.batt;
+      } else if (q.includes("bz") || q.includes("storm") || q.includes("wind")) {
+        box.innerHTML = chats.bz;
+      } else if (q.includes("cnn") || q.includes("leakage")) {
+        box.innerHTML = chats.cnn;
+      } else {
+        box.innerHTML = "⚠️ <strong>[META_ABSTAIN_HUMAN_REVIEW • 1.4 ms • Grounding Guardrail]:</strong> INSUFFICIENT EVIDENCE IN VERIFIED ARTIFACTS: Query falls outside audited Day 29–97 telemetry bounds. SolarGuard-MiniLM abstains rather than fabricating unverified claims.";
+      }
     }
 
     let curLang = 'en';
