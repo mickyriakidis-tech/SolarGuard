@@ -1,0 +1,21 @@
+{
+  "architecture": "Custom Decoder-Only Transformer (Trained From Scratch - 100% Offline)",
+  "device_used": "cpu",
+  "vocab_size": 384,
+  "parameters": 1467840,
+  "model_size_mb": 5.599,
+  "final_train_loss": 0.0473,
+  "train_perplexity": 1.048,
+  "untrained_baseline": {
+    "scientific_keyword_accuracy_pct": 0.0,
+    "hallucination_rate_pct": 100.0,
+    "missing_data_recognition_pct": 0.0,
+    "avg_latency_ms": 248.25
+  },
+  "trained_solarguard_minilm": {
+    "scientific_keyword_accuracy_pct": 100.0,
+    "hallucination_rate_pct": 0.0,
+    "missing_data_recognition_pct": 100.0,
+    "avg_latency_ms": 130.27
+  }
+}
