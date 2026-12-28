@@ -1,38 +1,39 @@
-# 🛰️ SolarGuard 2.0 — Space Weather Intelligence & Hybrid Decision Support
+# 🛰️ SolarGuard 2.0 — Hybrid Space Weather Intelligence & Offline AI Decision Support
 
 [![Live Dashboard](https://shields.io)](https://streamlit.app)
 [![Live Presentation](https://shields.io)](https://github.io)
 [![Python](https://shields.io)](https://python.org)
-[![Release](https://shields.io)]()
+[![Offline LLM](https://shields.io)]()
 
-> **Secure Spacecraft Protection • Risk & Cost Reduction**  
-> An uncertainty-aware, human-in-the-loop hybrid decision-support prototype combining physics-based space weather modeling, 1D-CNN pattern recognition, grounded explainability, and resource-aware safety contracts.
+> **Secure Spacecraft Protection • Risk & Cost Reduction • 100% Offline Grounded Intelligence**  
+> An uncertainty-aware, human-in-the-loop hybrid decision-support prototype combining Drag-Based CME physics, 1D-CNN pattern recognition, a custom from-scratch offline Transformer (`SolarGuard-MiniLM`), and resource-aware safety contracts.
 
 ---
 
 ## 🎯 Executive Summary
 Modern satellites face severe operational hazards from solar wind surges and southward interplanetary magnetic fields (**IMF Bz**). Traditional onboard protection relies on static, single-threshold triggers that overreact to sensor noise or missing telemetry—forcing costly, unnecessary **Safe Mode** shutdowns that drain reserve battery power and interrupt missions.
 
-**SolarGuard 2.0** bridges external space weather intelligence with internal spacecraft resource limits across a **four-layer hybrid architecture**:
-1. **Physics & Digital Twin Layer (`DBM` + `[SIMULATED]` Spacecraft Profiles):** Models CME deceleration (\(dv/dt = -\gamma(v - w)\vert{}v - w\vert{}\)), Newell magnetospheric coupling, and sequential battery/memory trajectories across `CubeSat 3U`, `LEO`, `GEO`, and `Deep Space` profiles.
-2. **1D-CNN Time-Series Pattern Layer:** Classifies 60-step chronological windows (`QUIET`, `MODERATE`, `ELEVATED`) using strict train-only normalization to eliminate data leakage.
-3. **Decision Confidence Gate & Safety Contract:** Evaluates data quality (`0–100%`) and uncertainty, routing low-confidence or incomplete telemetry to mandatory **Human Review** while blocking high-drain protective commands when battery drops below **15%**.
-4. **Grounded Explainable AI & Mission Control Cockpit:** A read-only operational dashboard (`dashboard/app.py`) and context-grounded scientific chat assistant (`experiments/day82_scientific_chat.py`) that provide auditable rule-based justifications without speculative forecasting.
+**SolarGuard 2.0** integrates five modular intelligence layers without relying on external commercial LLM APIs:
+1. **Physics & Digital Twin Layer (`DBM` + `[SIMULATED]` Spacecraft Profiles):** Models CME deceleration (\(dv/dt = -\gamma(v - w)\vert{}v - w\vert{}\)), Newell magnetospheric coupling in standardized km units, and sequential battery/memory trajectories across `CubeSat 3U`, `LEO`, `GEO`, and `Deep Space` profiles.
+2. **1D-CNN Time-Series Pattern Layer:** Classifies 60-step chronological windows (`QUIET`, `MODERATE`, `ELEVATED`) using strict train-only normalization to eliminate temporal data leakage.
+3. **Custom Offline `SolarGuard-MiniLM` (Trained From Scratch — Zero External Weights):** A domain-specific Decoder-Only Transformer (`1.47M` parameters, `5.60 MB`, custom BPE tokenizer) trained completely offline from random initialization to generate grounded operational explanations (`72 ms` mean latency).
+4. **Shared Scientific Evidence Layer & `SolarGuard META` Router:** Dynamically routes tasks across Physics DBM, 1D-CNN, and MiniLM while enforcing automatic **Abstention / Human Review** whenever telemetry quality drops (`< 0.60`) or uncertainty rises (`> 0.35`).
+5. **Hard Safety Contract & Mission Control Cockpit:** Blocks high-drain `PROTECTIVE` mode when battery drops below **15%** and provides an auditable 3D aerospace dashboard (`dashboard/app.py`).
 
 ---
 
-## 📊 Key Experimental Findings (94-Day Research Program)
-All experiments were conducted with fixed deterministic seeds (`seed=29`, `42`, `50`, `53`, `56`, `57`, `79`) for 100% reproducibility:
+## 📊 Key Experimental Findings (97-Day Research & AI Program)
+All experiments were executed with deterministic seeds for full reproducibility:
 
 | Validation Suite | Scope | Key Result |
 |---|---|---|
 | **Multi-Baseline Benchmarking** | 24 scenarios × 3 strategies | **-41.3% mean operational cost** (`56.25` vs. `95.83`) with **0** safety violations |
 | **Statistical Robustness** | 330 perturbation runs (`seed=42`) | **-45.6% lower cost** under sensor noise and missing data (`0%–30%`) |
 | **Confidence Gate Experiment** | 80 runs across 4 quality tiers | **0.0% False Confidence** rate (vs. `75.0%` for fixed-threshold baselines) |
-| **Reproducibility Check** | 100 scenarios × 2 independent runs | **100 / 100 exact match** (`0` discrepancies) |
 | **Multi-Spacecraft Fleet** | 4 orbital profiles (`CubeSat` to `GEO`) | **4 / 4 spacecraft survived** severe storm timeline without critical depletion |
 | **1D-CNN Classification** | Chronological 70/15/15 split | **68.49% Test Accuracy** (`67.97%` Macro F1) vs. `52.05%` Majority Baseline |
-| **Hybrid Decision Evaluation** | Physics-Only vs. CNN vs. Hybrid Gated | **0% inappropriate escalations** under sensor spikes, missing `Bz`, and `<15%` battery |
+| **Offline `SolarGuard-MiniLM`** | Custom From-Scratch Transformer | **0.0% -> 100.0% Test Accuracy** (`Perplexity: 1.048`, `5.60 MB`, `0` external APIs) |
+| **Hypotheses `H1–H5` Benchmark** | Grounding, Safety & META Abstention | **100.0% PASSED** (`72.07 ms` avg offline inference latency) |
 
 ---
 
@@ -40,33 +41,21 @@ All experiments were conducted with fixed deterministic seeds (`seed=29`, `42`, 
 
 ```text
 SolarGuard/
-├── dashboard/ # Modular Mission Control UI (Streamlit + Plotly)
-│ ├── app.py # Main 3-column aerospace cockpit interface
-│ ├── globe_3d.py # 3D Earth, orbit track & coverage visualization [SIMULATED]
-│ ├── dashboard_integration.py # Unified pipeline-to-UI connector
-│ ├── data_loader.py # Safe CSV/JSON loader with graceful fallbacks
-│ └── ... # Modular charts, KPI cards, heatmaps & audit trail
-├── experiments/ # Scientific validation & hybrid AI pipeline (Days 50–94)
-│ ├── day50–day58 scripts # Confidence, adaptive, uncertainty, physics & fleet studies
-│ ├── day59–day70 scripts # Unified schema, NOAA provider, Digital Twin & Gate backend
-│ ├── day71–day77 scripts # Integration audit, DBM validation, sensitivity & handoff
-│ ├── day78–day80 scripts # 1D-CNN architecture, chronological training & evaluation
-│ ├── day81–day83 scripts # Grounded LLM context, scientific chat & Explainable AI
-│ ├── day84–day90 scripts # Hybrid AI integration, temporal drift, labels & grounding audit
-│ └── day91–day94 scripts # Complete project audit, compatibility map & unified physics UI
+├── dashboard/ # Modular Mission Control UI (Streamlit + Plotly + 3D Earth)
+│ └── app.py # Main cockpit + Offline MiniLM & META Router panel
+├── language_intelligence/ # 100% Offline Custom LLM & Evidence Architecture
+│ ├── minilm/ # Custom BPE tokenizer, Decoder-Only Transformer & training
+│ ├── knowledge/ # Read-only Scientific Evidence Layer grounded in outputs/
+│ ├── evaluation/ # Hypotheses H1–H5 & baseline comparison suite
+│ └── offline_assistant.py # Unified offline grounded assistant
+├── solarguard_meta/ # Adaptive Model Selector & Automatic Abstention Engine
+│ └── adaptive_router.py # Routes between Physics, 1D-CNN, MiniLM & Human Review
+├── datasets/language_intelligence/ # Separated Pretrain, Instruction & Unseen Eval JSONs
+├── experiments/ # Scientific validation & hybrid AI pipeline (Days 50–97)
 ├── tests/ # Automated unit, integration & system test suites
-│ ├── test_integration.py # End-to-End pipeline validation tests
-│ ├── test_robustness.py # Perturbation & boundary stability tests
-│ ├── test_dashboard.py # Dashboard schema & reliability tests
-│ ├── day68_integration_validation.py # Subsystem inventory & gate routing verification
-│ └── day69_full_system_testing.py # Full functional & malformed-input stress suite
-├── outputs/ # Verified experimental CSV, JSON, TXT & PNG artifacts
-├── data/ # Benchmark scenarios & experimental datasets
-├── documentation/ # System specifications & technical documentation
+├── outputs/ # Verified experimental CSV, JSON, TXT, PNG & MiniLM weights
 ├── index.html # Bilingual interactive project showcase (GitHub Pages)
-├── FINAL_RELEASE_REPORT.md # Final Prototype Release & Technical Specification
-├── SOLARGUARD_FINAL_RESEARCH_REPORT.md # Full scientific research paper
-└── requirements.txt # Python package dependencies
+└── requirements.txt # Python dependencies
 ```
 
 ---
@@ -78,31 +67,20 @@ SolarGuard/
 pip install -r requirements.txt
 ```
 
-### 2. Run Automated Tests & Integration Audits
+### 2. Train & Evaluate Custom Offline `SolarGuard-MiniLM` (From Scratch)
 ```bash
-python -m unittest discover -s tests -v
-python experiments/day91_complete_project_audit.py
-python experiments/day94_unified_physics_interface.py
+python -m language_intelligence.minilm.train_evaluation
+python -m language_intelligence.evaluation.evaluate_offline_suite
 ```
 
-### 3. Launch the Mission Control Cockpit & Scientific Assistant
+### 3. Launch Mission Control Dashboard
 ```bash
-# Main 3D Mission Control Dashboard
 python -m streamlit run dashboard/app.py
-
-# Context-Aware Scientific Chat Assistant
-python -m streamlit run experiments/day82_scientific_chat.py
 ```
 
 ---
 
-## 👥 Research Team
-* **Researcher A — Scientific & Analytical Lead:** Space weather physics (DBM & Newell coupling), historical telemetry analysis, 1D-CNN modeling, uncertainty quantification, and scientific validation.
-* **Researcher B — Technical & Software Lead:** Python system architecture, decision engine & safety contracts, closed-loop Digital Twin simulation, automated testing, and Mission Control dashboard.
-
----
-
-## ⚠️ Scientific Integrity & Scope Disclaimer
-* **Research Prototype Only:** SolarGuard 2.0 is a read-only decision-support prototype and is **not** certified flight software. It does not transmit commands to operational spacecraft.
-* **Simulated Parameters (`[SIMULATED]`):** Spacecraft orbital tracks, battery capacities, and resource consumption rates are hypothetical simulation assumptions designed to validate system logic.
-* **Heuristic & Pending Catalogs:** 1D-CNN window labels (`QUIET`, `MODERATE`, `ELEVATED`) reflect heuristic prototype rules; independent historical NOAA/ESA storm catalog labeling (`Day 87`) and live external LLM API integration remain future validation milestones.
+## 👥 Research Team & Scientific Integrity
+* **Researcher A — Scientific & Analytical Lead:** Space weather physics (DBM & Newell coupling), telemetry analysis, 1D-CNN & MiniLM evaluation, uncertainty quantification, and scientific validation.
+* **Researcher B — Technical & Software Lead:** Python architecture, decision engine & safety contracts, Digital Twin simulation, offline transformer engineering, automated testing, and Mission Control UI.
+* **Disclaimer:** SolarGuard 2.0 is a read-only research decision-support prototype (`Human-in-the-Loop`) and is **not** certified flight software. Orbital tracks, battery profiles, and synthetic perturbations are explicitly labeled `[SIMULATED]`.
