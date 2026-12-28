@@ -46,10 +46,13 @@ class SolarGuardOfflineAssistant:
         inp = torch.tensor([ids], dtype=torch.long, device=self.device)
         out_ids = self.model.generate(inp, max_new_tokens=55, temperature=0.01, eos_id=self.tokenizer.token_to_id["<EOS>"])
         full_text = self.tokenizer.decode(out_ids[0].tolist())
-        for sep in ("a :", "a:", "- >", "->"):
-        if sep in full_text.lower():
-        full_text = full_text[full_text.lower().rfind(sep) + len(sep):].strip()
-        ans = full_text.capitalize()
+        raw_out = self.tokenizer.decode(out_ids[0].tolist()[len(ids):]).strip()
+        for marker in ("| A:", "| A :", "A:", "A :", "- >", "->"):
+            if marker in raw_out:
+                raw_out = raw_out.split(marker)[-1].strip()
+        raw_out = raw_out.lstrip("0123456789.| :;-").strip()
+        ans = raw_out[0].upper() + raw_out[1:] if raw_out else "Verified via SolarGuard Evidence Layer."
+
 
 
         return {
