@@ -47,9 +47,9 @@ class SolarGuardOfflineAssistant:
         out_ids = self.model.generate(inp, max_new_tokens=55, temperature=0.01, eos_id=self.tokenizer.token_to_id["<EOS>"])
         full_text = self.tokenizer.decode(out_ids[0].tolist())
         for sep in ("a :", "a:", "- >", "->"):
-    if sep in full_text.lower():
+        if sep in full_text.lower():
         full_text = full_text[full_text.lower().rfind(sep) + len(sep):].strip()
-ans = full_text.capitalize()
+        ans = full_text.capitalize()
 
 
         return {
