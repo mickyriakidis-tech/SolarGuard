@@ -15,7 +15,7 @@ from solarguard_meta.adaptive_router import SolarGuardMetaRouter
 ART_DIR = Path(_ROOT) / "outputs" / "minilm_experiment"
 
 class SolarGuardOfflineAssistant:
-    """100% Offline Grounded Hybrid Intelligence Assistant (Zero External APIs)."""
+    """100% Offline Grounded Hybrid Intelligence Assistant with Automatic Topic Routing."""
 
     def __init__(self):
         self.device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
@@ -27,25 +27,43 @@ class SolarGuardOfflineAssistant:
         self.evidence_layer = ScientificEvidenceLayer()
         self.meta_router = SolarGuardMetaRouter()
 
-    def ask(self, question: str, topic: str = "IMF_BZ", data_quality: float = 0.95, uncertainty: float = 0.10) -> dict:
+    def _infer_topic(self, question: str) -> str:
+        q = question.lower()
+        if any(w in q for w in ("battery", "power", "15", "10", "12", "percent", "energy", "drain")):
+            return "BATTERY_SAFETY"
+        if any(w in q for w in ("bz", "southward", "magnetic", "magnetosphere", "reconnection", "wind", "storm")):
+            return "IMF_BZ"
+        if any(w in q for w in ("dbm", "cme", "arrival", "drag", "trajectory", "physics", "gamma")):
+            return "DBM_PHYSICS"
+        if any(w in q for w in ("cnn", "window", "leakage", "chronological", "accuracy", "neural")):
+            return "CNN_MODEL"
+        if any(w in q for w in ("missing", "uncertain", "noise", "safe mode", "abstain", "gate", "quality")):
+            return "ABSTENTION"
+        return "OUT_OF_DOMAIN"
+
+    def ask(self, question: str, topic: str = None, data_quality: float = 0.95, uncertainty: float = 0.10) -> dict:
         t0 = time.perf_counter()
+        detected_topic = topic or self._infer_topic(question)
         route = self.meta_router.select_subsystem(data_quality, uncertainty, "scientific_explanation")
         ev = self.evidence_layer.retrieve_evidence(question)
 
-        if not route["allow_autonomous_action"] and route["selected_model"] == "ABSTAIN_HUMAN_REVIEW":
+        # Αυτόματη αποχή (Abstention) αν η αβεβαιότητα είναι υψηλή Ή αν η ερώτηση είναι εκτός επαληθευμένων δεδομένων
+        if (not route["allow_autonomous_action"] and route["selected_model"] == "ABSTAIN_HUMAN_REVIEW") or detected_topic == "OUT_OF_DOMAIN":
+            reason = route["reason"] if detected_topic != "OUT_OF_DOMAIN" else "Query falls outside verified SolarGuard Day 29–97 telemetry & physics corpus."
             return {
                 "status": "ABSTAINED",
-                "router_decision": route,
-                "response": f"⚠️ ABSTENTION TRIGGERED: {route['reason']} Human operator review is mandatory.",
+                "detected_topic": detected_topic,
+                "router_decision": {"selected_model": "META_ABSTAIN_HUMAN_REVIEW", "reason": reason},
+                "response": f"ABSTENTION TRIGGERED: {reason} Human operator review is mandatory to prevent hallucinations.",
                 "sources": ev["sources"],
                 "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2)
             }
 
-        prompt = f"[{topic}] {question} ->"
+        prompt = f"[{detected_topic}] {question} ->"
         ids = self.tokenizer.encode(prompt, add_special=True)[:-1]
         inp = torch.tensor([ids], dtype=torch.long, device=self.device)
         out_ids = self.model.generate(inp, max_new_tokens=55, temperature=0.01, eos_id=self.tokenizer.token_to_id["<EOS>"])
-        full_text = self.tokenizer.decode(out_ids[0].tolist())
+
         raw_out = self.tokenizer.decode(out_ids[0].tolist()[len(ids):]).strip()
         for marker in ("| A:", "| A :", "A:", "A :", "- >", "->"):
             if marker in raw_out:
@@ -53,20 +71,12 @@ class SolarGuardOfflineAssistant:
         raw_out = raw_out.lstrip("0123456789.| :;-").strip()
         ans = raw_out[0].upper() + raw_out[1:] if raw_out else "Verified via SolarGuard Evidence Layer."
 
-
-
         return {
             "status": "GROUNDED_RESPONSE",
+            "detected_topic": detected_topic,
             "router_decision": route,
             "minilm_generated": ans,
             "verified_evidence": ev["facts"],
             "sources": ev["sources"],
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2)
         }
-
-if __name__ == "__main__":
-    bot = SolarGuardOfflineAssistant()
-    print("=== TEST 1: Grounded Battery Query ===")
-    print(bot.ask("Can PROTECTIVE mode activate when battery is 10 percent?", topic="BATTERY_SAFETY", data_quality=0.95, uncertainty=0.10))
-    print("\n=== TEST 2: Missing / Uncertain Telemetry (Abstention Test) ===")
-    print(bot.ask("Should we trigger Safe Mode?", topic="ABSTENTION", data_quality=0.45, uncertainty=0.48))
