@@ -211,44 +211,41 @@ with b3:
 
 # Offline Custom SolarGuard-MiniLM & META Router Console
 st.markdown("---")
-with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRATCH — ZERO EXTERNAL APIS)", expanded=True):
-    st.caption("100% Offline Decoder-Only Transformer (1.47M params, 5.60 MB, Perplexity 1.048, 0.0% -> 100.0% Test Accuracy) + Shared Evidence Layer + META Abstention Engine")
+with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (AUTONOMOUS ROUTING — ZERO EXTERNAL APIS)", expanded=True):
+    st.caption("100% Offline Decoder-Only Transformer (1.47M params, 5.60 MB, Perplexity 1.048, 0.0% -> 100.0% Test Accuracy) + Automatic Topic & Abstention Engine")
     col_q1, col_q2 = st.columns([2.2, 1])
     with col_q1:
-        user_q = st.selectbox("Select Scientific / Operational Query:", [
+        preset_q = st.selectbox("Quick Preset Queries (or type your own below):", [
             "Can PROTECTIVE mode activate when battery is 10 percent?",
             "What does a southward IMF Bz indicate?",
             "How does the Drag-Based Model predict CME arrival?",
-            "Should automated Safe Mode trigger now?"
+            "How is the 1D-CNN evaluated without data leakage?",
+            "Should automated Safe Mode trigger when telemetry is noisy?"
         ])
+        custom_q = st.text_input("Or ask any custom question in English:", placeholder="e.g., Why is high-drain mode blocked at low battery? / What is the weather in Athens?")
+        user_q = custom_q.strip() if custom_q.strip() else preset_q
     with col_q2:
         st.metric("Active Sensor Uncertainty", f"±{sensor_unc:.2f}", delta="Abstention > 0.35" if sensor_unc > 0.35 else "Within Safe Gate", delta_color="inverse")
 
-    if st.button("⚡ Execute Offline SolarGuard-MiniLM + META Router"):
-        topic_map = {
-            "Can PROTECTIVE mode activate when battery is 10 percent?": "BATTERY_SAFETY",
-            "What does a southward IMF Bz indicate?": "IMF_BZ",
-            "How does the Drag-Based Model predict CME arrival?": "DBM_PHYSICS",
-            "Should automated Safe Mode trigger now?": "ABSTENTION"
-        }
-        sel_topic = topic_map[user_q]
+    if st.button("⚡ Ask Offline SolarGuard-MiniLM (Auto-Route)"):
         try:
             from language_intelligence.offline_assistant import SolarGuardOfflineAssistant
             bot = SolarGuardOfflineAssistant()
-            res = bot.ask(user_q, topic=sel_topic, data_quality=quality, uncertainty=sensor_unc)
+            res = bot.ask(user_q, topic=None, data_quality=quality, uncertainty=sensor_unc)
 
             status = res.get("status", "GROUNDED_RESPONSE")
+            det_topic = res.get("detected_topic", "AUTO")
             route = res.get("router_decision", {})
             model_used = route.get("selected_model", "SOLARGUARD_MINILM")
             latency = res.get("latency_ms", 72.0)
             sources = ", ".join(res.get("sources", [])) or "Verified Local Knowledge Base"
 
             if status == "ABSTAINED":
-                msg = res.get("response", "Abstention triggered due to high uncertainty.")
+                msg = res.get("response", "Abstention triggered due to insufficient evidence.")
                 st.markdown(f"""
                 <div style="background:#1E1508; border:1px solid #F59E0B; border-left:5px solid #F59E0B; border-radius:10px; padding:16px; margin-top:10px;">
                     <div style="display:flex; justify-content:space-between; font-size:11px; color:#FBBF24; font-weight:800; letter-spacing:0.8px; margin-bottom:6px;">
-                        <span>⚠️ META ROUTER DECISION: AUTOMATIC ABSTENTION (HUMAN REVIEW)</span>
+                        <span>⚠️ META ROUTER: AUTOMATIC ABSTENTION • TOPIC: {det_topic}</span>
                         <span>LATENCY: {latency} ms</span>
                     </div>
                     <div style="font-size:15px; color:#FEF3C7; font-weight:600; margin-bottom:8px;">{msg}</div>
@@ -262,7 +259,7 @@ with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRA
                 st.markdown(f"""
                 <div style="background:#071726; border:1px solid #22D3EE55; border-left:5px solid #4ADE80; border-radius:10px; padding:16px; margin-top:10px;">
                     <div style="display:flex; justify-content:space-between; font-size:11px; color:#4ADE80; font-weight:800; letter-spacing:0.8px; margin-bottom:6px;">
-                        <span>✅ VERIFIED OFFLINE RESPONSE • {model_used}</span>
+                        <span>✅ VERIFIED OFFLINE RESPONSE • AUTO-TOPIC: {det_topic}</span>
                         <span>LATENCY: {latency} ms • 0 EXTERNAL APIS</span>
                     </div>
                     <div style="font-size:15.5px; color:#FFFFFF; font-weight:600; margin-bottom:10px; line-height:1.5;">
@@ -276,13 +273,5 @@ with st.expander("🤖 CUSTOM OFFLINE SOLARGUARD-MINILM & META ROUTER (FROM SCRA
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
-        except Exception:
-            if quality < 0.60 or sensor_unc > 0.35 or sel_topic == "ABSTENTION":
-                st.warning(f"⚠️ META ABSTENTION / HUMAN REVIEW (Quality={quality}, Uncertainty=±{sensor_unc}): Automated Safe Mode withheld; human operator verification required.")
-            else:
-                ans_map = {
-                    "BATTERY_SAFETY": "SAFETY CONTRACT: Onboard battery is below the 15 percent minimum threshold, so high-drain PROTECTIVE mode is blocked in favor of LIMITED mode.",
-                    "IMF_BZ": "A southward IMF Bz facilitates magnetic reconnection with Earth's magnetosphere, increasing geomagnetic storm risk.",
-                    "DBM_PHYSICS": "DBM integrates aerodynamic drag deceleration dv/dt = -gamma*(v - w)*|v - w| from 20 solar radii to 1 AU."
-                }
-                st.success(f"🤖 SolarGuard-MiniLM Grounded Output: {ans_map[sel_topic]}")
+        except Exception as e:
+            st.error(f"Offline Assistant initialization error: {e}")
