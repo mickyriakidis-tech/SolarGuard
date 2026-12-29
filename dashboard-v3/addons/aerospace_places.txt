@@ -1,0 +1,453 @@
+# City | Country | latitude | longitude | time zone | aerospace universities, companies and agencies
+# Collected by hand for SolarGuard. It is not a ranking. Coordinates are those of the city.
+Athens|Greece|37.98|23.73|Europe/Athens|National Technical University of Athens;Libre Space Foundation;Hellenic Space Center;National Observatory of Athens
+Psachna|Greece|38.58|23.63|Europe/Athens|University of Athens, Department of Aerospace Science
+Patras|Greece|38.25|21.73|Europe/Athens|University of Patras, Aeronautics
+Thessaloniki|Greece|40.64|22.94|Europe/Athens|Aristotle University of Thessaloniki;SpaceDot
+Xanthi|Greece|41.13|24.89|Europe/Athens|Democritus University of Thrace, Space Research Laboratory
+Alexandroupoli|Greece|40.85|25.87|Europe/Athens|Prisma Electronics
+Tanagra|Greece|38.32|23.53|Europe/Athens|Hellenic Aerospace Industry
+Heraklion|Greece|35.34|25.13|Europe/Athens|FORTH
+Larissa|Greece|39.64|22.42|Europe/Athens|
+Volos|Greece|39.36|22.94|Europe/Athens|University of Thessaly
+Ioannina|Greece|39.66|20.85|Europe/Athens|
+Chania|Greece|35.51|24.02|Europe/Athens|Technical University of Crete
+Kavala|Greece|40.94|24.41|Europe/Athens|
+Kalamata|Greece|37.04|22.11|Europe/Athens|
+Rhodes|Greece|36.43|28.22|Europe/Athens|
+Corfu|Greece|39.62|19.92|Europe/Athens|
+Mytilene|Greece|39.11|26.55|Europe/Athens|
+Nicosia|Cyprus|35.17|33.36|Asia/Nicosia|Cyprus Space Exploration Organisation
+Limassol|Cyprus|34.68|33.04|Asia/Nicosia|Cyprus University of Technology
+Toulouse|France|43.60|1.44|Europe/Paris|ISAE-SUPAERO;Airbus;Airbus Defence and Space;Thales Alenia Space Toulouse;ATR;CNES Toulouse;ENAC;ONERA Toulouse
+Paris|France|48.86|2.35|Europe/Paris|European Space Agency headquarters;CNES headquarters;Safran;Dassault Aviation;ArianeGroup;Sorbonne University;IPSA
+Palaiseau|France|48.71|2.25|Europe/Paris|Ecole Polytechnique;ONERA Palaiseau
+Poitiers|France|46.58|.34|Europe/Paris|ISAE-ENSMA
+Bordeaux|France|44.84|-.58|Europe/Paris|ArianeGroup Bordeaux;University of Bordeaux
+Cannes|France|43.55|7.02|Europe/Paris|Thales Alenia Space Cannes
+Marignane|France|43.42|5.21|Europe/Paris|Airbus Helicopters
+Grenoble|France|45.19|5.72|Europe/Paris|Grenoble Alpes University Space Center
+Montpellier|France|43.61|3.88|Europe/Paris|Montpellier University Space Center
+Vernon|France|49.09|1.48|Europe/Paris|ArianeGroup Vernon
+Kourou|French Guiana|5.16|-52.65|America/Cayenne|Guiana Space Centre
+Munich|Germany|48.14|11.58|Europe/Berlin|Technical University of Munich;Airbus Defence and Space Munich;MTU Aero Engines;OroraTech;MOVE student satellite team
+Oberpfaffenhofen|Germany|48.08|11.28|Europe/Berlin|German Space Operations Center;Galileo Control Centre
+Ottobrunn|Germany|48.06|11.67|Europe/Berlin|Isar Aerospace;Airbus Ottobrunn
+Augsburg|Germany|48.37|10.90|Europe/Berlin|Rocket Factory Augsburg;MT Aerospace;Premium Aerotec
+Donauworth|Germany|48.72|10.78|Europe/Berlin|Airbus Helicopters Germany
+Stuttgart|Germany|48.78|9.18|Europe/Berlin|University of Stuttgart;KSat;Institute of Space Systems
+Friedrichshafen|Germany|47.65|9.48|Europe/Berlin|Airbus Friedrichshafen;Zeppelin
+Berlin|Germany|52.52|13.41|Europe/Berlin|Technical University of Berlin;Berlin Space Technologies;DLR Berlin
+Bremen|Germany|53.08|8.80|Europe/Berlin|OHB;ZARM, University of Bremen;ArianeGroup Bremen;Airbus Bremen
+Hamburg|Germany|53.55|9.99|Europe/Berlin|Airbus Hamburg;Lufthansa Technik;HAW Hamburg
+Braunschweig|Germany|52.27|10.52|Europe/Berlin|Technical University of Braunschweig;DLR Braunschweig
+Cologne|Germany|50.94|6.96|Europe/Berlin|DLR headquarters;European Astronaut Centre
+Aachen|Germany|50.78|6.08|Europe/Berlin|RWTH Aachen University;FH Aachen
+Dresden|Germany|51.05|13.74|Europe/Berlin|Dresden University of Technology
+Darmstadt|Germany|49.87|8.65|Europe/Berlin|European Space Operations Centre;EUMETSAT;Technical University of Darmstadt
+Wurzburg|Germany|49.79|9.95|Europe/Berlin|University of Wurzburg;Zentrum fur Telematik
+Gottingen|Germany|51.53|9.93|Europe/Berlin|DLR Gottingen;Max Planck Institute for Solar System Research
+Dahlewitz|Germany|52.32|13.44|Europe/Berlin|Rolls-Royce Germany
+London|United Kingdom|51.51|-.13|Europe/London|Imperial College London;City St George's, University of London;Queen Mary University of London;University College London;Inmarsat;BAE Systems headquarters
+Cranfield|United Kingdom|52.07|-.63|Europe/London|Cranfield University
+Southampton|United Kingdom|50.90|-1.40|Europe/London|University of Southampton
+Bristol|United Kingdom|51.45|-2.59|Europe/London|University of Bristol;Airbus Filton;Rolls-Royce Bristol;University of the West of England
+Bath|United Kingdom|51.38|-2.36|Europe/London|University of Bath
+Cambridge|United Kingdom|52.21|.12|Europe/London|University of Cambridge;Marshall Aerospace
+Oxford|United Kingdom|51.75|-1.26|Europe/London|University of Oxford
+Harwell|United Kingdom|51.58|-1.31|Europe/London|RAL Space;UK Space Agency;Satellite Applications Catapult
+Guildford|United Kingdom|51.24|-.57|Europe/London|University of Surrey;Surrey Satellite Technology
+Stevenage|United Kingdom|51.90|-.20|Europe/London|Airbus Defence and Space Stevenage;MBDA
+Glasgow|United Kingdom|55.86|-4.25|Europe/London|University of Glasgow;University of Strathclyde;AAC Clyde Space;Spire Global UK;Alba Orbital
+Manchester|United Kingdom|53.48|-2.24|Europe/London|University of Manchester
+Sheffield|United Kingdom|53.38|-1.47|Europe/London|University of Sheffield
+Liverpool|United Kingdom|53.41|-2.98|Europe/London|University of Liverpool
+Derby|United Kingdom|52.92|-1.48|Europe/London|Rolls-Royce Derby
+Nottingham|United Kingdom|52.95|-1.16|Europe/London|University of Nottingham
+Loughborough|United Kingdom|52.77|-1.21|Europe/London|Loughborough University
+Leicester|United Kingdom|52.64|-1.13|Europe/London|University of Leicester;National Space Centre
+Belfast|United Kingdom|54.60|-5.93|Europe/London|Queen's University Belfast
+Yeovil|United Kingdom|50.94|-2.63|Europe/London|Leonardo Helicopters UK
+Farnborough|United Kingdom|51.29|-.75|Europe/London|QinetiQ
+Edinburgh|United Kingdom|55.95|-3.19|Europe/London|Skyrora;Leonardo UK
+Swansea|United Kingdom|51.62|-3.94|Europe/London|Swansea University
+Dublin|Ireland|53.35|-6.26|Europe/Dublin|University College Dublin;EIRSAT-1 team;Trinity College Dublin
+Cork|Ireland|51.90|-8.47|Europe/Dublin|Munster Technological University
+Limerick|Ireland|52.66|-8.63|Europe/Dublin|University of Limerick
+Delft|Netherlands|52.01|4.36|Europe/Amsterdam|Delft University of Technology;ISISPACE;Delfi Space
+Noordwijk|Netherlands|52.24|4.44|Europe/Amsterdam|European Space Research and Technology Centre
+Leiden|Netherlands|52.16|4.49|Europe/Amsterdam|Airbus Netherlands;SRON
+Amsterdam|Netherlands|52.37|4.90|Europe/Amsterdam|Royal Netherlands Aerospace Centre
+Brussels|Belgium|50.85|4.35|Europe/Brussels|Free University of Brussels;Aerospacelab;Royal Belgian Institute for Space Aeronomy
+Sint-Genesius-Rode|Belgium|50.75|4.36|Europe/Brussels|Von Karman Institute for Fluid Dynamics
+Liege|Belgium|50.63|5.57|Europe/Brussels|University of Liege;Centre Spatial de Liege;Safran Aero Boosters
+Leuven|Belgium|50.88|4.70|Europe/Brussels|KU Leuven
+Charleroi|Belgium|50.41|4.44|Europe/Brussels|Thales Alenia Space Belgium;SABCA
+Luxembourg|Luxembourg|49.61|6.13|Europe/Luxembourg|University of Luxembourg;Luxembourg Space Agency
+Betzdorf|Luxembourg|49.69|6.35|Europe/Luxembourg|SES
+Zurich|Switzerland|47.37|8.54|Europe/Zurich|ETH Zurich;Beyond Gravity;ARIS student space team
+Lausanne|Switzerland|46.52|6.63|Europe/Zurich|EPFL;ClearSpace;SWISSto12
+Bern|Switzerland|46.95|7.45|Europe/Zurich|University of Bern
+Lucerne|Switzerland|47.05|8.31|Europe/Zurich|Pilatus Aircraft
+Vienna|Austria|48.21|16.37|Europe/Vienna|TU Wien;TU Wien Space Team;University of Vienna;Beyond Gravity Austria
+Graz|Austria|47.07|15.44|Europe/Vienna|Graz University of Technology;Space Research Institute
+Wiener Neustadt|Austria|47.81|16.24|Europe/Vienna|University of Applied Sciences Wiener Neustadt;Diamond Aircraft;Enpulsion
+Rome|Italy|41.90|12.50|Europe/Rome|Sapienza University of Rome;Italian Space Agency;Leonardo;Thales Alenia Space Rome;Telespazio
+Frascati|Italy|41.81|12.68|Europe/Rome|ESA Centre for Earth Observation
+Colleferro|Italy|41.73|13.00|Europe/Rome|Avio
+Turin|Italy|45.07|7.69|Europe/Rome|Polytechnic University of Turin;Thales Alenia Space Turin;Argotec;Altec;CubeSat Team PoliTo
+Milan|Italy|45.46|9.19|Europe/Rome|Polytechnic University of Milan;D-Orbit;OHB Italia
+Varese|Italy|45.82|8.83|Europe/Rome|Leonardo Helicopters;Leonardo Aircraft
+Pisa|Italy|43.72|10.40|Europe/Rome|University of Pisa;Sitael Pisa
+Padua|Italy|45.41|11.88|Europe/Rome|University of Padua;T4i
+Bologna|Italy|44.49|11.34|Europe/Rome|University of Bologna;NPC Spacemind
+Naples|Italy|40.85|14.27|Europe/Rome|University of Naples Federico II
+Capua|Italy|41.11|14.21|Europe/Rome|Italian Aerospace Research Centre
+Bari|Italy|41.13|16.87|Europe/Rome|Polytechnic University of Bari;Sitael
+Madrid|Spain|40.42|-3.70|Europe/Madrid|Technical University of Madrid;Charles III University of Madrid;GMV;Sener;Airbus Getafe;Hispasat;INTA
+Seville|Spain|37.39|-5.98|Europe/Madrid|University of Seville;Airbus Seville;Spanish Space Agency
+Barcelona|Spain|41.39|2.17|Europe/Madrid|Polytechnic University of Catalonia;Sateliot;Open Cosmos Barcelona
+Terrassa|Spain|41.56|2.01|Europe/Madrid|ESEIAAT, Aerospace School of Terrassa
+Valencia|Spain|39.47|-.38|Europe/Madrid|Polytechnic University of Valencia
+Elche|Spain|38.27|-.70|Europe/Madrid|PLD Space
+Vigo|Spain|42.24|-8.72|Europe/Madrid|University of Vigo;Alen Space
+Bilbao|Spain|43.26|-2.93|Europe/Madrid|University of the Basque Country;Sener Bilbao;ITP Aero
+Lisbon|Portugal|38.72|-9.14|Europe/Lisbon|Instituto Superior Tecnico;Portuguese Space Agency;Tekever
+Coimbra|Portugal|40.21|-8.43|Europe/Lisbon|Critical Software
+Covilha|Portugal|40.28|-7.50|Europe/Lisbon|University of Beira Interior
+Porto|Portugal|41.15|-8.61|Europe/Lisbon|University of Porto
+Copenhagen|Denmark|55.68|12.57|Europe/Copenhagen|Technical University of Denmark;Terma
+Aalborg|Denmark|57.05|9.92|Europe/Copenhagen|Aalborg University;GomSpace;Space Inventor
+Aarhus|Denmark|56.16|10.20|Europe/Copenhagen|Aarhus University
+Stockholm|Sweden|59.33|18.07|Europe/Stockholm|KTH Royal Institute of Technology;Swedish Space Corporation;OHB Sweden
+Linkoping|Sweden|58.41|15.62|Europe/Stockholm|Linkoping University;Saab
+Gothenburg|Sweden|57.71|11.97|Europe/Stockholm|Chalmers University of Technology;Beyond Gravity Sweden
+Trollhattan|Sweden|58.28|12.29|Europe/Stockholm|GKN Aerospace Sweden
+Uppsala|Sweden|59.86|17.64|Europe/Stockholm|AAC Clyde Space headquarters;Uppsala University
+Kiruna|Sweden|67.86|20.23|Europe/Stockholm|Lulea University of Technology, Kiruna;Esrange Space Center;Swedish Institute of Space Physics
+Oslo|Norway|59.91|10.75|Europe/Oslo|University of Oslo;Norwegian Space Agency
+Kongsberg|Norway|59.67|9.65|Europe/Oslo|Kongsberg Defence and Aerospace
+Trondheim|Norway|63.43|10.40|Europe/Oslo|Norwegian University of Science and Technology;Orbit NTNU
+Tromso|Norway|69.65|18.96|Europe/Oslo|Kongsberg Satellite Services;The Arctic University of Norway
+Andenes|Norway|69.31|16.12|Europe/Oslo|Andoya Space
+Narvik|Norway|68.44|17.43|Europe/Oslo|The Arctic University of Norway, Narvik
+Espoo|Finland|60.21|24.66|Europe/Helsinki|Aalto University;ICEYE;Kuva Space
+Helsinki|Finland|60.17|24.94|Europe/Helsinki|University of Helsinki;Finnish Meteorological Institute
+Tampere|Finland|61.50|23.76|Europe/Helsinki|Tampere University
+Tartu|Estonia|58.38|26.72|Europe/Tallinn|University of Tartu;ESTCube team
+Tallinn|Estonia|59.44|24.75|Europe/Tallinn|Tallinn University of Technology
+Riga|Latvia|56.95|24.11|Europe/Riga|Riga Technical University
+Vilnius|Lithuania|54.69|25.28|Europe/Vilnius|Kongsberg NanoAvionics;Vilnius Gediminas Technical University
+Kaunas|Lithuania|54.90|23.90|Europe/Vilnius|Kaunas University of Technology
+Warsaw|Poland|52.23|21.01|Europe/Warsaw|Warsaw University of Technology;Creotech Instruments;Space Research Centre;Polish Space Agency
+Krakow|Poland|50.06|19.94|Europe/Warsaw|AGH University of Krakow
+Wroclaw|Poland|51.11|17.04|Europe/Warsaw|Wroclaw University of Science and Technology;SatRev;Scanway
+Rzeszow|Poland|50.04|22.00|Europe/Warsaw|Rzeszow University of Technology
+Prague|Czechia|50.08|14.44|Europe/Prague|Czech Technical University;Czech Aerospace Research Centre;Aero Vodochody
+Brno|Czechia|49.20|16.61|Europe/Prague|Brno University of Technology;SAB Aerospace
+Plzen|Czechia|49.75|13.38|Europe/Prague|University of West Bohemia
+Kosice|Slovakia|48.72|21.26|Europe/Bratislava|Technical University of Kosice
+Bratislava|Slovakia|48.15|17.11|Europe/Bratislava|Slovak Organisation for Space Activities
+Budapest|Hungary|47.50|19.04|Europe/Budapest|Budapest University of Technology and Economics;C3S Electronics
+Ljubljana|Slovenia|46.06|14.51|Europe/Ljubljana|University of Ljubljana
+Maribor|Slovenia|46.55|15.65|Europe/Ljubljana|University of Maribor;SkyLabs
+Zagreb|Croatia|45.82|15.98|Europe/Zagreb|University of Zagreb
+Belgrade|Serbia|44.79|20.45|Europe/Belgrade|University of Belgrade
+Bucharest|Romania|44.43|26.10|Europe/Bucharest|Politehnica University of Bucharest;Romanian Space Agency;INCAS;Institute of Space Science
+Sofia|Bulgaria|42.70|23.32|Europe/Sofia|EnduroSat;Technical University of Sofia;Sofia University
+Valletta|Malta|35.90|14.51|Europe/Malta|University of Malta, Astrionics Research Group
+Kyiv|Ukraine|50.45|30.52|Europe/Kyiv|Igor Sikorsky Kyiv Polytechnic Institute;Antonov;Kyiv Aviation Institute
+Kharkiv|Ukraine|49.99|36.23|Europe/Kyiv|National Aerospace University Kharkiv
+Dnipro|Ukraine|48.46|35.05|Europe/Kyiv|Pivdenne Design Office;Pivdenmash;Oles Honchar Dnipro National University
+Ankara|Turkey|39.93|32.86|Europe/Istanbul|Turkish Aerospace;Middle East Technical University;TUBITAK Uzay;Turksat;Roketsan
+Istanbul|Turkey|41.01|28.98|Europe/Istanbul|Istanbul Technical University;Baykar;Turkish Technic
+Eskisehir|Turkey|39.78|30.52|Europe/Istanbul|TUSAS Engine Industries;Eskisehir Technical University
+Moscow|Russia|55.76|37.62|Europe/Moscow|Moscow Aviation Institute;Bauman Moscow State Technical University;Roscosmos;Skolkovo Institute of Science and Technology
+Korolyov|Russia|55.92|37.83|Europe/Moscow|RSC Energia;TsNIIMash
+Saint Petersburg|Russia|59.93|30.34|Europe/Moscow|Saint Petersburg State University of Aerospace Instrumentation
+Samara|Russia|53.20|50.15|Europe/Samara|Samara University;RKTs Progress
+Tel Aviv|Israel|32.09|34.78|Asia/Jerusalem|Tel Aviv University;Israel Aerospace Industries;Israel Space Agency
+Haifa|Israel|32.79|34.99|Asia/Jerusalem|Technion;Rafael;Elbit Systems
+Beersheba|Israel|31.25|34.79|Asia/Jerusalem|Ben-Gurion University
+Herzliya|Israel|32.16|34.84|Asia/Jerusalem|Herzliya Science Center;NSLComm
+Dubai|United Arab Emirates|25.20|55.27|Asia/Dubai|Mohammed bin Rashid Space Centre;Emirates Engineering
+Abu Dhabi|United Arab Emirates|24.45|54.38|Asia/Dubai|Khalifa University;UAE Space Agency;Space42
+Sharjah|United Arab Emirates|25.35|55.41|Asia/Dubai|Sharjah Academy for Astronomy, Space Sciences and Technology;American University of Sharjah
+Riyadh|Saudi Arabia|24.71|46.68|Asia/Riyadh|King Abdulaziz City for Science and Technology;King Saud University;Saudi Space Agency
+Dhahran|Saudi Arabia|26.29|50.11|Asia/Riyadh|King Fahd University of Petroleum and Minerals
+Tehran|Iran|35.69|51.39|Asia/Tehran|Sharif University of Technology;Amirkabir University of Technology;K. N. Toosi University of Technology
+Cairo|Egypt|30.04|31.24|Africa/Cairo|Cairo University;Egyptian Space Agency
+Rabat|Morocco|34.02|-6.84|Africa/Casablanca|Mohammed V University;Royal Centre for Remote Sensing
+Casablanca|Morocco|33.57|-7.59|Africa/Casablanca|Midparc aerospace park
+Tunis|Tunisia|36.81|10.18|Africa/Tunis|Telnet
+Algiers|Algeria|36.75|3.06|Africa/Algiers|Algerian Space Agency
+Abuja|Nigeria|9.06|7.49|Africa/Lagos|National Space Research and Development Agency
+Akure|Nigeria|7.26|5.21|Africa/Lagos|Federal University of Technology Akure
+Accra|Ghana|5.60|-.19|Africa/Accra|Ghana Space Science and Technology Institute
+Koforidua|Ghana|6.09|-.26|Africa/Accra|All Nations University
+Nairobi|Kenya|-1.29|36.82|Africa/Nairobi|University of Nairobi;Kenya Space Agency
+Addis Ababa|Ethiopia|9.03|38.74|Africa/Addis_Ababa|Space Science and Geospatial Institute
+Kigali|Rwanda|-1.95|30.06|Africa/Kigali|Rwanda Space Agency
+Cape Town|South Africa|-33.92|18.42|Africa/Johannesburg|Cape Peninsula University of Technology;Simera Sense;University of Cape Town
+Stellenbosch|South Africa|-33.93|18.86|Africa/Johannesburg|Stellenbosch University;CubeSpace;Dragonfly Aerospace
+Pretoria|South Africa|-25.75|28.19|Africa/Johannesburg|South African National Space Agency;Denel;University of Pretoria
+Johannesburg|South Africa|-26.20|28.05|Africa/Johannesburg|University of the Witwatersrand
+Durban|South Africa|-29.86|31.02|Africa/Johannesburg|University of KwaZulu-Natal, Aerospace Systems Research
+Bengaluru|India|12.97|77.59|Asia/Kolkata|Indian Institute of Science;ISRO headquarters;Hindustan Aeronautics;Pixxel;Bellatrix Aerospace;National Aerospace Laboratories
+Thiruvananthapuram|India|8.52|76.94|Asia/Kolkata|Vikram Sarabhai Space Centre;Indian Institute of Space Science and Technology
+Chennai|India|13.08|80.27|Asia/Kolkata|IIT Madras;Agnikul Cosmos;Madras Institute of Technology;SRM Institute of Science and Technology
+Sriharikota|India|13.72|80.23|Asia/Kolkata|Satish Dhawan Space Centre
+Hyderabad|India|17.39|78.49|Asia/Kolkata|Skyroot Aerospace;Dhruva Space;Ananth Technologies
+Mumbai|India|19.08|72.88|Asia/Kolkata|IIT Bombay;Godrej Aerospace
+Ahmedabad|India|23.02|72.57|Asia/Kolkata|Space Applications Centre;Physical Research Laboratory
+Kanpur|India|26.45|80.33|Asia/Kolkata|IIT Kanpur
+Kharagpur|India|22.35|87.23|Asia/Kolkata|IIT Kharagpur
+New Delhi|India|28.61|77.21|Asia/Kolkata|IIT Delhi
+Pune|India|18.52|73.86|Asia/Kolkata|College of Engineering Pune;DRDO Pune
+Colombo|Sri Lanka|6.93|79.86|Asia/Colombo|Arthur C. Clarke Institute;University of Moratuwa
+Islamabad|Pakistan|33.68|73.05|Asia/Karachi|Institute of Space Technology;National University of Sciences and Technology
+Karachi|Pakistan|24.86|67.00|Asia/Karachi|SUPARCO
+Dhaka|Bangladesh|23.81|90.41|Asia/Dhaka|BRAC University;Aviation and Aerospace University Bangladesh
+Kathmandu|Nepal|27.72|85.32|Asia/Kathmandu|Orion Space;Tribhuvan University
+Astana|Kazakhstan|51.17|71.43|Asia/Almaty|Kazakhstan Gharysh Sapary;Nazarbayev University
+Almaty|Kazakhstan|43.24|76.89|Asia/Almaty|Al-Farabi Kazakh National University
+Baikonur|Kazakhstan|45.62|63.31|Asia/Qyzylorda|Baikonur Cosmodrome
+Beijing|China|39.90|116.41|Asia/Shanghai|Beihang University;Tsinghua University;Beijing Institute of Technology;China Aerospace Science and Technology Corporation;LandSpace;Galactic Energy
+Shanghai|China|31.23|121.47|Asia/Shanghai|COMAC;Shanghai Jiao Tong University;Fudan University;Shanghai Academy of Spaceflight Technology;Tongji University
+Xi'an|China|34.34|108.94|Asia/Shanghai|Northwestern Polytechnical University;Xi'an Jiaotong University;Xi'an Aircraft Industrial Corporation
+Harbin|China|45.80|126.53|Asia/Shanghai|Harbin Institute of Technology;Harbin Aircraft Industry Group
+Nanjing|China|32.06|118.80|Asia/Shanghai|Nanjing University of Aeronautics and Astronautics;Nanjing University of Science and Technology
+Changchun|China|43.82|125.32|Asia/Shanghai|Chang Guang Satellite Technology
+Changsha|China|28.23|112.94|Asia/Shanghai|National University of Defense Technology;Spacety
+Chengdu|China|30.57|104.07|Asia/Shanghai|Chengdu Aircraft Industry Group;ADA Space
+Shenyang|China|41.81|123.43|Asia/Shanghai|Shenyang Aircraft Corporation;Shenyang Aerospace University
+Tianjin|China|39.08|117.20|Asia/Shanghai|Civil Aviation University of China;Airbus Tianjin
+Hangzhou|China|30.27|120.16|Asia/Shanghai|Zhejiang University
+Wuhan|China|30.59|114.31|Asia/Shanghai|Wuhan University;ExPace
+Shenzhen|China|22.54|114.06|Asia/Shanghai|DJI;Harbin Institute of Technology, Shenzhen
+Nanchang|China|28.68|115.86|Asia/Shanghai|Nanchang Hangkong University;Hongdu Aviation
+Hong Kong|Hong Kong|22.32|114.17|Asia/Hong_Kong|Hong Kong University of Science and Technology;Hong Kong Polytechnic University
+Taipei|Taiwan|25.03|121.57|Asia/Taipei|National Taiwan University
+Hsinchu|Taiwan|24.81|120.97|Asia/Taipei|Taiwan Space Agency;National Tsing Hua University
+Tainan|Taiwan|22.99|120.21|Asia/Taipei|National Cheng Kung University
+Tokyo|Japan|35.68|139.69|Asia/Tokyo|University of Tokyo;Institute of Science Tokyo;JAXA headquarters;ispace;Axelspace;Astroscale;IHI
+Tsukuba|Japan|36.08|140.08|Asia/Tokyo|JAXA Tsukuba Space Center;University of Tsukuba
+Sagamihara|Japan|35.57|139.37|Asia/Tokyo|Institute of Space and Astronautical Science
+Nagoya|Japan|35.18|136.91|Asia/Tokyo|Nagoya University;Mitsubishi Heavy Industries, Nagoya
+Osaka|Japan|34.69|135.50|Asia/Tokyo|Osaka Metropolitan University;University of Osaka
+Kyoto|Japan|35.01|135.77|Asia/Tokyo|Kyoto University
+Fukuoka|Japan|33.59|130.40|Asia/Tokyo|Kyushu University;iQPS
+Kitakyushu|Japan|33.88|130.88|Asia/Tokyo|Kyushu Institute of Technology
+Sendai|Japan|38.27|140.87|Asia/Tokyo|Tohoku University;ElevationSpace
+Sapporo|Japan|43.06|141.35|Asia/Tokyo|Hokkaido University
+Taiki|Japan|42.50|143.28|Asia/Tokyo|Interstellar Technologies
+Gifu|Japan|35.42|136.76|Asia/Tokyo|Kawasaki Heavy Industries, Gifu;Gifu University
+Seoul|South Korea|37.57|126.98|Asia/Seoul|Seoul National University;Yonsei University;Hanwha Aerospace
+Daejeon|South Korea|36.35|127.38|Asia/Seoul|KAIST;Korea Aerospace Research Institute;Satrec Initiative
+Goyang|South Korea|37.66|126.83|Asia/Seoul|Korea Aerospace University
+Sacheon|South Korea|35.00|128.06|Asia/Seoul|Korea Aerospace Industries;Korea AeroSpace Administration
+Busan|South Korea|35.18|129.08|Asia/Seoul|Pusan National University
+Singapore|Singapore|1.35|103.82|Asia/Singapore|Nanyang Technological University;National University of Singapore;ST Engineering;NuSpace;Office for Space Technology and Industry
+Kuala Lumpur|Malaysia|3.14|101.69|Asia/Kuala_Lumpur|Malaysian Space Agency;University of Malaya
+Serdang|Malaysia|3.00|101.71|Asia/Kuala_Lumpur|Universiti Putra Malaysia
+Nibong Tebal|Malaysia|5.17|100.48|Asia/Kuala_Lumpur|Universiti Sains Malaysia, Aerospace
+Bandung|Indonesia|-6.92|107.61|Asia/Jakarta|Bandung Institute of Technology;Indonesian Aerospace
+Bangkok|Thailand|13.76|100.50|Asia/Bangkok|Kasetsart University;King Mongkut's University of Technology North Bangkok;GISTDA
+Hanoi|Vietnam|21.03|105.85|Asia/Bangkok|Vietnam National Space Center;Hanoi University of Science and Technology
+Ho Chi Minh City|Vietnam|10.82|106.63|Asia/Ho_Chi_Minh|Ho Chi Minh City University of Technology
+Quezon City|Philippines|14.68|121.04|Asia/Manila|University of the Philippines Diliman;Philippine Space Agency
+Ulaanbaatar|Mongolia|47.89|106.91|Asia/Ulaanbaatar|National University of Mongolia
+Sydney|Australia|-33.87|151.21|Australia/Sydney|University of Sydney;University of New South Wales;Boeing Australia Sydney
+Melbourne|Australia|-37.81|144.96|Australia/Melbourne|RMIT University;Monash University;University of Melbourne;Boeing Aerostructures Australia
+Adelaide|Australia|-34.93|138.60|Australia/Adelaide|University of Adelaide;Australian Space Agency;Inovor Technologies;Myriota
+Canberra|Australia|-35.28|149.13|Australia/Sydney|Australian National University;UNSW Canberra Space;Skykraft
+Brisbane|Australia|-27.47|153.03|Australia/Brisbane|University of Queensland;Queensland University of Technology;Hypersonix
+Gold Coast|Australia|-28.02|153.40|Australia/Brisbane|Gilmour Space Technologies
+Perth|Australia|-31.95|115.86|Australia/Perth|Curtin University;University of Western Australia
+Auckland|New Zealand|-36.85|174.76|Pacific/Auckland|University of Auckland;Rocket Lab New Zealand
+Christchurch|New Zealand|-43.53|172.64|Pacific/Auckland|University of Canterbury;Dawn Aerospace
+Mahia|New Zealand|-39.08|177.88|Pacific/Auckland|Rocket Lab Launch Complex 1
+Cambridge|USA|42.37|-71.11|America/New_York|Massachusetts Institute of Technology;Harvard University;Draper
+Boston|USA|42.36|-71.06|America/New_York|Boston University;Northeastern University;GE Aerospace Lynn
+Worcester|USA|42.26|-71.80|America/New_York|Worcester Polytechnic Institute
+Lowell|USA|42.63|-71.32|America/New_York|University of Massachusetts Lowell
+East Hartford|USA|41.78|-72.61|America/New_York|Pratt and Whitney
+Stratford|USA|41.18|-73.13|America/New_York|Sikorsky
+New York|USA|40.71|-74.01|America/New_York|Columbia University;NASA Goddard Institute for Space Studies
+Ithaca|USA|42.44|-76.50|America/New_York|Cornell University
+Buffalo|USA|42.89|-78.88|America/New_York|University at Buffalo;Moog
+Troy|USA|42.73|-73.69|America/New_York|Rensselaer Polytechnic Institute
+Syracuse|USA|43.05|-76.15|America/New_York|Syracuse University
+Princeton|USA|40.35|-74.66|America/New_York|Princeton University
+State College|USA|40.79|-77.86|America/New_York|Pennsylvania State University
+Pittsburgh|USA|40.44|-80.00|America/New_York|Astrobotic;Carnegie Mellon University;University of Pittsburgh
+Philadelphia|USA|39.95|-75.17|America/New_York|Boeing Philadelphia;Drexel University
+Baltimore|USA|39.29|-76.61|America/New_York|Johns Hopkins University;Space Telescope Science Institute
+Laurel|USA|39.10|-76.85|America/New_York|Johns Hopkins Applied Physics Laboratory
+College Park|USA|38.99|-76.94|America/New_York|University of Maryland
+Greenbelt|USA|39.00|-76.88|America/New_York|NASA Goddard Space Flight Center
+Annapolis|USA|38.98|-76.49|America/New_York|United States Naval Academy
+Washington|USA|38.91|-77.04|America/New_York|NASA headquarters;George Washington University;Naval Research Laboratory;Howard University
+Reston|USA|38.96|-77.36|America/New_York|Leidos
+Falls Church|USA|38.88|-77.17|America/New_York|Northrop Grumman headquarters
+Dulles|USA|38.95|-77.45|America/New_York|Northrop Grumman Dulles
+Blacksburg|USA|37.23|-80.41|America/New_York|Virginia Tech
+Charlottesville|USA|38.03|-78.48|America/New_York|University of Virginia
+Hampton|USA|37.03|-76.35|America/New_York|NASA Langley Research Center;Hampton University
+Wallops Island|USA|37.84|-75.48|America/New_York|NASA Wallops Flight Facility
+Norfolk|USA|36.85|-76.29|America/New_York|Old Dominion University
+Morgantown|USA|39.63|-79.96|America/New_York|West Virginia University
+Raleigh|USA|35.78|-78.64|America/New_York|North Carolina State University
+Charleston|USA|32.78|-79.93|America/New_York|Boeing South Carolina
+Atlanta|USA|33.75|-84.39|America/New_York|Georgia Institute of Technology;Delta TechOps
+Marietta|USA|33.95|-84.55|America/New_York|Lockheed Martin Marietta
+Savannah|USA|32.08|-81.09|America/New_York|Gulfstream Aerospace
+Cape Canaveral|USA|28.39|-80.61|America/New_York|NASA Kennedy Space Center;Blue Origin Florida;SpaceX Florida;United Launch Alliance Florida
+Melbourne|USA|28.08|-80.61|America/New_York|Florida Institute of Technology;L3Harris;Embraer Executive Jets
+Daytona Beach|USA|29.21|-81.02|America/New_York|Embry-Riddle Aeronautical University
+Orlando|USA|28.54|-81.38|America/New_York|University of Central Florida;Lockheed Martin Orlando
+Gainesville|USA|29.65|-82.32|America/New_York|University of Florida
+Miami|USA|25.76|-80.19|America/New_York|University of Miami;Florida International University
+Jupiter|USA|26.93|-80.09|America/New_York|Pratt and Whitney Florida;Sikorsky Florida
+Huntsville|USA|34.73|-86.59|America/Chicago|NASA Marshall Space Flight Center;University of Alabama in Huntsville;Dynetics;Blue Origin Engines
+Decatur|USA|34.61|-86.98|America/Chicago|United Launch Alliance Decatur
+Auburn|USA|32.61|-85.48|America/Chicago|Auburn University
+Tuscaloosa|USA|33.21|-87.57|America/Chicago|University of Alabama
+Tuskegee|USA|32.43|-85.71|America/Chicago|Tuskegee University
+Mobile|USA|30.69|-88.04|America/Chicago|Airbus Mobile
+Starkville|USA|33.45|-88.82|America/Chicago|Mississippi State University
+Bay Saint Louis|USA|30.31|-89.33|America/Chicago|NASA Stennis Space Center
+New Orleans|USA|29.95|-90.07|America/Chicago|NASA Michoud Assembly Facility
+Knoxville|USA|35.96|-83.92|America/New_York|University of Tennessee
+Tullahoma|USA|35.36|-86.21|America/Chicago|Arnold Engineering Development Complex;University of Tennessee Space Institute
+Nashville|USA|36.16|-86.78|America/Chicago|Vanderbilt University
+Lexington|USA|38.04|-84.50|America/New_York|University of Kentucky
+Morehead|USA|38.18|-83.43|America/New_York|Morehead State University
+Cincinnati|USA|39.10|-84.51|America/New_York|GE Aerospace;University of Cincinnati
+Columbus|USA|39.96|-83.00|America/New_York|Ohio State University
+Dayton|USA|39.76|-84.19|America/New_York|Air Force Research Laboratory;Air Force Institute of Technology;University of Dayton
+Cleveland|USA|41.50|-81.69|America/New_York|NASA Glenn Research Center;Case Western Reserve University
+Ann Arbor|USA|42.28|-83.74|America/Detroit|University of Michigan
+Kalamazoo|USA|42.29|-85.59|America/Detroit|Western Michigan University
+Houghton|USA|47.12|-88.57|America/Detroit|Michigan Technological University
+West Lafayette|USA|40.43|-86.91|America/Indiana/Indianapolis|Purdue University
+South Bend|USA|41.68|-86.25|America/Indiana/Indianapolis|University of Notre Dame
+Indianapolis|USA|39.77|-86.16|America/Indiana/Indianapolis|Rolls-Royce North America
+Urbana|USA|40.11|-88.21|America/Chicago|University of Illinois Urbana-Champaign
+Chicago|USA|41.88|-87.63|America/Chicago|Illinois Institute of Technology;Northwestern University
+Milwaukee|USA|43.04|-87.91|America/Chicago|Milwaukee School of Engineering
+Madison|USA|43.07|-89.40|America/Chicago|University of Wisconsin-Madison;Sierra Space Madison
+Minneapolis|USA|44.98|-93.27|America/Chicago|University of Minnesota;Honeywell Aerospace Minneapolis
+Ames|USA|42.03|-93.62|America/Chicago|Iowa State University
+Cedar Rapids|USA|41.98|-91.67|America/Chicago|Collins Aerospace
+Iowa City|USA|41.66|-91.53|America/Chicago|University of Iowa
+Saint Louis|USA|38.63|-90.20|America/Chicago|Boeing Defense Saint Louis;Saint Louis University;Washington University in Saint Louis
+Rolla|USA|37.95|-91.77|America/Chicago|Missouri University of Science and Technology
+Wichita|USA|37.69|-97.34|America/Chicago|Wichita State University;Spirit AeroSystems;Textron Aviation;Bombardier Wichita
+Lawrence|USA|38.97|-95.24|America/Chicago|University of Kansas
+Norman|USA|35.22|-97.44|America/Chicago|University of Oklahoma
+Stillwater|USA|36.12|-97.06|America/Chicago|Oklahoma State University
+Grand Forks|USA|47.93|-97.03|America/Chicago|University of North Dakota
+Houston|USA|29.76|-95.37|America/Chicago|NASA Johnson Space Center;Axiom Space;Intuitive Machines;Rice University;University of Houston
+College Station|USA|30.63|-96.33|America/Chicago|Texas A&M University
+Austin|USA|30.27|-97.74|America/Chicago|University of Texas at Austin;CesiumAstro
+Cedar Park|USA|30.51|-97.82|America/Chicago|Firefly Aerospace
+San Antonio|USA|29.42|-98.49|America/Chicago|Southwest Research Institute
+Fort Worth|USA|32.76|-97.33|America/Chicago|Lockheed Martin Aeronautics;Bell
+Arlington|USA|32.74|-97.11|America/Chicago|University of Texas at Arlington
+McGregor|USA|31.44|-97.41|America/Chicago|SpaceX McGregor
+Starbase|USA|25.99|-97.19|America/Chicago|SpaceX Starbase
+Van Horn|USA|31.04|-104.83|America/Chicago|Blue Origin Launch Site One
+El Paso|USA|31.76|-106.49|America/Denver|University of Texas at El Paso
+Las Cruces|USA|32.32|-106.77|America/Denver|New Mexico State University
+Albuquerque|USA|35.08|-106.65|America/Denver|University of New Mexico;Sandia National Laboratories;Rocket Lab SolAero
+Los Alamos|USA|35.88|-106.30|America/Denver|Los Alamos National Laboratory
+Boulder|USA|40.01|-105.27|America/Denver|University of Colorado Boulder;NOAA Space Weather Prediction Center;BAE Systems Space and Mission Systems;Laboratory for Atmospheric and Space Physics
+Denver|USA|39.74|-104.99|America/Denver|Lockheed Martin Space;York Space Systems;United Launch Alliance headquarters
+Louisville|USA|39.98|-105.13|America/Denver|Sierra Space
+Lafayette|USA|39.99|-105.09|America/Denver|Blue Canyon Technologies
+Colorado Springs|USA|38.83|-104.82|America/Denver|United States Air Force Academy;University of Colorado Colorado Springs
+Fort Collins|USA|40.59|-105.08|America/Denver|Colorado State University
+Logan|USA|41.74|-111.83|America/Denver|Utah State University;Space Dynamics Laboratory
+Salt Lake City|USA|40.76|-111.89|America/Denver|University of Utah
+Promontory|USA|41.62|-112.55|America/Denver|Northrop Grumman Propulsion
+Provo|USA|40.23|-111.66|America/Denver|Brigham Young University
+Bozeman|USA|45.68|-111.04|America/Denver|Montana State University
+Tempe|USA|33.43|-111.94|America/Phoenix|Arizona State University
+Phoenix|USA|33.45|-112.07|America/Phoenix|Honeywell Aerospace
+Mesa|USA|33.42|-111.83|America/Phoenix|Boeing Mesa
+Tucson|USA|32.22|-110.97|America/Phoenix|University of Arizona;Raytheon
+Prescott|USA|34.54|-112.47|America/Phoenix|Embry-Riddle Aeronautical University, Prescott
+Las Vegas|USA|36.17|-115.14|America/Los_Angeles|University of Nevada Las Vegas
+Reno|USA|39.53|-119.81|America/Los_Angeles|Sierra Nevada Corporation;University of Nevada Reno
+Seattle|USA|47.61|-122.33|America/Los_Angeles|University of Washington;Boeing Commercial Airplanes
+Everett|USA|47.98|-122.20|America/Los_Angeles|Boeing Everett
+Kent|USA|47.38|-122.23|America/Los_Angeles|Blue Origin
+Redmond|USA|47.67|-122.12|America/Los_Angeles|SpaceX Starlink;Amazon Leo;Aerojet Rocketdyne Redmond
+Portland|USA|45.52|-122.68|America/Los_Angeles|Portland State Aerospace Society
+Los Angeles|USA|34.05|-118.24|America/Los_Angeles|University of Southern California;University of California Los Angeles
+Pasadena|USA|34.15|-118.14|America/Los_Angeles|California Institute of Technology;NASA Jet Propulsion Laboratory
+Hawthorne|USA|33.92|-118.35|America/Los_Angeles|SpaceX
+El Segundo|USA|33.92|-118.42|America/Los_Angeles|The Aerospace Corporation;Varda Space Industries;Boeing Satellites;Millennium Space Systems
+Long Beach|USA|33.77|-118.19|America/Los_Angeles|Rocket Lab;Relativity Space;California State University Long Beach;Vast
+Redondo Beach|USA|33.85|-118.39|America/Los_Angeles|Northrop Grumman Space Park
+Irvine|USA|33.68|-117.83|America/Los_Angeles|University of California Irvine;Terran Orbital
+Pomona|USA|34.06|-117.75|America/Los_Angeles|California State Polytechnic University Pomona
+San Diego|USA|32.72|-117.16|America/Los_Angeles|University of California San Diego;General Atomics;San Diego State University
+Palmdale|USA|34.58|-118.12|America/Los_Angeles|Lockheed Martin Skunk Works;Northrop Grumman Palmdale
+Edwards|USA|34.92|-117.89|America/Los_Angeles|NASA Armstrong Flight Research Center
+Mojave|USA|35.05|-118.17|America/Los_Angeles|Scaled Composites;Stratolaunch
+Lompoc|USA|34.64|-120.46|America/Los_Angeles|Vandenberg Space Force Base
+San Luis Obispo|USA|35.28|-120.66|America/Los_Angeles|California Polytechnic State University
+Santa Barbara|USA|34.42|-119.70|America/Los_Angeles|University of California Santa Barbara
+Stanford|USA|37.43|-122.17|America/Los_Angeles|Stanford University
+Palo Alto|USA|37.44|-122.14|America/Los_Angeles|Maxar Space Systems
+Mountain View|USA|37.39|-122.08|America/Los_Angeles|NASA Ames Research Center
+San Francisco|USA|37.77|-122.42|America/Los_Angeles|Planet Labs
+San Jose|USA|37.34|-121.89|America/Los_Angeles|San Jose State University
+Berkeley|USA|37.87|-122.27|America/Los_Angeles|University of California Berkeley;Space Sciences Laboratory
+Alameda|USA|37.77|-122.24|America/Los_Angeles|Astra
+Davis|USA|38.54|-121.74|America/Los_Angeles|University of California Davis
+Sacramento|USA|38.58|-121.49|America/Los_Angeles|Aerojet Rocketdyne
+Fairbanks|USA|64.84|-147.72|America/Anchorage|University of Alaska Fairbanks
+Honolulu|USA|21.31|-157.86|Pacific/Honolulu|University of Hawaii at Manoa
+San Juan|Puerto Rico|18.47|-66.11|America/Puerto_Rico|Inter American University of Puerto Rico
+Montreal|Canada|45.50|-73.57|America/Toronto|Polytechnique Montreal;McGill University;Concordia University;Bombardier;CAE;Pratt and Whitney Canada;Ecole de technologie superieure
+Longueuil|Canada|45.52|-73.52|America/Toronto|Canadian Space Agency
+Quebec City|Canada|46.81|-71.21|America/Toronto|Laval University
+Sherbrooke|Canada|45.40|-71.89|America/Toronto|University of Sherbrooke
+Toronto|Canada|43.65|-79.38|America/Toronto|University of Toronto Institute for Aerospace Studies;Space Flight Laboratory;Toronto Metropolitan University;York University;Kepler Communications
+Brampton|Canada|43.73|-79.76|America/Toronto|MDA Space
+Ottawa|Canada|45.42|-75.70|America/Toronto|Carleton University;Telesat;University of Ottawa
+Winnipeg|Canada|49.90|-97.14|America/Winnipeg|University of Manitoba;Magellan Aerospace;StandardAero
+Saskatoon|Canada|52.13|-106.67|America/Regina|University of Saskatchewan;Calian SED
+Edmonton|Canada|53.55|-113.49|America/Edmonton|University of Alberta;AlbertaSat
+Calgary|Canada|51.04|-114.07|America/Edmonton|University of Calgary
+Vancouver|Canada|49.28|-123.12|America/Vancouver|University of British Columbia;Simon Fraser University
+Victoria|Canada|48.43|-123.37|America/Vancouver|University of Victoria
+Halifax|Canada|44.65|-63.58|America/Halifax|Dalhousie University;Maritime Launch Services
+Mexico City|Mexico|19.43|-99.13|America/Mexico_City|National Autonomous University of Mexico;National Polytechnic Institute;Mexican Space Agency
+Queretaro|Mexico|20.59|-100.39|America/Mexico_City|Aeronautical University in Queretaro;Safran Mexico;Bombardier Queretaro
+Monterrey|Mexico|25.69|-100.32|America/Monterrey|Autonomous University of Nuevo Leon
+Puebla|Mexico|19.04|-98.21|America/Mexico_City|Popular Autonomous University of the State of Puebla
+Guatemala City|Guatemala|14.63|-90.51|America/Guatemala|University of the Valley of Guatemala
+Cartago|Costa Rica|9.86|-83.92|America/Costa_Rica|Costa Rica Institute of Technology
+Bogota|Colombia|4.71|-74.07|America/Bogota|University of Los Andes;Sergio Arboleda University
+Medellin|Colombia|6.25|-75.57|America/Bogota|Pontifical Bolivarian University
+Quito|Ecuador|-.18|-78.47|America/Guayaquil|San Francisco University of Quito
+Lima|Peru|-12.05|-77.04|America/Lima|National University of Engineering;Pontifical Catholic University of Peru;CONIDA
+La Paz|Bolivia|-16.50|-68.15|America/La_Paz|Bolivian Space Agency
+Santiago|Chile|-33.45|-70.67|America/Santiago|University of Chile;University of Santiago, Chile
+Concepcion|Chile|-36.83|-73.05|America/Santiago|University of Concepcion
+Sao Jose dos Campos|Brazil|-23.18|-45.89|America/Sao_Paulo|Aeronautics Institute of Technology;Embraer;National Institute for Space Research;Visiona
+Sao Paulo|Brazil|-23.55|-46.63|America/Sao_Paulo|University of Sao Paulo
+Brasilia|Brazil|-15.79|-47.88|America/Sao_Paulo|University of Brasilia;Brazilian Space Agency
+Florianopolis|Brazil|-27.60|-48.55|America/Sao_Paulo|Federal University of Santa Catarina
+Belo Horizonte|Brazil|-19.92|-43.94|America/Sao_Paulo|Federal University of Minas Gerais
+Alcantara|Brazil|-2.41|-44.41|America/Fortaleza|Alcantara Launch Center
+Buenos Aires|Argentina|-34.60|-58.38|America/Argentina/Buenos_Aires|CONAE;Satellogic;National University of San Martin
+La Plata|Argentina|-34.92|-57.95|America/Argentina/Buenos_Aires|National University of La Plata
+Cordoba|Argentina|-31.42|-64.18|America/Argentina/Cordoba|National University of Cordoba;FAdeA;Teofilo Tabanera Space Centre
+Bariloche|Argentina|-41.13|-71.31|America/Argentina/Salta|INVAP
+Montevideo|Uruguay|-34.90|-56.19|America/Montevideo|University of the Republic
+Asuncion|Paraguay|-25.26|-57.58|America/Asuncion|Paraguayan Space Agency;National University of Asuncion
